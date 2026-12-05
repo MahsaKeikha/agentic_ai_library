@@ -1,0 +1,138 @@
+.room-research {
+  background: #071522;
+  color: #ebf6ff;
+  color-scheme: dark;
+}
+.room-research main {
+  background: repeating-linear-gradient(90deg, transparent 0 63px, #6ccfff0a 63px 64px), #071522;
+}
+.room-research .project-hero.illustrated-room-hero {
+  background: linear-gradient(90deg,#040f1df5 8%,#071725d9 43%,#07172571), url("flagship-observatory.webp") center 48% / cover;
+  padding-block: clamp(25px, 4vw, 52px);
+}
+.room-research .illustrated-room-hero .hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+}
+.room-research .illustrated-room-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(39px, 6vw, 78px) !important;
+  letter-spacing: -.055em;
+}
+.room-research .room-brief-on-deck figure { min-height: clamp(150px, 17vw, 235px); }
+.room-research .room-region {
+  background: transparent;
+  border-block-start: 1px solid #29475c;
+  scroll-margin-top: 94px;
+}
+.room-research :is(.section-head,.mission-console-head) { margin-block-end: 16px; gap: 12px; }
+.room-research :is(.section-head,.mission-console-head,.cta-box) h2 { color: #eaf5ff; }
+.room-research :is(.section-head > p,.eyebrow,.assumption-note,.footer p) { color: #a9cada; }
+.room-research .room-section-nav { margin-block: 12px; }
+.room-research .research-exhibit,
+.room-research .research-system-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.room-research .research-system-deck {
+  grid-template-columns: minmax(180px, .29fr) minmax(0, 1fr);
+}
+.room-research :is(.research-exhibit,.research-system-deck) figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #315973;
+  border-radius: 7px;
+}
+.room-research :is(.research-exhibit,.research-system-deck) img {
+  width: 100%;
+  height: clamp(145px, 20vw, 255px);
+  display: block;
+  object-fit: cover;
+}
+.room-research :is(.research-exhibit,.research-system-deck) figcaption {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 3px 7px;
+  background: #071522;
+  color: #b9eafa;
+  font-size: .72rem;
+}
+.room-research :is(.scope-grid,.delivery-grid,.architecture-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  border: 0;
+}
+.room-research .research-exhibit details,
+.room-research .architecture-card {
+  background: #0c2234;
+  border: 1px solid #30536b;
+  border-radius: 5px;
+  color: #e9f5ff;
+}
+.room-research .research-exhibit summary {
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.room-research .research-exhibit summary span {
+  display: block;
+  color: #91ddee;
+  font-size: .68rem;
+}
+.room-research .research-exhibit details p {
+  color: #bfd3e3;
+  margin: 0;
+  padding: 0 12px 12px;
+}
+.room-research .architecture-card {
+  min-height: 44px;
+  padding: 8px 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.room-research .architecture-card h3 { font: 650 .84rem/1.3 system-ui, sans-serif; margin: 0; }
+.room-research .architecture-card b { font-size: .76rem; color: #97e7f1; }
+.room-research .architecture-card :is(p,span) { display: none; }
+.room-research .architecture-card:is(:hover,[aria-pressed=true]),
+.room-research .research-exhibit details[open] { border-color: #78d7ed; background: #14354b; }
+.room-research .systems-inspector { margin: 0; min-width: 0; }
+.room-research :is(.runtime-layout,.roi-layout) { gap: 12px; }
+.room-research :is(.case-control,.runtime-main,.roi-controls,.roi-results article,.telemetry-strip > div) {
+  background: #0e2639;
+  color: #e2eef9;
+  border-color: #30536b;
+}
+.room-research :is(.case-control,.runtime-main,.roi-controls,.roi-results) :is(label,small,.empty,.runtime-note) { color: #bfd3e3; }
+.room-research .research-capacity {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  background: #0e2639;
+  color: #bfe9f2;
+}
+.room-research .research-capacity meter { width: 100%; height: 16px; }
+.room-research .research-capacity meter::-webkit-meter-optimum-value { background: #70ddeb; }
+.room-research .cta-section {
+  background: linear-gradient(90deg,#071522f5,#071522c7), url("client-mission-operations.webp") center / cover;
+}
+.room-research .footer a { color: #bdeaf3; }
+.room-research :focus-visible { outline: 2px solid #9deaff; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .room-research .illustrated-room-hero .hero-grid,
+  .room-research .research-exhibit,
+  .room-research .research-system-deck { grid-template-columns: minmax(0, 1fr); }
+  .room-research .architecture-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+.room-research .mission-operator-bar { position: relative; }
+.room-research .runtime-bottom { min-height: 275px; }
+.room-research .research-exhibit summary span { display: inline; margin-inline: 4px 8px; }
+@media (min-width: 761px) {
+  .room-research .research-exhibit figure { align-self: stretch; min-height: 210px; }
+  .room-research .research-exhibit img { position: absolute; inset: 0; height: 100%; }
+}
