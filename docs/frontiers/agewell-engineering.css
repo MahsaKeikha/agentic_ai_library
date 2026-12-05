@@ -1,0 +1,214 @@
+.agewell-page .frontier-world {
+  --engineering-bg: #0a171a;
+  --engineering-panel: #10242a;
+  --engineering-line: #406367;
+  --engineering-signal: #9fead7;
+}
+.aw-engineering-heading { max-width: 75ch; margin-bottom: 22px; }
+.aw-engineering-heading h2 {
+  margin: 8px 0 10px;
+  color: var(--frontier-ink);
+  font: 650 clamp(28px, 4.2vw, 52px)/1.09 system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+.aw-engineering-heading p:not(.frontier-label) { color: var(--frontier-muted); margin: 0; }
+.aw-cutaway-grid, .aw-principle-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(240px, 1fr);
+  gap: 12px;
+}
+.aw-principle-workbench { grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr); }
+.aw-cutaway, .aw-district-map {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-width: 0;
+  min-height: 470px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--engineering-line);
+  border-radius: 11px;
+  background: var(--engineering-bg);
+}
+.aw-cutaway img, .aw-district-map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.aw-cutaway figcaption, .aw-district-map figcaption {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  padding: 6px 10px;
+  margin: 10px;
+  border-radius: 5px;
+  background: #09181deb;
+  color: var(--frontier-ink);
+  font-size: 12px;
+}
+.aw-floor, .aw-zone-hotspot, .aw-principle-controls button {
+  color: var(--frontier-ink);
+  background: #0b2027eb;
+  border: 1px solid #61958f;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 7px 10px;
+  font: 650 13px/1.25 system-ui, sans-serif;
+  text-align: left;
+}
+.aw-floor, .aw-zone-hotspot { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; }
+.aw-floor { right: 12px; }
+.aw-floor-home { top: 18%; }
+.aw-floor-care { top: 42%; }
+.aw-floor-city { top: 68%; }
+:is(.aw-floor, .aw-zone-hotspot) span { color: var(--engineering-signal); font: 700 11px/1 ui-monospace, monospace; }
+.aw-zone-hotspot[data-zone="home"] { top: 15%; left: 8%; }
+.aw-zone-hotspot[data-zone="assisted"] { top: 28%; right: 9%; }
+.aw-zone-hotspot[data-zone="mobility"] { bottom: 19%; left: 24%; }
+.aw-zone-hotspot[data-zone="care"] { top: 44%; left: 10%; }
+.aw-zone-hotspot[data-zone="community"] { bottom: 32%; right: 4%; }
+.aw-zone-hotspot[data-zone="access"] { top: 12%; right: 7%; }
+.aw-zone-hotspot[data-zone="environment"] { bottom: 11%; right: 6%; }
+:is(.aw-floor, .aw-zone-hotspot, .aw-principle-controls button):is(:hover,[aria-pressed="true"]) {
+  border-color: var(--engineering-signal);
+  background: #134044;
+}
+.aw-engineering-inspector, .aw-principle-controls {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  padding: clamp(14px, 3vw, 29px);
+  border: 1px solid var(--engineering-line);
+  border-radius: 11px;
+  background: var(--engineering-panel);
+  color: var(--frontier-ink);
+}
+.aw-engineering-inspector > span { color: var(--engineering-signal); font: 700 11px/1.4 ui-monospace, monospace; }
+.aw-engineering-inspector h3 {
+  font: 650 clamp(21px, 2.3vw, 32px)/1.15 system-ui, sans-serif;
+  letter-spacing: -.025em;
+  margin: 6px 0 10px;
+  color: var(--frontier-ink);
+}
+.aw-engineering-inspector p { color: var(--frontier-muted); margin: 0; }
+.aw-engineering-inspector dl { margin: 20px 0 0; }
+.aw-engineering-inspector dl div { padding: 10px 0; border-top: 1px solid var(--engineering-line); }
+.aw-engineering-inspector dt { color: var(--engineering-signal); font-size: 12px; font-weight: 650; }
+.aw-engineering-inspector dd { margin: 4px 0 0; color: var(--frontier-ink); }
+.aw-principle-controls { gap: 8px; }
+.aw-principle-controls button { font-size: 15px; }
+.aw-engineering-history { color: var(--frontier-muted); margin: 14px 0 22px; }
+.aw-engineering-history summary { min-height: 44px; padding-block: 8px; cursor: pointer; color: var(--engineering-signal); }
+:is(#aw-intro, #life-map) .agewell-control-mount { margin-top: 16px; }
+.frontier-world .aw-agent-grid.aw-agent-console { gap: 8px; margin-bottom: 8px; }
+.frontier-world .aw-agent-console .aw-agent {
+  min-height: 65px;
+  padding: 9px 11px;
+  border-radius: 7px;
+}
+.frontier-world .aw-agent-console .aw-agent strong {
+  color: var(--frontier-ink);
+  font: 650 15px/1.25 system-ui, sans-serif;
+  margin-top: 3px;
+}
+.aw-agent-console .aw-agent small { display: none; }
+.aw-agent-console .aw-agent[aria-pressed="true"] { border-color: var(--engineering-signal); }
+.frontier-world .aw-agent-dataflow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  background: transparent;
+}
+.frontier-world .aw-agent-dataflow > :is(div,section) {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  background: var(--engineering-panel);
+  border: 1px solid var(--engineering-line);
+  border-radius: 8px;
+}
+.aw-agent-dataflow h3 { font: 650 20px/1.2 system-ui, sans-serif; }
+.aw-runtime-fig { margin: 12px 0; padding: 12px; border-radius: 9px; border: 1px solid var(--engineering-line); background: var(--engineering-bg); }
+.aw-runtime-fig figcaption { font-weight: 650; color: var(--frontier-ink); margin-bottom: 8px; }
+.aw-runtime-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.aw-runtime-stages div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--engineering-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--engineering-panel);
+}
+.aw-runtime-stages .has-events { border-color: var(--engineering-signal); }
+.aw-runtime-stages span { color: var(--frontier-muted); font-size: 12px; }
+.aw-runtime-stages output { color: var(--engineering-signal); font: 650 20px/1 ui-monospace, monospace; }
+.frontier-world :is(.aw-health, .aw-metrics, .aw-resident-state) b { font: 650 clamp(14px, 1.6vw, 21px)/1.25 system-ui, sans-serif; overflow-wrap: anywhere; }
+.frontier-world :is(.aw-runtime-shell, .aw-health) { border-radius: 9px; overflow: clip; }
+@media (max-width: 780px) {
+  .aw-cutaway-grid, .aw-principle-workbench { grid-template-columns: 1fr; }
+  .aw-cutaway, .aw-district-map { min-height: 0; padding-top: 255px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; padding-inline: 6px; padding-bottom: 6px; }
+  .aw-cutaway img, .aw-district-map img { height: 255px; object-position: center; }
+  .aw-cutaway figcaption, .aw-district-map figcaption { position: absolute; top: 205px; }
+  .aw-floor, .aw-zone-hotspot { position: static; }
+  .frontier-world .aw-agent-dataflow, .aw-runtime-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .frontier-world .aw-agent-dataflow { grid-template-columns: 1fr; }
+}
+.aw-system-path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.aw-system-path button, .aw-runtime-stages button {
+  min-height: 48px;
+  min-width: 0;
+  text-align: left;
+  color: var(--frontier-ink);
+  background: var(--engineering-panel);
+  border: 1px solid var(--engineering-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: 650 14px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.aw-system-path button span {
+  margin-right: 5px;
+  color: var(--engineering-signal);
+  font: 700 11px/1 ui-monospace, monospace;
+}
+:is(.aw-system-path, .aw-runtime-stages) button[aria-pressed="true"] {
+  background: #134044;
+  border-color: var(--engineering-signal);
+}
+.aw-runtime-stages button { display: grid; gap: 4px; }
+.aw-runtime-fig #aw-stage-filter-status { color: var(--frontier-muted); margin: 8px 0 0; font-size: 13px; }
+.frontier-world #aw-trace button[hidden] { display: none; }
+@media (max-width: 650px) {
+  .aw-system-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.aw-principle-view {
+  position: relative;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--engineering-line);
+  border-radius: 9px;
+}
+.aw-principle-view img { display: block; width: 100%; height: clamp(190px, 28vw, 365px); object-fit: cover; }
+.aw-principle-view figcaption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--engineering-bg);
+  color: var(--frontier-ink);
+  font-size: 12px;
+}
