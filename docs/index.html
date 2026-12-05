@@ -60,6 +60,7 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <script src="frontiers/trust-lab.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/gold-standard.css?v=1">
 <script src="frontiers/gold-standard.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/readiness.css">
 </head>
 <body class="atlas-front">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -373,43 +374,60 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <p class="fine-print">L3 Gold Standard is an engineering maturity designation defined by this project, not a regulatory certification or legal compliance determination.</p>
 </div>
 </section>
-<section id="scorecard" class="section">
-<div class="container score-layout">
+<section id="scorecard" class="section" aria-labelledby="readiness-title">
+<div class="container">
+<header class="readiness-header">
 <div>
-<p class="eyebrow">READINESS SCORECARD</p>
-<h2>How much authority can your architecture actually support?</h2>
-<p>Twenty engineering questions create an initial maturity estimate. The score is directional. The more important result is where the architecture lacks evidence, boundaries, or fail-closed behavior.</p>
-<div class="score-legend">
-<span>
-Experimental 0-39</span>
-<span>
-Emerging 40-59</span>
-<span>
-Managed 60-74</span>
-<span>
-Production Candidate 75-89</span>
-<span>
-Gold Standard Candidate 90-100</span>
+<p class="eyebrow">ENGINEERING READINESS SCORECARD</p>
+<h2 id="readiness-title">How much authority can your architecture support?</h2>
+<p>Rate the evidence behind twenty engineering controls. Follow the weakest signals before expanding autonomy.</p>
 </div>
+<div class="readiness-progress" aria-live="polite">
+<span>Assessment coverage</span>
+<strong id="readiness-count">0 / 20</strong>
+<progress id="readiness-progress" max="20" value="0" aria-label="Questions answered"></progress>
 </div>
-<form id="readiness-form" class="scorecard">
+</header>
+<noscript><p>Enable JavaScript to use the scorecard, or explore the <a href="verification.html">evidence verification framework</a>.</p></noscript>
+<div id="readiness-console" class="readiness-console" hidden>
+<nav class="readiness-nav" aria-label="Engineering dimensions">
+<h3>Control coverage</h3>
+<p>Select a dimension to inspect its controls.</p>
+<div id="readiness-dimensions"></div>
+</nav>
+<form id="readiness-form" class="readiness-form">
+<div class="readiness-panel-head">
+<p class="eyebrow" id="readiness-position"></p>
+<h3 id="readiness-dimension" tabindex="-1"></h3>
+<p id="readiness-evidence"></p>
+</div>
+<div id="readiness-questions"></div>
+<div class="readiness-actions">
+<button class="button secondary" type="button" id="readiness-back">Previous</button>
+<button class="button primary" type="button" id="readiness-next">Next dimension</button>
+<button class="button secondary" type="button" id="readiness-missing">Go to next unanswered</button>
+<button class="button primary" type="submit" id="readiness-calculate" disabled>Calculate readiness score</button>
+</div>
 </form>
 </div>
-<div class="container result-shell" id="result-shell" hidden>
-<div class="result-score">
-<span id="score-number">0</span>
-<small>/100</small>
-</div>
+<div class="readiness-result" id="result-shell" hidden>
+<div class="readiness-score"><strong id="score-number"></strong><span>/100</span></div>
 <div>
-<p class="eyebrow">INITIAL MATURITY ESTIMATE</p>
-<h3 id="score-band">Experimental</h3>
-<p id="score-summary">
-</p>
-<div class="result-actions">
-<a class="button primary" id="assessment-result-cta" href="verification.html">Continue to evidence verification</a>
+<p class="eyebrow">SELF-ASSESSMENT RESULT</p>
+<h3 id="score-band" tabindex="-1"></h3>
+<p id="score-summary"></p>
+<p id="readiness-priority"></p>
+<div class="readiness-actions">
+<a class="button primary" id="assessment-result-cta" href="verification.html">Verify the evidence</a>
+<a class="button secondary" href="#inquiry">Request an architecture review</a>
 <button class="button secondary" id="copy-result" type="button">Copy result</button>
 </div>
 </div>
+</div>
+<details class="readiness-method"><summary>Scoring method and maturity bands</summary>
+<p>Each answer contributes 0–4 points. The total is divided by 80 and rounded to a percentage. The estimate reflects your ratings and requires evidence review before deployment decisions.</p>
+<p>Experimental 0–39 · Emerging 40–59 · Managed 60–74 · Production Candidate 75–89 · Gold Standard Candidate 90–100</p>
+</details>
 </div>
 </section>
 <section id="services" class="section dark-section">
@@ -607,7 +625,7 @@ Gold Standard Candidate 90-100</span>
 </footer>
 <script src="lead-config.js">
 </script>
-<script src="app.js">
+<script src="app.js?v=readiness-console">
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>\n<script>(function(){const data=[["Smart City","Urban intelligence · solar · compute","smart-city-agentic-ai.html","smart-city-art/flagship/panorama.webp"],["Physical AI","Wearable sensing · gait research · assistive robotics","https://mahsakeikha.github.io/agentic_parkinson_research/index.html"],["Agent runtime","Orchestration · tool calls · evidence","demo-lab.html","smart-city-art/flagship/twin.webp"],["Human-centered AI","Care infrastructure · accountable autonomy","agewell-city.html","smart-city-art/charter/people.webp"]];const nodes=[...document.querySelectorAll('[data-ame]')];nodes.forEach(b=>b.addEventListener('click',()=>{const d=data[Number(b.dataset.ame)];nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));document.getElementById('ame-title').textContent=d[0];document.getElementById('ame-desc').textContent=d[1];document.getElementById('ame-link').href=d[2];}));})();</script><script src="smart-city-agentic-ai-core.js?v=20261204-energy1"></script><script>
 (function(){
