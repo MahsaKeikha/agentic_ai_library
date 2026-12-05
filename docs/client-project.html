@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://multiagentaiatlas.com/client-project.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
 <link rel="stylesheet" href="client-project.css?v=20260829.2">
-<link rel="stylesheet" href="frontiers/mission-room-brief.css">
-<script src="frontiers/mission-room-brief.js" defer></script>
+<link rel="stylesheet" href="frontiers/mission-room-brief.css?v=command-deck">
+<script src="frontiers/mission-room-brief.js?v=command-deck" defer></script>
 </head>
 <body>
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -27,11 +27,9 @@
 </div></details>
 </nav></header>
 <main>
-<section class="project-hero illustrated-room-hero" style="--room-art:url(frontiers/civic-workshop.webp)"><div class="container hero-grid">
-<div><p class="eyebrow light">CLIENT MISSION CONTROL / END-TO-END IMPLEMENTATION</p><h1>Trace an order to a reviewable refund</h1><p class="hero-copy">A mission-control view of a real delivery engagement: qualify the opportunity, define decision rights, compose the agent stack, connect tools, execute cases, inspect evidence, test failure modes, measure outcomes, and stop every protected action at an accountable human gate.</p><div class="hero-actions"><a class="button inverted" href="#runtime">Enter mission control</a><a class="button ghost" href="#architecture">Inspect agent stack</a><a class="button ghost" href="client-project-guide.html">Read implementation guide</a></div></div>
-<aside class="lead-card"><span>FICTIONAL DEMONSTRATION CLIENT</span><h2>Northstar Commerce</h2><p>Mid-market e-commerce company</p><dl><div><dt>Business lead</dt><dd>VP, Customer Experience</dd></div><div><dt>Problem</dt><dd>18,000 support tickets / month</dd></div><div><dt>Primary workflow</dt><dd>Damage, return, refund resolution</dd></div><div><dt>Current AHT</dt><dd>9.2 minutes</dd></div><div><dt>Pilot objective</dt><dd>Reduce repetitive handling while preserving policy and human authority</dd></div></dl></aside>
-</div></section>
-<section class="container room-brief" data-room="commerce" aria-labelledby="room-brief-title">
+<section class="project-hero illustrated-room-hero"><div class="container hero-grid">
+<div><p class="eyebrow light">CLIENT MISSION CONTROL / END-TO-END IMPLEMENTATION</p><h1>Trace an order to a reviewable refund</h1><p class="hero-copy">Review an order, test a refund proposal, and see where human authorization is required.</p><div class="hero-actions"><a class="button inverted" href="#runtime">Enter mission control</a><a class="button ghost" href="#architecture">Inspect agent stack</a><a class="button ghost" href="client-project-guide.html">Read implementation guide</a></div></div>
+<section class="room-brief room-brief-on-deck" data-room="commerce" aria-labelledby="room-brief-title">
  <header><p class="eyebrow">SIMULATION BRIEF</p><h2 id="room-brief-title">Commerce operations</h2></header>
  <div class="room-brief-grid">
   <figure><img src="frontiers/district-model.webp" alt="" width="900" height="500" loading="lazy">
@@ -46,9 +44,11 @@
   </div>
  </div>
 </section>
+</div></section>
+<details class="container room-program"><summary>Fictional program profile</summary><aside class="lead-card"><span>FICTIONAL DEMONSTRATION CLIENT</span><h2>Northstar Commerce</h2><p>Mid-market e-commerce company</p><dl><div><dt>Business lead</dt><dd>VP, Customer Experience</dd></div><div><dt>Problem</dt><dd>18,000 support tickets / month</dd></div><div><dt>Primary workflow</dt><dd>Damage, return, refund resolution</dd></div><div><dt>Current AHT</dt><dd>9.2 minutes</dd></div><div><dt>Pilot objective</dt><dd>Reduce repetitive handling while preserving policy and human authority</dd></div></dl></aside></details><nav class="container room-section-nav" aria-label="In this mission"><a href="#mission-scope">Scope</a><a href="#architecture">Architecture</a><a href="#runtime">Runtime</a><a href="#mission-outcomes">Outcomes</a><a href="#mission-delivery">Delivery</a><a href="#mission-collaboration">Collaboration</a></nav>
 
 
-<section class="section container"><div class="section-head"><div><p class="eyebrow">01 / LEAD TO SCOPE</p><h2>What we establish before writing agent code.</h2></div><p>The business project starts with workflow evidence, operational constraints, measurable outcomes, and decision authority, not with choosing a model.</p></div>
+<section id="mission-scope" class="section container room-region"><div class="room-section-art" style="--section-art:url(frontiers/civic-workshop.webp)" aria-hidden="true"></div><div class="section-head"><div><p class="eyebrow">01 / LEAD TO SCOPE</p><h2>What we establish before writing agent code.</h2></div><p>The business project starts with workflow evidence, operational constraints, measurable outcomes, and decision authority, not with choosing a model.</p></div>
 <div class="scope-grid">
 <article><span>BUSINESS OUTCOME</span><h3>Resolve routine service cases faster</h3><p>Target damage, return, shipment, and low-value refund requests that currently consume human handling time.</p></article>
 <article><span>CONNECTED SYSTEMS</span><h3>Zendesk + Shopify + Stripe + policy knowledge</h3><p>The production version would use least-privilege adapters. This public room uses local synthetic connectors with the same interface shape.</p></article>
@@ -56,7 +56,7 @@
 <article><span>SUCCESS CRITERIA</span><h3>Quality, speed, containment, traceability</h3><p>Measure resolution time, policy accuracy, escalation rate, unsafe-action blocks, reviewer agreement, and full provenance.</p></article>
 </div></section>
 
-<section id="architecture" class="architecture-section"><div class="container">
+<section id="architecture" class="architecture-section room-region"><div class="room-section-art" style="--section-art:url(frontiers/mission-network.webp)" aria-hidden="true"></div><div class="container">
 <div class="mission-kicker"><span class="pulse-dot"></span><b>MISSION CONTROL ONLINE</b><small>Interactive delivery architecture</small></div>
 <div class="section-head dark"><div><p class="eyebrow light">02 / AGENT OPERATIONS STACK</p><h2>Select any system to inspect its exact role in the client mission.</h2></div><p>Every card is an active control. Select a system to inspect its responsibilities, inputs, outputs, tools, authority boundary, runtime phase, and implementation repository.</p></div>
 <div class="architecture-grid" id="architecture-grid" aria-label="Interactive Atlas delivery systems">
@@ -83,7 +83,7 @@
 <div class="flowline" aria-label="Architecture flow"><span>Lead</span><i>→</i><span>Discovery</span><i>→</i><span>Plan</span><i>→</i><span>Route</span><i>→</i><span>Tools + specialists</span><i>→</i><span>Critic</span><i>→</i><span>Safety</span><i>→</i><span>Human gate</span><i>→</i><span>Pilot telemetry</span></div>
 </div></section>
 
-<section id="runtime" class="section runtime-section"><div class="container">
+<section id="runtime" class="section runtime-section room-region"><div class="room-section-art" style="--section-art:url(frontiers/assurance-operations.webp)" aria-hidden="true"></div><div class="container">
 <div class="mission-console-head"><div><p class="eyebrow">03 / CLIENT MISSION CONTROL</p><h2>Run the project workflow and watch the system operate.</h2></div><div class="console-badges"><span><i class="live-indicator"></i> RUNTIME READY</span><span>SANDBOX CONNECTORS</span><span>HUMAN AUTHORITY ENFORCED</span></div></div>
 <div class="telemetry-strip" aria-label="System telemetry summary"><div><span>CONTROL PLANE</span><b>F36</b><small>orchestration</small></div><div><span>DOMAIN WORKFLOW</span><b>F04</b><small>support</small></div><div><span>EVIDENCE LAYER</span><b>F35</b><small>retrieval</small></div><div><span>ASSURANCE</span><b>F37 + F09</b><small>eval + safety</small></div><div><span>AUTHORITY</span><b>HUMAN</b><small>protected actions</small></div></div>
 <div class="runtime-layout">
@@ -97,17 +97,17 @@
 <div id="execution-result" class="execution-result" hidden></div>
 </div></section>
 
-<section class="business-case"><div class="container"><div class="section-head dark"><div><p class="eyebrow light">04 / BUSINESS CASE</p><h2>The client also needs a financial operating model.</h2></div><p>These are editable demonstration assumptions, not a guarantee of savings.</p></div>
+<section id="mission-outcomes" class="business-case room-region"><div class="room-section-art" style="--section-art:url(frontiers/civic-workshop.webp)" aria-hidden="true"></div><div class="container"><div class="section-head dark"><div><p class="eyebrow light">04 / BUSINESS CASE</p><h2>The client also needs a financial operating model.</h2></div><p>These are editable demonstration assumptions, not a guarantee of savings.</p></div>
 <div class="roi-layout"><div class="roi-controls"><label>Tickets / month <input id="ticket-volume" type="range" min="2000" max="60000" step="1000" value="18000"><b id="ticket-volume-out"></b></label><label>Current AHT <input id="aht" type="range" min="4" max="20" step="0.1" value="9.2"><b id="aht-out"></b></label><label>Candidate workflow share <input id="candidate-share" type="range" min="10" max="80" value="46"><b id="candidate-share-out"></b></label><label>Loaded support cost / hour <input id="labor-rate" type="range" min="20" max="80" value="34"><b id="labor-rate-out"></b></label></div>
 <div class="roi-results"><article><span>CANDIDATE TICKETS</span><strong id="candidate-tickets"></strong><small>per month</small></article><article><span>HOURS RELEASED</span><strong id="hours-saved"></strong><small>monthly, demo assumption</small></article><article><span>MONTHLY CAPACITY VALUE</span><strong id="monthly-value"></strong><small>illustrative</small></article><article><span>ANNUAL CAPACITY VALUE</span><strong id="annual-value"></strong><small>illustrative</small></article></div></div>
 <p class="assumption-note">Model assumption: eligible cases average 3.0 minutes of human review after the multi-agent workflow. Actual value depends on case mix, quality thresholds, integration cost, model/tool cost, staffing model, adoption, and policy.</p>
 </div></section>
 
-<section class="section container"><div class="section-head"><div><p class="eyebrow">05 / CLIENT DELIVERY PLAN</p><h2>What we would deliver in an actual paid engagement.</h2></div><p>The project becomes a sequence of evidence-backed milestones rather than an open-ended AI experiment.</p></div>
+<section id="mission-delivery" class="section container room-region"><div class="room-section-art" style="--section-art:url(frontiers/district-model.webp)" aria-hidden="true"></div><div class="section-head"><div><p class="eyebrow">05 / CLIENT DELIVERY PLAN</p><h2>What we would deliver in an actual paid engagement.</h2></div><p>The project becomes a sequence of evidence-backed milestones rather than an open-ended AI experiment.</p></div>
 <div class="delivery-grid"><article><b>WEEK 1</b><h3>Discovery + evidence map</h3><p>Workflow inventory, decision rights, systems, data classes, baseline metrics, failure consequences.</p></article><article><b>WEEK 2</b><h3>Architecture + evaluation contract</h3><p>Agent responsibilities, tool scopes, state schema, routing, human gates, acceptance tests.</p></article><article><b>WEEK 3</b><h3>Connected prototype</h3><p>Sandbox adapters, retrieval, policy layer, workflow orchestration, observability, audit trace.</p></article><article><b>WEEK 4</b><h3>Adversarial evaluation</h3><p>Edge cases, injection, missing evidence, conflicting policy, tool failures, escalation tests.</p></article><article><b>WEEK 5</b><h3>Controlled pilot</h3><p>Limited users, human approval, quality monitoring, rollback criteria, daily review.</p></article><article><b>WEEK 6</b><h3>Go / no-go package</h3><p>Business metrics, technical evidence, unresolved risks, operating ownership, next-stage roadmap.</p></article></div>
 </section>
 
-<section class="cta-section"><div class="container cta-box"><p class="eyebrow light">THIS IS THE BUSINESS</p><h2>Bring one workflow. We turn it into an inspectable multi-agent implementation.</h2><p>The public mission control room demonstrates the delivery method. A client engagement replaces synthetic adapters with approved data, real connectors, model-backed specialists, organization-specific evaluations, and production controls.</p><div class="hero-actions"><a class="button inverted" href="book.html">Book a discovery call</a><a class="button ghost" href="client-project-guide.html">Read implementation documentation</a><a class="button ghost" href="services.html">View services</a></div></div></section>
+<section id="mission-collaboration" class="cta-section room-region"><div class="room-section-art" style="--section-art:url(frontiers/client-mission-operations.webp)" aria-hidden="true"></div><div class="container cta-box"><p class="eyebrow light">THIS IS THE BUSINESS</p><h2>Bring one workflow. We turn it into an inspectable multi-agent implementation.</h2><p>The public mission control room demonstrates the delivery method. A client engagement replaces synthetic adapters with approved data, real connectors, model-backed specialists, organization-specific evaluations, and production controls.</p><div class="hero-actions"><a class="button inverted" href="book.html">Book a discovery call</a><a class="button ghost" href="client-project-guide.html">Read implementation documentation</a><a class="button ghost" href="services.html">View services</a></div></div></section>
 </main>
 <footer class="footer container"><div><strong>Multi-Agent AI Atlas</strong><p>Created and maintained by Mahsa Keikha.</p></div><div><a href="client-project-guide.html">Implementation Guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="about.html">Founder</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div></footer>
 <script src="client-project.js?v=20260829.2"></script><script src="navigation.js?v=20261204-v11" defer></script>
