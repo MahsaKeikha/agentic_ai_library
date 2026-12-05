@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="trust.css">
 <link rel="stylesheet" href="frontiers/assurance-workspace.css?v=dimension-inspector">
 <script src="frontiers/assurance-workspace.js" defer></script>
-<link rel="stylesheet" href="frontiers/evidence-collections.css">
-<script src="frontiers/evidence-collections.js" defer></script>
+<link rel="stylesheet" href="frontiers/evidence-collections.css?v=trace-figure">
+<script src="frontiers/evidence-collections.js?v=trace-figure" defer></script>
 </head>
 <body class="assurance-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -55,14 +55,29 @@
 </section>
 <nav class="container assurance-nav" aria-label="Trust workspaces"><a href="verification.html">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html" aria-current="page">Evidence</a></nav>
 <section class="section container" id="claim-types"><p class="eyebrow">EVIDENCE CLASSIFICATION</p><h2>Inspect a claim type</h2><div class="evidence-grid"><article><h3>Cataloged reference</h3><p>A documented multi-agent architecture with a defined domain purpose. Inclusion does not imply production readiness.</p></article><article><h3>Structured implementation</h3><p>Repository structure exposes roles, orchestration, tools, state, safety boundaries, tests, and documentation where applicable.</p></article><article><h3>L3 Gold Standard</h3><p>A project-defined engineering maturity status backed by recorded commit, CI, and benchmark evidence. It is not a regulatory certification.</p></article><article><h3>Interactive simulation</h3><p>A browser demonstration using synthetic scenarios to make coordination, evidence, failure modes, and human approval visible.</p></article><article><h3>Independent review</h3><p>A review claim requires a named or authorized reviewer, defined scope, date, findings, and disposition. No review is implied without that record.</p></article><article><h3>Deployment evidence</h3><p>A deployment claim requires an authorized organization, bounded use case, operating context, measured outcome, and permission to publish.</p></article></div></section>
-<section class="section soft-bg" id="published-evidence"><div class="container"><p class="eyebrow">CURRENT PUBLIC EVIDENCE</p><h2>Explore the published evidence</h2>
+<section class="section soft-bg" id="published-evidence"><div class="container"><p class="eyebrow">CURRENT PUBLIC EVIDENCE</p><h2>Follow the evidence to its source</h2>
+<p>Select a collection, then inspect its source, published proof, and claim boundary.</p>
 <div class="collection-workbench" id="evidence-collection-explorer" hidden>
   <div class="collection-controls" role="group" aria-label="Choose an evidence collection"></div>
   <article class="collection-display">
-    <img src="frontiers/district-model.webp" alt="" width="900" height="360" loading="lazy">
+    <figure class="collection-figure">
+      <img src="frontiers/district-model.webp" alt="" width="900" height="360" loading="lazy">
+      <figcaption>
+        <span class="eyebrow">CONCEPT ILLUSTRATION</span>
+        <div class="collection-trace" role="group" aria-label="Inspect steps in the evidence path">
+          <button type="button" data-trace="source" aria-pressed="false">Source<strong></strong></button>
+          <button type="button" data-trace="proof" aria-pressed="true">Published proof<strong></strong></button>
+          <button type="button" data-trace="boundary" aria-pressed="false">Claim boundary<strong></strong></button>
+        </div>
+      </figcaption>
+    </figure>
     <div class="collection-copy" aria-live="polite">
       <h3></h3>
-      <dl><div><dt>Published proof</dt><dd data-proof></dd></div><div><dt>Claim boundary</dt><dd data-boundary></dd></div></dl>
+      <dl class="collection-readout">
+        <div data-trace-panel="source" hidden><dt>Source artifact</dt><dd data-source></dd></div>
+        <div data-trace-panel="proof"><dt>Published proof</dt><dd data-proof></dd></div>
+        <div data-trace-panel="boundary" hidden><dt>Claim boundary</dt><dd data-boundary></dd></div>
+      </dl>
       <a class="button primary" href="atlas.html">Open architecture catalog ↗</a>
     </div>
   </article>
