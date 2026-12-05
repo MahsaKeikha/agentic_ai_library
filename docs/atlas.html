@@ -13,8 +13,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://multiagentaiatlas.com/atlas-demo-lab-social-preview.png" />
   <link rel="canonical" href="https://multiagentaiatlas.com/atlas.html" />
-  <link rel="stylesheet" href="styles.css?v=20260824.7" />
-  <link rel="stylesheet" href="atlas.css?v=20260823-2" />
+  <link rel="stylesheet" href="styles.css?v=20261204-unified-v10" />
+  <link rel="stylesheet" href="atlas.css?v=20261204-v10" />
 </head>
 <body class="atlas-page">
   <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -50,10 +50,10 @@
       <div class="atlas-kicker">THE ARCHITECTURE ATLAS / F01-F170</div>
       <div class="atlas-hero-grid">
         <div>
-          <h1>One field guide.<br>170 ways to structure agentic systems.</h1>
+          <h1>The architecture of<br><em>intelligent systems.</em></h1>
         </div>
         <div class="atlas-intro">
-          <p>This atlas is the public index to every standalone system in the Agentic AI Library. It is designed for comparison, not spectacle: browse by domain, search by system name, then open the repository and inspect the architecture itself.</p>
+          <p>This atlas is the public index to every standalone system in the Agentic AI Library. Explore the engineering landscape, select systems, build a comparison shortlist and inspect the source architecture.</p>
           <p class="atlas-note">The catalog reads directly from the canonical GitHub README, so the website and repository index stay synchronized.</p>
         </div>
       </div>
@@ -64,19 +64,19 @@
       </div>
     </section>
 
-    <section class="atlas-controls-wrap">
+    <section class="container atlas-discovery"><p class="atlas-kicker">EXPLORE BY MISSION / V10</p><div class="atlas-missions"><button type="button" data-mission-domain="Robotics"><img src="smart-city-art/utilities.webp" alt="" loading="lazy"><span>Physical intelligence</span><small>Robotics ↗</small></button><button type="button" data-mission-domain="AI Engineering"><img src="smart-city-art/flagship/twin.webp" alt="" loading="lazy"><span>Agent control planes</span><small>AI Engineering ↗</small></button><button type="button" data-mission-domain="Manufacturing"><img src="smart-city-art/operations.webp" alt="" loading="lazy"><span>Industrial autonomy</span><small>Manufacturing ↗</small></button><button type="button" data-mission-domain="Healthcare"><img src="smart-city-art/charter/people.webp" alt="" loading="lazy"><span>Human-centered systems</span><small>Healthcare ↗</small></button><button type="button" data-mission-domain="Science"><img src="smart-city-art/flagship/energy.webp" alt="" loading="lazy"><span>Energy and research</span><small>Science ↗</small></button><button type="button" data-mission-domain="Public Sector"><img src="smart-city-art/flagship/panorama.webp" alt="" loading="lazy"><span>Urban intelligence</span><small>Public Sector ↗</small></button></div></section><section class="atlas-controls-wrap">
       <div class="container atlas-controls">
         <label class="atlas-search-label" for="atlas-search">Search the atlas</label>
         <div class="atlas-search-row">
           <input id="atlas-search" class="atlas-search" type="search" placeholder="Try robotics, safety, CEO, healthcare, finance…" autocomplete="off" />
           <span id="atlas-result-count" class="atlas-result-count">Loading systems…</span>
         </div>
-        <div id="atlas-filters" class="atlas-filters" aria-label="Filter by domain"></div>
+        <div class="atlas-view-controls"><button type="button" id="atlas-view-grid" aria-pressed="true">Gallery</button><button type="button" id="atlas-view-list" aria-pressed="false">Compact list</button><button type="button" id="atlas-compare-open">Compare <span id="atlas-selected-count">0</span> / 3</button><button type="button" id="atlas-clear">Clear search</button></div><div id="atlas-filters" class="atlas-filters" aria-label="Filter by domain"></div>
       </div>
     </section>
 
     <section class="atlas-catalog container">
-      <div id="atlas-grid" class="atlas-grid" aria-live="polite"></div>
+      <section id="atlas-comparison" hidden aria-label="Architecture comparison"><div class="atlas-comparison-head"><h2>Architecture shortlist</h2><button type="button" id="atlas-compare-close">Close ×</button></div><p>Compare catalog descriptions and repository links. This is not a verified performance ranking.</p><div id="atlas-comparison-grid"></div></section><div id="atlas-grid" class="atlas-grid" aria-live="polite"></div>
       <div id="atlas-empty" class="atlas-empty" hidden>
         <p>No systems match that search.</p>
         <button id="atlas-reset" class="text-button" type="button">Clear filters</button>
@@ -106,6 +106,6 @@
     <div><a href="index.html">Home</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a> · <a href="index.html#inquiry">Enterprise assessment</a></div>
   </footer>
 
-  <script src="atlas.js?v=20260823-2"></script>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20260824.1" defer></script>\n</body>
+  <script src="atlas.js?v=20261204-v10"></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-unified-v10" defer></script>\n</body>
 </html>
