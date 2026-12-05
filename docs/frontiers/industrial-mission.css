@@ -1,45 +1,45 @@
-.room-industrial .project-hero.illustrated-room-hero {
+:is(.room-industrial,.room-clinical) .project-hero.illustrated-room-hero {
   background: linear-gradient(90deg,#040f1df5 8%,#071725e0 47%,#07172580), url("client-mission-operations.webp") center / cover;
 }
-.room-industrial .illustrated-room-hero h1 {
+:is(.room-industrial,.room-clinical) .illustrated-room-hero h1 {
   max-width: 15ch;
   font-size: clamp(36px, 5vw, 68px) !important;
 }
-.room-industrial .room-brief-on-deck figure img {
+:is(.room-industrial,.room-clinical) .room-brief-on-deck figure img {
   object-fit: contain;
   background: #071522;
 }
-.room-industrial .research-exhibit summary span {
+:is(.room-industrial,.room-clinical) .research-exhibit summary span {
   display: inline;
   margin-inline: 4px 8px;
 }
 @media (min-width: 761px) {
-  .room-industrial .research-exhibit figure { align-self: stretch; min-height: 230px; }
-  .room-industrial .research-exhibit img { position: absolute; inset: 0; height: 100%; }
+  :is(.room-industrial,.room-clinical) .research-exhibit figure { align-self: stretch; min-height: 230px; }
+  :is(.room-industrial,.room-clinical) .research-exhibit img { position: absolute; inset: 0; height: 100%; }
 }
-.room-industrial .docs-panel {
+:is(.room-industrial,.room-clinical) .docs-panel {
   background: #0e2639;
   color: #e2eef9;
   border-color: #30536b;
   margin-top: 12px;
   padding: 16px;
 }
-.room-industrial .docs-panel :is(p,a) { color: #bdeaf3; }
+:is(.room-industrial,.room-clinical) .docs-panel :is(p,a) { color: #bdeaf3; }
 
-.room-industrial #mission-outcomes .container {
+:is(.room-industrial,.room-clinical) #mission-outcomes .container {
   max-width: 960px;
 }
 
-.room-industrial #mission-outcomes .section-head {
+:is(.room-industrial,.room-clinical) #mission-outcomes .section-head {
   align-items: end;
   margin-bottom: 12px;
 }
 
-.room-industrial #mission-outcomes .section-head h2 {
+:is(.room-industrial,.room-clinical) #mission-outcomes .section-head h2 {
   font-size: clamp(1.45rem, 2.8vw, 2rem) !important;
 }
 
-.room-industrial #mission-outcomes .roi-layout {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-layout {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 1px;
@@ -49,13 +49,13 @@
   border-radius: 8px;
 }
 
-.room-industrial #mission-outcomes :is(.roi-controls,.roi-results) {
+:is(.room-industrial,.room-clinical) #mission-outcomes :is(.roi-controls,.roi-results) {
   background: #0e2639;
   padding: 10px 14px;
   border: 0;
 }
 
-.room-industrial #mission-outcomes .roi-controls label {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-controls label {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2px 6px;
   align-items: center;
@@ -63,63 +63,67 @@
   letter-spacing: .04em;
 }
 
-.room-industrial #mission-outcomes .roi-controls input {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-controls input {
   grid-row: 2;
   margin: 0;
   height: 24px;
   accent-color: #79dceb;
 }
 
-.room-industrial #mission-outcomes .roi-controls b {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-controls b {
   grid-column: 2;
   grid-row: 1;
   white-space: nowrap;
   color: #a7ecf6;
 }
 
-.room-industrial #mission-outcomes .roi-results {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results {
   align-content: center;
   gap: 6px 10px;
 }
 
-.room-industrial #mission-outcomes .research-capacity {
+:is(.room-industrial,.room-clinical) #mission-outcomes .research-capacity {
   gap: 2px;
   padding: 0 0 5px;
   font-size: .76rem;
 }
 
-.room-industrial #mission-outcomes .roi-results article {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results article {
   min-width: 0;
   padding: 6px 0 6px 8px;
   border: 0;
   border-inline-start: 2px solid #4d839c;
 }
 
-.room-industrial #mission-outcomes .roi-results article strong {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results article strong {
   font: 650 clamp(1rem, 2vw, 1.45rem)/1.2 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   margin: 3px 0;
 }
 
-.room-industrial #mission-outcomes .roi-results article small {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results article small {
   font-size: .7rem;
 }
 
-.room-industrial .exposure-assumptions {
+:is(.room-industrial,.room-clinical) .exposure-assumptions {
   margin-block: 8px 0;
   font-size: .8rem;
 }
 
-.room-industrial .exposure-assumptions summary { cursor: pointer; }
-.room-industrial .exposure-assumptions p { margin-block: 6px 0; }
+:is(.room-industrial,.room-clinical) .exposure-assumptions summary { cursor: pointer; }
+:is(.room-industrial,.room-clinical) .exposure-assumptions p { margin-block: 6px 0; }
 
 @media (max-width: 650px) {
-  .room-industrial #mission-outcomes .roi-layout { grid-template-columns: minmax(0, 1fr); }
+  :is(.room-industrial,.room-clinical) #mission-outcomes .roi-layout { grid-template-columns: minmax(0, 1fr); }
 }
-.room-industrial #mission-outcomes .roi-results {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.room-industrial #mission-outcomes .roi-results article {
+:is(.room-industrial,.room-clinical) #mission-outcomes .roi-results article {
   min-height: 0;
+}
+
+.room-clinical .project-hero.illustrated-room-hero {
+  background: linear-gradient(90deg,#040f1dfa 10%,#0717259e), url("care-operations.webp") center / cover;
 }
