@@ -17,8 +17,10 @@
 <link rel="canonical" href="https://multiagentaiatlas.com/verification.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
 <link rel="stylesheet" href="verification.css?v=20260825-3">
+<link rel="stylesheet" href="frontiers/assurance-workspace.css">
+<script src="frontiers/assurance-workspace.js" defer></script>
 </head>
-<body class="verification-page" data-page-version="20260825.3">
+<body class="assurance-page verification-page" data-page-version="20260825.3">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
 <div class="nav-links">
@@ -47,22 +49,15 @@
 </div></details>
 </nav></header>
 <main>
-<section class="verification-hero container">
-<div>
-<p class="eyebrow">MULTI-AGENT SYSTEM VERIFICATION / V0.1</p>
-<h1>Trust should be measured against evidence.</h1>
-<p class="verification-lead">Evaluate demonstrated performance, inspect non-negotiable controls, and produce a consistent readiness classification. This public tool is a structured self-assessment, not an independent certification.</p>
-</div>
-<div class="verification-principles">
-<span>Evidence before claims</span>
-<span>Human authority preserved</span>
-<span>Least privilege enforced</span>
-<span>Failures contained</span>
-</div>
+<section class="assurance-hero">
+ <div class="container"><p class="eyebrow">ATLAS TRUST / VERIFICATION</p><h1>Assess an agent system.</h1><p>Rate eight engineering dimensions and check the mandatory controls. Your self-assessment runs locally and does not confer certification.</p>
+ <a class="button primary" href="#assessment">Run assessment ↗</a></div>
 </section>
+<nav class="container assurance-nav" aria-label="Trust workspaces"><a href="verification.html" aria-current="page">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html">Evidence</a></nav>
 <section class="verification-shell container result-pending" id="verification-shell">
 <form id="verification-form" class="verification-form" novalidate>
-<div class="system-field">
+<div id="assessment" class="system-field">
+<div class="assurance-progress" hidden><strong>Mandatory controls checked</strong><output id="assurance-gate-count"></output><progress id="assurance-gate-progress" max="6" value="0" aria-label="Mandatory controls checked"></progress><span>Evidence-adjusted preview</span><output id="assurance-score-preview"></output></div>
 <label for="system-name">Choose a repository to assess</label>
 <div class="system-select-wrap"><select id="system-name" name="system_name" required disabled><option value="">Loading all 170 repositories...</option></select></div>
 <div class="system-field-meta"><span id="system-load-status">Loading the complete F01 to F170 list...</span><a id="selected-system-repo" href="atlas.html" target="_blank" rel="noopener" hidden>Open selected repository</a></div>
@@ -98,7 +93,7 @@
 <p class="result-note">Results are generated locally in your browser. This page does not upload assessment responses.</p>
 </aside>
 </section>
-<section class="verification-method">
+<section class="verification-method" id="scoring-method">
 <div class="container method-grid">
 <div><p class="eyebrow light">HOW THE STANDARD WORKS</p><h2>High scores cannot substitute for missing controls.</h2></div>
 <div>
