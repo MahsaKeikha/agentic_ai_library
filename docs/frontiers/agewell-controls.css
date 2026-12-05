@@ -1,0 +1,125 @@
+.agewell-engineering {
+  padding-block: clamp(28px, 5vw, 66px);
+  color: var(--frontier-ink);
+}
+.agewell-engineering header { max-width: 70ch; margin-bottom: 18px; }
+.agewell-engineering h2 {
+  font: 650 clamp(27px, 4vw, 48px)/1.12 system-ui, sans-serif;
+  letter-spacing: -.045em;
+  margin: 8px 0;
+}
+.agewell-engineering p, .agewell-engineering small { color: var(--frontier-muted); }
+.agewell-engineering a { color: var(--frontier-accent); }
+.agewell-control-mount:not(:empty) {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto 24px;
+  padding: clamp(12px, 2vw, 22px);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 14px;
+  border: 1px solid var(--frontier-line);
+  border-radius: 12px;
+  background: var(--frontier-panel);
+  color: var(--frontier-ink);
+  font: 400 15px/1.55 system-ui, sans-serif;
+}
+.agewell-engineering > .agewell-control-mount:not(:empty),
+.frontier-world > .container > .agewell-control-mount:not(:empty),
+.horizon-panel .agewell-control-mount:not(:empty) { width: 100%; margin-bottom: 0; }
+.horizon-panel .agewell-control-mount { grid-column: 1 / -1; }
+.agewell-controls-input, .agewell-controls-output {
+  min-width: 0;
+  padding: clamp(10px, 2vw, 17px);
+  background: var(--frontier-bg);
+  border: 1px solid var(--frontier-line);
+  border-radius: 8px;
+}
+.agewell-controls-input fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.agewell-controls-input legend { font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+.agewell-controls-input label, .agewell-inquiry-form .agewell-consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.agewell-control-mount input, .agewell-inquiry-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  accent-color: var(--frontier-accent);
+}
+.agewell-control-mount button, .agewell-inquiry-form button {
+  color: var(--frontier-ink);
+  background: var(--frontier-panel);
+  border: 1px solid var(--frontier-line);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: 650 14px/1.4 system-ui, sans-serif;
+}
+.agewell-control-mount button:hover, .agewell-inquiry-form button:hover {
+  border-color: var(--frontier-accent);
+}
+.agewell-controls-input button, .agewell-controls-output button { margin-top: 10px; }
+.agewell-verdict[data-state="hold"] { color: var(--frontier-accent); }
+.agewell-verdict[data-state="eligible"] { color: #8fe2c9; }
+.agewell-controls-output p { margin: 5px 0; color: var(--frontier-muted); }
+.agewell-decisions { margin: 8px 0; padding-inline-start: 20px; }
+.agewell-controls-output summary {
+  color: var(--frontier-accent);
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+}
+.agewell-inquiry-form {
+  max-width: 760px;
+  padding: clamp(14px, 3vw, 29px);
+  border: 1px solid var(--frontier-line);
+  border-radius: 12px;
+  background: var(--frontier-panel);
+  font: 400 15px/1.5 system-ui, sans-serif;
+}
+.agewell-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.agewell-inquiry-form label { display: block; font-weight: 650; }
+.agewell-inquiry-form :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--frontier-line);
+  border-radius: 6px;
+  background: var(--frontier-bg);
+  color: var(--frontier-ink);
+  font: inherit;
+}
+.agewell-inquiry-form .honeypot { position: absolute; inset-inline-start: -10000px; }
+.agewell-inquiry-form .agewell-inquiry-context { margin-top: 10px; }
+.agewell-inquiry-form .agewell-submit {
+  background: var(--frontier-accent);
+  color: var(--frontier-bg);
+}
+.agewell-inquiry-form button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 680px) {
+  .agewell-control-mount:not(:empty),
+  .agewell-form-fields { grid-template-columns: minmax(0, 1fr); }
+}
+.agewell-controls-input .agewell-route-input { display: grid; gap: 4px; margin-bottom: 8px; }
+.agewell-route-input select {
+  width: 100%;
+  min-height: 44px;
+  color: var(--frontier-ink);
+  background: var(--frontier-panel);
+  border: 1px solid var(--frontier-line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+}
+.agewell-inquiry-form button#agewell-clear-context:disabled { cursor: default; }
