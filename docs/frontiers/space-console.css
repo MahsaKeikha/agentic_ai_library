@@ -81,3 +81,53 @@
   .mission-workbench { grid-template-columns: minmax(0, 1fr); }
   .mission-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+#space-intro { max-width: 1140px; }
+#space-intro .space-head { margin-bottom: 18px; }
+#space-intro .mission-scene { min-height: clamp(280px, 34vw, 410px); }
+#space-intro .mission-scene img { object-fit: contain; object-position: center 35%; }
+.habitat-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.habitat-hotspots button {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 8px;
+  border: 1px solid #54738e;
+  border-radius: 5px;
+  background: #0a192cf2;
+  color: #edf8ff;
+  font: 650 .79rem/1.2 system-ui,sans-serif;
+  cursor: pointer;
+}
+.habitat-hotspots button[data-habitat=link] { top: 23%; left: 5%; }
+.habitat-hotspots button[data-habitat=power] { top: 40%; left: 40%; }
+.habitat-hotspots button[data-habitat=crew] { top: 18%; right: 5%; }
+.habitat-hotspots button:is(:hover,[aria-pressed=true]) { border-color: var(--mission-light); box-shadow: 0 0 16px #8defff50; }
+.habitat-hotspots button span { width: 7px; height: 7px; border-radius: 50%; background: var(--mission-light); }
+[data-link=lost] [data-habitat=link] span, [data-reserve=false] [data-habitat=power] span { background: #ffac83; }
+[data-fresh=false] #mission-evidence { color: #ffac83; }
+.habitat-inspector {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: 12px;
+}
+.habitat-inspector > div { padding: 12px; border: 1px solid var(--mission-border); border-radius: 7px; background: var(--mission-panel); }
+.habitat-inspector p { margin: 0 0 4px; font-size: .9rem; }
+.habitat-inspector strong { color: var(--mission-light); }
+.habitat-meter { height: 8px; margin: 8px 0; position: relative; background: #25394e; }
+.habitat-meter i { display: block; height: 100%; background: linear-gradient(90deg,#3b9fbc,var(--mission-light)); }
+.habitat-meter b { position: absolute; left: 37.5%; top: -3px; bottom: -3px; width: 2px; background: #ffbf7d; }
+.habitat-model { margin: 0 0 12px; }
+.habitat-model summary { cursor: pointer; color: var(--mission-light); }
+@media(max-width: 550px) {
+  .habitat-inspector { grid-template-columns: minmax(0,1fr); }
+  .habitat-hotspots button { font-size: .72rem; padding-inline: 6px; }
+}
