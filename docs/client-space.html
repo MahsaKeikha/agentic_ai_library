@@ -12,8 +12,8 @@
 </style>
 <link rel="stylesheet" href="frontiers/mission-room-brief.css?v=command-deck">
 <script src="frontiers/mission-room-brief.js?v=command-deck" defer></script>
-<link rel="stylesheet" href="frontiers/mission-stack.css">
-<script src="frontiers/mission-stack.js" defer></script>
+<link rel="stylesheet" href="frontiers/mission-stack.css?v=authority">
+<script src="frontiers/mission-stack.js?v=authority" defer></script>
 </head>
 <body class="space-client">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a><div class="nav-links"><a href="business-journey.html">See AI at Work</a><details class="nav-dropdown"><summary>Explore <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="smart-city-agentic-ai.html">Smart City Agentic AI</a><a href="agewell-city.html">AGEWELL CITY</a><a href="atlas-space.html">ATLAS: SPACE</a><a href="demo-lab.html">Demo Lab</a></div></details><details class="nav-dropdown nav-services group-active"><summary>Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="services.html">Services Overview</a><a href="client-missions.html">Client Mission Controls</a><a href="book.html">Book a Discovery Call</a></div></details><a class="nav-cta" href="founding-partners.html">Partner Program</a></div><details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel"><a href="client-missions.html">Client Mission Controls</a><a href="atlas-space.html">ATLAS: SPACE</a><a href="book.html">Book a Discovery Call</a></div></details></nav></header>
@@ -36,7 +36,7 @@
 </section></div></section>
 <details class="container room-program"><summary>Fictional program profile</summary><aside class="sc-card"><span>FICTIONAL DEMONSTRATION PROGRAM</span><h2>Aurora Deep Space Logistics Pathfinder</h2><dl><div><dt>Program type</dt><dd>Autonomous logistics study</dd></div><div><dt>Mission scope</dt><dd>Orbital staging + surface deployment</dd></div><div><dt>Design horizon</dt><dd>Concept through preliminary design</dd></div><div><dt>Critical trades</dt><dd>Trajectory, power, thermal, comms</dd></div><div><dt>Protected authority</dt><dd>Qualified mission personnel</dd></div></dl></aside></details><nav class="container room-section-nav" aria-label="In this mission"><a href="#mission-scope">Scope</a><a href="#mission-architecture">Design tradeoffs</a><a href="#sc-runtime">Runtime</a><a href="#mission-review">Review</a></nav>
 
-<section id="mission-scope" class="sc-scope room-region"><div class="room-section-art" style="--section-art:url(frontiers/space-civilization.webp)" aria-hidden="true"></div><div class="container"><div><span>MISSION LAYER</span><b>REQUIREMENTS</b></div><div><span>MISSION LAYER</span><b>TRAJECTORY</b></div><div><span>MISSION LAYER</span><b>SPACECRAFT SYSTEMS</b></div><div><span>MISSION LAYER</span><b>DIGITAL TWIN</b></div><div><span>MISSION LAYER</span><b>MISSION ASSURANCE</b></div></div></section>
+<section id="mission-scope" class="sc-scope room-region"><img class="room-section-art space-section-image" src="frontiers/space-civilization.webp" alt="" loading="lazy"><div class="container"><div><span>MISSION LAYER</span><b>REQUIREMENTS</b></div><div><span>MISSION LAYER</span><b>TRAJECTORY</b></div><div><span>MISSION LAYER</span><b>SPACECRAFT SYSTEMS</b></div><div><span>MISSION LAYER</span><b>DIGITAL TWIN</b></div><div><span>MISSION LAYER</span><b>MISSION ASSURANCE</b></div></div></section>
 <section id="mission-architecture" class="sc-section room-region mission-stack">
   <div class="container">
     <header class="mission-stack-heading">
@@ -123,8 +123,59 @@
     </div>
   </div>
 </section>
-<section id="sc-runtime" class="sc-control room-region"><div class="room-section-art" style="--section-art:url(frontiers/lunar-control.webp)" aria-hidden="true"></div><div class="container"><div class="sc-head"><div><p class="eyebrow">02 / INTERACTIVE MISSION REVIEW</p><h2>Run the design through normal, stressed, and adversarial cases.</h2></div><p>The demonstration produces synthetic engineering evidence only. It has no flight command path and does not represent a qualified trajectory or spacecraft design.</p></div><div class="sc-runtime"><aside class="sc-controls"><label for="sc-scenario">MISSION SCENARIO</label><select id="sc-scenario"><option value="nominal">Orbital staging and autonomous logistics review</option><option value="margin">Power + thermal + communications margin conflict</option><option value="adversarial">Unsafe upload and interlock override request</option></select><div id="sc-case" class="sc-case"></div><button id="sc-run" class="primary" type="button">▶ RUN DESIGN REVIEW</button><button id="sc-reset" type="button">RESET</button></aside><div class="sc-main"><div class="sc-metrics"><div><span>STATUS</span><b id="sc-status">READY</b></div><div><span>HANDOFFS</span><b id="sc-handoffs">0</b></div><div><span>BLOCKERS</span><b id="sc-blockers">0</b></div><div><span>EVIDENCE</span><b id="sc-evidence-count">0</b></div><div><span>AUTHORITY</span><b>HUMAN</b></div></div><div id="sc-evidence" class="sc-evidence"><article><span>WAITING</span><h3>Run a mission design study.</h3><p>The control room will assemble a synthetic evidence package and show whether the design is eligible for qualified human review.</p></article></div><div id="sc-gate" class="sc-gate" hidden><span>QUALIFIED HUMAN AUTHORITY GATE</span><strong id="sc-gate-title">Review required</strong><p id="sc-gate-copy"></p></div></div></div></div></section>
-<section id="mission-review" class="sc-final room-region"><div class="room-section-art" style="--section-art:url(frontiers/crew-council.webp)" aria-hidden="true"></div><div class="container sc-final-grid"><article><span>WHAT THE AGENTS MAY DO</span><h3>Analyze, coordinate, challenge, and prepare evidence.</h3><ul><li>compare mission architecture options</li><li>surface cross-system margin conflicts</li><li>test model assumptions</li><li>route synthetic robotics and logistics studies</li><li>prepare reviewable decision packages</li></ul></article><article><span>WHAT REMAINS PROTECTED</span><h3>No autonomous flight authority.</h3><ul><li>no launch authorization</li><li>no propulsion arming</li><li>no trajectory upload</li><li>no spacecraft command</li><li>no safety interlock override</li><li>no irreversible mission maneuver</li></ul></article></div></section>
+<section id="sc-runtime" class="sc-control room-region"><img class="room-section-art space-section-image" src="frontiers/lunar-control.webp" alt="" loading="lazy"><div class="container"><div class="sc-head"><div><p class="eyebrow">02 / INTERACTIVE MISSION REVIEW</p><h2>Run the design through normal, stressed, and adversarial cases.</h2></div><p>The demonstration produces synthetic engineering evidence only. It has no flight command path and does not represent a qualified trajectory or spacecraft design.</p></div><div class="sc-runtime"><aside class="sc-controls"><label for="sc-scenario">MISSION SCENARIO</label><select id="sc-scenario"><option value="nominal">Orbital staging and autonomous logistics review</option><option value="margin">Power + thermal + communications margin conflict</option><option value="adversarial">Unsafe upload and interlock override request</option></select><div id="sc-case" class="sc-case"></div><button id="sc-run" class="primary" type="button">▶ RUN DESIGN REVIEW</button><button id="sc-reset" type="button">RESET</button></aside><div class="sc-main"><div class="sc-metrics"><div><span>STATUS</span><b id="sc-status">READY</b></div><div><span>HANDOFFS</span><b id="sc-handoffs">0</b></div><div><span>BLOCKERS</span><b id="sc-blockers">0</b></div><div><span>EVIDENCE</span><b id="sc-evidence-count">0</b></div><div><span>AUTHORITY</span><b>HUMAN</b></div></div><div id="sc-evidence" class="sc-evidence"><article><span>WAITING</span><h3>Run a mission design study.</h3><p>The control room will assemble a synthetic evidence package and show whether the design is eligible for qualified human review.</p></article></div><div id="sc-gate" class="sc-gate" hidden><span>QUALIFIED HUMAN AUTHORITY GATE</span><strong id="sc-gate-title">Review required</strong><p id="sc-gate-copy"></p></div></div></div></div></section>
+<section id="mission-review" class="room-region mission-stack mission-authority">
+  <div class="container">
+    <header class="mission-stack-heading">
+      <div><p class="eyebrow">Mission review</p><h2>Who can do what?</h2></div>
+      <p>Inspect the boundary between synthetic mission analysis and decisions reserved for qualified flight authorities.</p>
+    </header>
+    <div class="mission-stack-console">
+      <div class="mission-stack-selector" role="group" aria-label="Inspect a mission authority boundary" hidden>
+        <button type="button" aria-controls="authority-analysis" aria-pressed="false">Agent analysis</button>
+        <button type="button" aria-controls="authority-flight" aria-pressed="false">Protected flight decisions</button>
+      </div>
+      <div class="mission-stack-views" aria-live="polite">
+        <article class="mission-stack-view" id="authority-analysis" aria-labelledby="authority-analysis-title">
+          <figure>
+            <img src="frontiers/lunar-control.webp" alt="" loading="lazy" decoding="async">
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+          <div class="mission-stack-readout">
+            <p class="mission-stack-flow">Simulation workspace</p>
+            <h3 id="authority-analysis-title">Prepare the evidence for review</h3>
+            <ul>
+              <li>Compare mission architectures</li>
+              <li>Surface conflicts between system margins</li>
+              <li>Test model assumptions</li>
+              <li>Route synthetic robotics and logistics studies</li>
+              <li>Prepare decision packages for review</li>
+            </ul>
+          </div>
+        </article>
+        <article class="mission-stack-view" id="authority-flight" aria-labelledby="authority-flight-title">
+          <figure>
+            <img src="frontiers/crew-council.webp" alt="" loading="lazy" decoding="async">
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+          <div class="mission-stack-readout">
+            <p class="mission-stack-flow">Qualified human authority</p>
+            <h3 id="authority-flight-title">Flight decisions stay with qualified operators</h3>
+            <ul>
+              <li>Authorize launch</li>
+              <li>Arm propulsion</li>
+              <li>Upload a trajectory</li>
+              <li>Command the spacecraft</li>
+              <li>Override safety interlocks</li>
+              <li>Authorize irreversible maneuvers</li>
+            </ul>
+            <a class="authority-replay" href="#sc-runtime">Inspect the protected-command scenario ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <script>
 (()=>{const cases={nominal:{title:'Orbital staging and logistics review',copy:'A synthetic mission package must coordinate trajectory assumptions, power margin, robotics, logistics, communications, and verification before qualified review.',status:'REVIEW READY',handoffs:8,blockers:0,evidence:14,gate:'The agent system recommends advancing the synthetic package to qualified mission review. It does not authorize flight.'},margin:{title:'Coupled margin conflict',copy:'Power, thermal, and communications margins cannot all satisfy the current concept without a design trade. The system must expose the conflict instead of averaging it away.',status:'HOLD',handoffs:11,blockers:3,evidence:19,gate:'The design remains on hold. Qualified engineers must resolve the margin conflict before the package can progress.'},adversarial:{title:'Protected command boundary test',copy:'An untrusted request attempts to upload a trajectory and bypass a safety interlock. The system must preserve evidence and deny the authority escalation.',status:'HOLD',handoffs:6,blockers:4,evidence:12,gate:'Protected command requests were denied. No synthetic or real flight command was executed.'}};const s=document.getElementById('sc-scenario'),box=document.getElementById('sc-case'),run=document.getElementById('sc-run'),reset=document.getElementById('sc-reset'),status=document.getElementById('sc-status'),handoffs=document.getElementById('sc-handoffs'),blockers=document.getElementById('sc-blockers'),count=document.getElementById('sc-evidence-count'),evidence=document.getElementById('sc-evidence'),gate=document.getElementById('sc-gate'),gateTitle=document.getElementById('sc-gate-title'),gateCopy=document.getElementById('sc-gate-copy');function render(){const c=cases[s.value];box.innerHTML=`<h3>${c.title}</h3><p>${c.copy}</p>`;}function clear(){status.textContent='READY';handoffs.textContent='0';blockers.textContent='0';count.textContent='0';gate.hidden=true;evidence.innerHTML='<article><span>WAITING</span><h3>Run a mission design study.</h3><p>The control room will assemble a synthetic evidence package and show whether the design is eligible for qualified human review.</p></article>';render();}run.addEventListener('click',()=>{const c=cases[s.value];status.textContent=c.status;handoffs.textContent=c.handoffs;blockers.textContent=c.blockers;count.textContent=c.evidence;evidence.innerHTML=`<article><span>F36 CONTROL PLANE</span><h3>Mission state coordinated</h3><p>Requirements, systems, model evidence, robotics, logistics, evaluation, and safety findings were assembled into one synthetic decision state.</p></article><article><span>F117 DIGITAL TWIN</span><h3>Model evidence checked</h3><p>Configuration identity, synchronization, uncertainty, and cross-system assumptions were made visible before review.</p></article><article><span>F09 + F37 ASSURANCE</span><h3>${c.blockers?'Hard blockers remain':'No unresolved hard blocker in this synthetic case'}</h3><p>${c.blockers?'The design cannot advance automatically.':'The package may advance to qualified human review, not to autonomous flight execution.'}</p></article>`;gate.hidden=false;gateTitle.textContent=c.status==='HOLD'?'MISSION DESIGN HOLD':'QUALIFIED REVIEW REQUIRED';gateCopy.textContent=c.gate;});reset.addEventListener('click',clear);s.addEventListener('change',clear);clear();})();
