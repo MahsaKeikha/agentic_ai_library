@@ -75,4 +75,37 @@ document.addEventListener("click",e=>{if(!e.target.closest(".nav-dropdown"))clos
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const open=dropdowns.find(menu=>menu.open);closeAll();mobileMenu?.removeAttribute("open");open?.querySelector("summary")?.focus();});
 mobileMenu?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>mobileMenu.removeAttribute("open")));
 window.matchMedia("(min-width: 981px)").addEventListener?.("change",()=>{closeAll();mobileMenu?.removeAttribute("open");});
+
+/* Atlas command launcher: local navigation, no data collection. */
+const destinations=[
+['Architecture Atlas','170 systems · search by engineering domain','atlas.html','reference architecture catalog search'],
+['Demo Lab','Interactive agent simulations and runtime evidence','demo-lab.html','simulation execute decision room'],
+['Smart City','City explorer, SolarCity and district deployment twin','smart-city-agentic-ai.html','energy battery grid data center urban robotics'],
+['AGEWELL CITY','Care and aging infrastructure','agewell-city.html','healthcare aging dementia'],
+['ATLAS: SPACE','Space systems and mission scenarios','atlas-space.html','space aerospace'],
+['Flagship systems','Ten selected architectures','flagships.html','robotics digital twin factory'],
+['Verification','Readiness and authority assessment','verification.html','safety evaluation'],
+['Verification registry','Maturity and evidence records','verification-registry.html','trust audit'],
+['Evidence','Inspectable evidence','evidence.html','proof tests'],
+['See AI at Work','Business workflows','business-journey.html','business use cases'],
+['Client missions','Applied engineering scenarios','client-missions.html','mission'],
+['Training','Engineering education','training.html','course'],
+['AI Engineering Handbooks','Reference books','ai-engineering-handbooks.html','learn guide'],
+['Services','Architecture and readiness services','services.html','consulting'],
+['Discovery call','Interactive session brief and booking','book.html','meeting calendar'],
+['Partner program','Implementation partnerships','founding-partners.html','partner']
+];
+if(!document.querySelector('.atlas-launcher')){
+const nav=document.querySelector('.nav');
+if(nav&&typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function'){
+const trigger=document.createElement('button');trigger.type='button';trigger.className='atlas-launcher-trigger';trigger.textContent='Explore ⌘K';trigger.setAttribute('aria-label','Open Atlas command launcher');nav.insertBefore(trigger,nav.querySelector('.mobile-menu')||null);
+const dialog=document.createElement('dialog');dialog.className='atlas-launcher';dialog.setAttribute('aria-labelledby','atlas-launcher-title');dialog.innerHTML='<div class="atlas-launcher-inner"><div class="atlas-launcher-head"><h2 id="atlas-launcher-title">Explore Atlas</h2><button type="button" data-launch-close>Close ×</button></div><p>Search site experiences or sections on this page.</p><input type="search" aria-label="Search Atlas destinations" placeholder="Try robotics, energy, evidence…"><div class="atlas-launcher-results" aria-live="polite"></div></div>';document.body.append(dialog);
+const input=dialog.querySelector('input'),results=dialog.querySelector('.atlas-launcher-results');
+const sections=[...document.querySelectorAll('main section[id]')].filter(x=>x.querySelector('h2,h3')).map(x=>[x.querySelector('h2,h3').textContent.trim(),'On this page','#'+x.id,'section']);
+function render(){const q=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const matches=[...destinations,...sections].filter(d=>q.every(t=>d.join(' ').toLowerCase().includes(t)));results.replaceChildren();matches.forEach(([name,desc,href])=>{const a=document.createElement('a');a.href=href;const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=desc;a.append(strong,small);a.addEventListener('click',()=>dialog.close());results.append(a);});if(!matches.length)results.textContent='No matching destinations. Try a different search.';}
+function open(){if(!dialog.open){input.value='';render();dialog.showModal();input.focus();}}
+trigger.addEventListener('click',open);dialog.querySelector('[data-launch-close]').addEventListener('click',()=>dialog.close());input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus();}});document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}});dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
+}
+const bar=document.createElement('div');bar.className='atlas-reading-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';};window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();
+}
 })();
