@@ -151,3 +151,27 @@
     font-size: .8rem;
   }
 }
+
+.space-client .space-section-image {
+  display: block;
+  height: clamp(55px, 7vw, 85px);
+  object-fit: cover;
+  object-position: center 53%;
+}
+
+.mission-authority ul {
+  columns: 2 220px;
+  column-gap: 24px;
+  padding-inline-start: 17px;
+  margin-block: 8px 12px;
+  color: #bed1e2;
+  font-size: .9rem;
+}
+
+.mission-authority li {
+  break-inside: avoid;
+  margin-block-end: 4px;
+}
+
+.authority-replay { color: #9beaf4; }
+.authority-replay:focus-visible { outline: 2px solid #96eff7; outline-offset: 3px; }

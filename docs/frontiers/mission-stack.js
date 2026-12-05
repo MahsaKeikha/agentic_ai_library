@@ -1,6 +1,4 @@
-const missionStack = document.querySelector('.mission-stack');
-
-if (missionStack) {
+document.querySelectorAll('.mission-stack').forEach(missionStack => {
   const selector = missionStack.querySelector('.mission-stack-selector');
   const buttons = Array.from(selector.querySelectorAll('button'));
   const views = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
@@ -19,4 +17,11 @@ if (missionStack) {
 
   selectRole(0);
   selector.hidden = false;
-}
+});
+
+const authorityReplay = document.querySelector('.authority-replay');
+authorityReplay?.addEventListener('click', () => {
+  const scenario = document.getElementById('sc-scenario');
+  scenario.value = 'adversarial';
+  scenario.dispatchEvent(new Event('change', { bubbles: true }));
+});
