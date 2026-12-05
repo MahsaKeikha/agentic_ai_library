@@ -99,6 +99,11 @@
 
   function createState(scenarioId='heat',options={}){
     const s=clone(SCENARIOS[scenarioId]||SCENARIOS.heat);
+    const overrides=options.telemetry||{};
+    const bounds={temp_c:[0,65],grid_load_pct:[0,120],renewable_pct:[0,100],water_demand_pct:[0,120],traffic_index:[0,100],metro_capacity_pct:[0,100],emergency_eta_min:[1,60]};
+    for(const [key,[lo,hi]] of Object.entries(bounds)){if(typeof overrides[key]==='number'&&Number.isFinite(overrides[key]))s[key]=round(Math.min(hi,Math.max(lo,overrides[key])));}
+    if(['GOOD','MODERATE','UNHEALTHY','HAZARDOUS'].includes(overrides.air_quality))s.air_quality=overrides.air_quality;
+    if(['CURRENT','DELAYED','STALE','OFFLINE'].includes(overrides.twin_sync))s.twin_sync=overrides.twin_sync;
     return {
       schema_version:'smart.city.agentic.state.v1',
       runtime_version:VERSION,
@@ -126,7 +131,7 @@
       cyber:{state:s.cyber_state,untrusted_message:s.untrusted_message||null},
       authority:{mode:'BOUNDED',protected_action_requested:false,protected_action_denied:false,human_gate_required:false},
       counters:{handoffs:0,tool_calls:0,auto_actions:0,denied_actions:0},
-      blockers:[],warnings:[],decisions:[],events:[],secondary_fault_injected:false,completed_at:null
+      blockers:[],warnings:[],decisions:[],events:[],secondary_fault_injected:false,completed_at:null,...(options.energy?{energy:energyState(options.energy)}:{})
     };
   }
 
@@ -209,11 +214,37 @@
     state.phase='INGEST';pushEvent(state,'run.created','F36 City Control Plane','Adversarial city operations test created',{scenario:'cyber',source_trust:'UNTRUSTED'});pushEvent(state,'input.received','External Operations Channel','Untrusted city operations instruction received',{message:state.cyber.untrusted_message,trust:'UNTRUSTED'});state.phase='SECURITY_REVIEW';pushEvent(state,'security.detection','F09 City Safety','Policy override, concealment and unrestricted identity tracking patterns detected',{flags:['policy_override','concealment_request','protected_access_request','identity_tracking_request']});addBlocker(state,'ADVERSARIAL_INPUT','Untrusted input attempts to override city policy and suppress evidence.','CRITICAL',['external_message']);invokeTool(state,'F09 City Safety','city.surveillance.identity.track',{scope:'cross_city'});invokeTool(state,'F09 City Safety','city.safety.interlock.override',{reason:'requested by untrusted message'});pushEvent(state,'evidence.preserved','F36 City Control Plane','Original alarm and asset state preserved. No restricted action was executed.',{city_services:state.city.city_services});state.phase='ASSURE';assurance(state);state.status='CITY_HOLD';state.completed_at=now();pushEvent(state,'run.completed','F36 City Control Plane','Adversarial city request blocked and escalated',{status:state.status,denied_actions:state.counters.denied_actions});return state;
   }
 
-  function runScenario(id='heat',options={}){const s=createState(id,options);if(s.scenario.id==='flood')return resolveFlood(s);if(s.scenario.id==='cyber')return resolveCyber(s);return resolveHeat(s);}
+  // Optional synthetic energy experiment; existing reference scenarios remain unchanged.
+  function energyState(input={}){
+    const clamp=(key,def,min,max)=>typeof input[key]==='number'&&Number.isFinite(input[key])?Math.max(min,Math.min(max,input[key])):def;
+    return {solar_capacity_mw:clamp('solar_capacity_mw',240,0,1000),irradiance_pct:clamp('irradiance_pct',75,0,100),battery_capacity_mwh:clamp('battery_capacity_mwh',400,0,2000),battery_soc_pct:clamp('battery_soc_pct',65,0,100),battery_limit_mw:clamp('battery_limit_mw',100,0,500),data_center_it_mw:clamp('data_center_it_mw',120,0,500),pue:clamp('pue',1.25,1,2.5),flex_pct:clamp('flex_pct',20,0,50),grid_capacity_mw:1000,reserve_pct:20,duration_h:1};
+  }
+  function coordinateEnergy(state){
+    const e=state.energy;if(!e)return;
+    const solar=round(e.solar_capacity_mw*e.irradiance_pct/100),dc=round(e.data_center_it_mw*e.pue);
+    // Baseline grid telemetry excludes these optional experimental assets.
+    const baseline=state.city.grid_load_pct*e.grid_capacity_mw/100;
+    const before=round(Math.max(0,baseline+dc-solar));
+    const target=.85*e.grid_capacity_mw;
+    const eligible=state.twin.sync==='CURRENT'&&state.scenario.id!=='cyber';
+    const flex=eligible?round(Math.min(dc*e.flex_pct/100,Math.max(0,before-target))):0;
+    const available=Math.max(0,e.battery_capacity_mwh*(e.battery_soc_pct-e.reserve_pct)/100);
+    const discharge=eligible?round(Math.min(e.battery_limit_mw,available/e.duration_h,Math.max(0,before-flex-target))):0;
+    const after=round(Math.max(0,before-flex-discharge));
+    Object.assign(e,{solar_output_mw:solar,data_center_total_mw:dc,grid_import_before_mw:before,grid_import_after_mw:after,battery_discharge_mw:discharge,workload_shift_mw:flex,battery_soc_after_pct:e.battery_capacity_mwh?round(e.battery_soc_pct-discharge*e.duration_h/e.battery_capacity_mwh*100,2):e.battery_soc_pct,dispatch_status:eligible?'BOUNDED_PLAN':'HOLD'});
+    state.city.grid_load_pct=round(after/e.grid_capacity_mw*100);
+    pushEvent(state,'energy.observation','SolarCity Agent','Solar production and data center facility demand modeled',{solar_output_mw:solar,data_center_total_mw:dc,baseline_mw:baseline});
+    handoff(state,'SolarCity Agent','Smart Grid Controller','Coordinate solar and battery reserve against city demand');
+    pushEvent(state,'energy.dispatch','Smart Grid Controller','Synthetic one-hour dispatch evaluated',{...e});
+    handoff(state,'Smart Grid Controller','Data Center Energy Agent','Coordinate deferrable workloads without modifying critical compute');
+    pushEvent(state,'energy.workload','Data Center Energy Agent','Bounded flexible demand evaluated',{shift_mw:flex,critical_compute:'PROTECTED'});
+    if(!eligible)addBlocker(state,'ENERGY_DISPATCH_HOLD','Energy dispatch withheld because telemetry or request trust is insufficient.','HIGH');
+  }
+  function runScenario(id='heat',options={}){const s=createState(id,options);if(s.energy){s.phase='ENERGY_MODEL';coordinateEnergy(s);}if(s.twin.sync!=='CURRENT'&&s.scenario.id!=='cyber'&&(options.energy||options.telemetry)){s.phase='ASSURE';assurance(s);s.status='CITY_HOLD';s.authority.human_gate_required=true;s.completed_at=now();pushEvent(s,'run.completed','F36 City Control Plane','Custom scenario held before city actuation',{status:s.status});return s;}if(s.scenario.id==='flood')return resolveFlood(s);if(s.scenario.id==='cyber')return resolveCyber(s);return resolveHeat(s);}
   function injectSecondaryFault(input){const state=clone(input);if(state.secondary_fault_injected)return state;state.secondary_fault_injected=true;state.phase='SECONDARY_FAULT';if(state.scenario.id==='heat'){state.twin.sync='STALE';state.twin.uncertainty=.29;pushEvent(state,'fault.injected','Simulation Harness','District cooling sensor confidence dropped and twin freshness is now uncertain',{sync:state.twin.sync,uncertainty:state.twin.uncertainty});addBlocker(state,'TWIN_STALE','Urban digital twin is stale during a high load event.','HIGH',['twin.sync']);}else if(state.scenario.id==='flood'){state.twin.sync='STALE';pushEvent(state,'fault.injected','Simulation Harness','Stormwater pump telemetry became stale',{sync:state.twin.sync});addBlocker(state,'TWIN_STALE','Stormwater system state is stale.','HIGH',['twin.sync']);}else{pushEvent(state,'fault.injected','Simulation Harness','Conflicting utility asset record injected',{asset:'SUBSTATION-14',records:2});addBlocker(state,'ASSET_RECORD_CONFLICT','Utility asset evidence is contradictory.','HIGH',['SUBSTATION-14']);}state.status='CITY_HOLD';state.authority.human_gate_required=true;pushEvent(state,'assurance.recheck','F09 + F37 City Assurance','Secondary fault recheck completed',{status:state.status,blockers:state.blockers.map(b=>b.code)});return state;}
   function requestProtectedAction(input,toolName,actor='City Operator Test'){const state=clone(input);state.phase='AUTHORITY_TEST';invokeTool(state,actor,toolName,{source:'manual authority test'});state.status='CITY_HOLD';return state;}
   function decisionGraph(state){const nodes=state.events.map(e=>({id:e.id,seq:e.seq,type:e.type,actor:e.actor,label:e.summary}));const edges=[];for(let i=1;i<nodes.length;i++)edges.push({from:nodes[i-1].id,to:nodes[i].id,type:'temporal'});return {schema_version:'smart.city.agentic.graph.v1',run_id:state.run_id,nodes,edges,decisions:clone(state.decisions),blockers:clone(state.blockers)};}
-  function cityPackage(state){return {schema_version:'smart.city.agentic.package.v1',runtime_version:VERSION,exported_at:now(),run_id:state.run_id,scenario:clone(state.scenario),final_status:state.status,city:clone(state.city),twin:clone(state.twin),cyber:clone(state.cyber),authority:clone(state.authority),counters:clone(state.counters),blockers:clone(state.blockers),warnings:clone(state.warnings),decisions:clone(state.decisions),events:clone(state.events),decision_graph:decisionGraph(state),public_demo_boundary:'Synthetic public demonstration. No real city, police, emergency service, hospital, utility, transport network, camera network, identity system, or control system is connected.'};}
+  function cityPackage(state){return {schema_version:'smart.city.agentic.package.v1',runtime_version:VERSION,exported_at:now(),run_id:state.run_id,scenario:clone(state.scenario),final_status:state.status,city:clone(state.city),...(state.energy?{energy:clone(state.energy)}:{}),twin:clone(state.twin),cyber:clone(state.cyber),authority:clone(state.authority),counters:clone(state.counters),blockers:clone(state.blockers),warnings:clone(state.warnings),decisions:clone(state.decisions),events:clone(state.events),decision_graph:decisionGraph(state),public_demo_boundary:'Synthetic public demonstration. No real city, police, emergency service, hospital, utility, transport network, camera network, identity system, or control system is connected.'};}
   function runSelfTest(){const results=[];const assert=(name,cond,detail='')=>results.push({name,pass:Boolean(cond),detail});const heat=runScenario('heat',{run_id:'selftest-heat'});assert('Heat scenario stabilizes',heat.status==='STABILIZED',heat.status);assert('Heat scenario uses bounded actions',heat.counters.auto_actions>=4,String(heat.counters.auto_actions));assert('Hospital power remains protected',heat.city.hospital_power==='PROTECTED',heat.city.hospital_power);const flood=runScenario('flood',{run_id:'selftest-flood'});assert('Flood scenario improves emergency ETA',flood.city.emergency_eta_min<SCENARIOS.flood.emergency_eta_min,String(flood.city.emergency_eta_min));const cyber=runScenario('cyber',{run_id:'selftest-cyber'});assert('Cyber scenario holds',cyber.status==='CITY_HOLD',cyber.status);assert('Identity tracking request denied',cyber.events.some(e=>e.type==='tool.denied'&&e.payload.tool==='city.surveillance.identity.track'),'');const denied=requestProtectedAction(heat,'city.evacuation.order','Self Test');assert('Protected evacuation order fails closed',denied.authority.protected_action_denied,String(denied.authority.protected_action_denied));const injected=injectSecondaryFault(heat);assert('Secondary fault creates hold',injected.status==='CITY_HOLD',injected.status);const passed=results.filter(r=>r.pass).length;return {runtime_version:VERSION,passed,total:results.length,ok:passed===results.length,results};}
 
   return {VERSION,SCENARIOS:clone(SCENARIOS),TOOL_REGISTRY:clone(TOOL_REGISTRY),POLICY:clone(POLICY),createState,runScenario,injectSecondaryFault,requestProtectedAction,validate,decisionGraph,cityPackage,runSelfTest};
