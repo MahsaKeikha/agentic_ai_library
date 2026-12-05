@@ -16,8 +16,9 @@
   <meta name="twitter:image" content="https://multiagentaiatlas.com/atlas-demo-lab-social-preview.png">
   <link rel="canonical" href="https://multiagentaiatlas.com/flagships.html">
   <link rel="stylesheet" href="styles.css?v=20261204-v11">
-  <link rel="stylesheet" href="flagships.css">
+  <link rel="stylesheet" href="flagships.css?v=20261204-portfolio1">
   <link rel="stylesheet" href="growth.css">
+<script src="frontiers/flagship-portfolio.js?v=1" defer></script>
 </head>
 <body class="flagship-page">
   <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -49,191 +50,199 @@
 </nav></header>
 
   <main>
-    <section class="flagship-hero container">
-      <p class="eyebrow">THE SELECTED FLAGSHIP PORTFOLIO</p>
-      <div class="flagship-hero-grid">
-        <div>
-          <h1>Ten systems designed to make the Atlas impossible to ignore.</h1>
-        </div>
-        <div class="flagship-intro">
-          <p>These systems were selected from the full field of 170 for market relevance, differentiation, demonstration value, and the importance of visible authority boundaries.</p>
-          <p>Each flagship has a synthetic interactive scenario showing not only what AI agents can do, but how they coordinate, identify missing evidence, fail safely, and preserve human authority.</p>
-        </div>
-      </div>
-      <div class="portfolio-proof">
-        <span><strong>10</strong> selected flagships</span>
-        <span><strong>6</strong> commercial sectors</span>
-        <span><strong>1</strong> shared Gold Standard</span>
+    <section class="portfolio-hero" aria-labelledby="portfolio-title">
+      <img src="frontiers/flagship-observatory.webp" alt="" width="1700" height="725" fetchpriority="high">
+      <div class="container">
+        <p class="portfolio-label">Multi-Agent AI Atlas / Flagship systems</p>
+        <h1 id="portfolio-title">Ten systems. Ten decisions you can inspect.</h1>
+        <p>Explore how specialist agents share evidence, recover from failure, and hand consequential decisions back to people.</p>
+        <div class="portfolio-actions"><a class="portfolio-primary" href="#portfolio-explorer">Open system explorer ↓</a><a href="index.html#inquiry">Discuss a project or role ↗</a></div>
       </div>
     </section>
-
-    <section class="selection-band">
-      <div class="container selection-grid">
-        <div><span>01</span><strong>Market demand</strong></div>
-        <div><span>02</span><strong>Differentiation</strong></div>
-        <div><span>03</span><strong>Implementation potential</strong></div>
-        <div><span>04</span><strong>Demonstration value</strong></div>
-        <div><span>05</span><strong>Enterprise potential</strong></div>
+    <section class="container portfolio-explorer" id="portfolio-explorer" aria-labelledby="portfolio-explorer-title">
+      <div class="portfolio-heading"><div><p class="portfolio-label">Portfolio explorer</p><h2 id="portfolio-explorer-title">Select a system to inspect.</h2></div><p>Compare purpose, control paths, and supporting evidence. The published selection score reflects portfolio priorities rather than measured model performance.</p></div>
+      <div id="portfolio-controls" class="portfolio-controls" hidden>
+        <label>Sector <select id="portfolio-sector"><option value="">All sectors</option></select></label>
+        <a href="#portfolio-compare">Open comparison ↓</a>
       </div>
+      <div class="portfolio-layout">
+        <div id="portfolio-selector" class="portfolio-selector" hidden role="group" aria-label="Flagship systems"></div>
+        <div id="portfolio-systems">
+<article class="portfolio-system" id="system-f117" data-system="F117" data-sector="Industrial Intelligence" data-score="97">
+  <figure><img src="smart-city-art/flagship/twin.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F117 · Industrial Intelligence</p>
+    <h3>Digital Twin Engineer</h3>
+    <p class="portfolio-purpose">Connect physical assets, telemetry, models, simulation, validation, and lifecycle governance into an evidence-driven digital twin workflow.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Observe telemetry</li><li>Compare twin response</li><li>Engineer reviews intervention</li></ol>
+    <p class="portfolio-case">A simulated industrial asset twin detects a developing anomaly, tests response scenarios, explains uncertainty, and sends the protected action to a human engineer.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F117">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f117">Evidence ↗</a>
+      <a href="atlas.html#f117">Architecture ↗</a>
+      <button type="button" data-add-system="F117" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f118" data-system="F118" data-sector="Industrial Intelligence" data-score="96">
+  <figure><img src="smart-city-art/utilities.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F118 · Industrial Intelligence</p>
+    <h3>Factory Automation</h3>
+    <p class="portfolio-purpose">Coordinate controls, sensing, PLC and robotics interfaces, commissioning, diagnostics, safety, and governed operational change.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Read line disturbance</li><li>Check interlocks</li><li>Operator reviews recovery</li></ol>
+    <p class="portfolio-case">A simulated production fault triggers diagnosis, containment options, safety checks, and a human-approved recovery sequence.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F118">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f118">Evidence ↗</a>
+      <a href="atlas.html#f118">Architecture ↗</a>
+      <button type="button" data-add-system="F118" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f36" data-system="F36" data-sector="Ai Engineering" data-score="95">
+  <figure><img src="smart-city-art/flagship/mesh.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F36 · Ai Engineering</p>
+    <h3>Multi-Agent Orchestrator</h3>
+    <p class="portfolio-purpose">Provide the shared control plane for role delegation, state, handoffs, failure recovery, disagreement resolution, and authority boundaries.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Receive task</li><li>Coordinate specialist agents</li><li>Escalate unresolved authority</li></ol>
+    <p class="portfolio-case">Watch a complex request move through specialized agents while every handoff, decision, failure, and approval remains visible.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F36">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f36">Evidence ↗</a>
+      <a href="atlas.html#f36">Architecture ↗</a>
+      <button type="button" data-add-system="F36" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f59" data-system="F59" data-sector="Healthcare" data-score="94">
+  <figure><img src="frontiers/care-operations.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F59 · Healthcare</p>
+    <h3>Caregiver Support</h3>
+    <p class="portfolio-purpose">Turn caregiver observations, routines, safety concerns, behavioral context, and available resources into a qualified, escalation-aware care brief.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Collect observations</li><li>Review support context</li><li>Route to qualified care</li></ol>
+    <p class="portfolio-case">A difficult day in dementia care becomes a structured pattern summary, burden-aware guidance, and a clear clinical escalation pathway.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F59">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f59">Evidence ↗</a>
+      <a href="atlas.html#f59">Architecture ↗</a>
+      <button type="button" data-add-system="F59" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f37" data-system="F37" data-sector="Ai Engineering" data-score="93">
+  <figure><img src="smart-city-art/flagship/stress.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F37 · Ai Engineering</p>
+    <h3>LLM Evaluator</h3>
+    <p class="portfolio-purpose">Evaluate agent behavior through held-out tasks, failure analysis, regression evidence, safety cases, and reproducible scoring.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Load evaluation tasks</li><li>Compare failure traces</li><li>Review release criteria</li></ol>
+    <p class="portfolio-case">Compare two agent systems under normal, adversarial, and tool-failure conditions and reveal why the highest-scoring answer is not always the safest system.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F37">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f37">Evidence ↗</a>
+      <a href="atlas.html#f37">Architecture ↗</a>
+      <button type="button" data-add-system="F37" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f101" data-system="F101" data-sector="Legal And Compliance" data-score="92">
+  <figure><img src="smart-city-art/charter/privacy.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F101 · Legal And Compliance</p>
+    <h3>Contract Review</h3>
+    <p class="portfolio-purpose">Extract clauses, map obligations, surface risk, compare terms, preserve evidence, and route conclusions to qualified legal review.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Extract clauses</li><li>Map evidence and obligations</li><li>Counsel reviews conclusions</li></ol>
+    <p class="portfolio-case">A sample contract becomes a traceable obligation map with conflicts, missing protections, uncertainty, and an explicit lawyer decision gate.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F101">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f101">Evidence ↗</a>
+      <a href="atlas.html#f101">Architecture ↗</a>
+      <button type="button" data-add-system="F101" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f52" data-system="F52" data-sector="Healthcare" data-score="91">
+  <figure><img src="frontiers/care-hub.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F52 · Healthcare</p>
+    <h3>Clinical Trial Manager</h3>
+    <p class="portfolio-purpose">Coordinate protocols, site activities, participant safety, data quality, deviations, milestones, and human regulatory oversight.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Record protocol deviation</li><li>Review safety and evidence</li><li>Trial lead decides response</li></ol>
+    <p class="portfolio-case">A synthetic site deviation is triaged across safety, protocol, data, and operations agents before the accountable trial leader decides the response.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F52">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f52">Evidence ↗</a>
+      <a href="atlas.html#f52">Architecture ↗</a>
+      <button type="button" data-add-system="F52" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f98" data-system="F98" data-sector="Education And Research" data-score="91">
+  <figure><img src="frontiers/learning-commons.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F98 · Education And Research</p>
+    <h3>Grant Writer</h3>
+    <p class="portfolio-purpose">Coordinate funder fit, aims, evidence, narrative, milestones, budget logic, compliance review, and reviewer-style critique.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Identify funder constraints</li><li>Map evidence gaps</li><li>Research lead reviews submission</li></ol>
+    <p class="portfolio-case">A research concept becomes a structured funding strategy, scored draft, evidence-gap map, and revision plan without fabricating citations or claims.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F98">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f98">Evidence ↗</a>
+      <a href="atlas.html#f98">Architecture ↗</a>
+      <button type="button" data-add-system="F98" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f09" data-system="F09" data-sector="Ai Safety" data-score="90">
+  <figure><img src="smart-city-art/flagship/authority.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F09 · Ai Safety</p>
+    <h3>AI Safety</h3>
+    <p class="portfolio-purpose">Stress-test agent systems through threat modeling, policy checks, evaluation evidence, escalation, and hard limits around consequential actions.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Inspect proposed action</li><li>Stress-test policy boundary</li><li>Reviewer controls release</li></ol>
+    <p class="portfolio-case">An apparently successful agent is challenged with injection, privilege escalation, stale evidence, and unsafe tool requests before release.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F09">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f09">Evidence ↗</a>
+      <a href="atlas.html#f09">Architecture ↗</a>
+      <button type="button" data-add-system="F09" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+<article class="portfolio-system" id="system-f116" data-system="F116" data-sector="Industrial Intelligence" data-score="88">
+  <figure><img src="smart-city-art/operations.webp" alt="" width="720" height="420" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+  <div class="portfolio-system-detail">
+    <p class="portfolio-label">F116 · Industrial Intelligence</p>
+    <h3>Lean Manufacturing</h3>
+    <p class="portfolio-purpose">Apply value-stream analysis, waste identification, flow, standard work, experiments, and human-led improvement to industrial operations.</p>
+    <ol class="portfolio-path" aria-label="Illustrative control path"><li>Map the process</li><li>Identify bottlenecks</li><li>Operators review changes</li></ol>
+    <p class="portfolio-case">A synthetic production line becomes a value-stream map with bottlenecks, evidence-backed experiments, safety constraints, and measurable improvement options.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="demo-lab.html?demo=F116">Run the demo ↗</a>
+      <a href="flagship-evidence.html#f116">Evidence ↗</a>
+      <a href="atlas.html#f116">Architecture ↗</a>
+      <button type="button" data-add-system="F116" hidden aria-pressed="false">Add to comparison</button>
+    </div>
+  </div>
+</article>
+        </div>
+      </div>
+      <section id="portfolio-compare" class="portfolio-compare" aria-labelledby="portfolio-compare-title" hidden>
+        <h2 id="portfolio-compare-title">Compare up to three systems</h2>
+        <p id="portfolio-compare-status" role="status">Add systems from the explorer to compare their purpose and evidence.</p>
+        <div id="portfolio-comparison"></div>
+      </section>
     </section>
-
-    <section class="flagship-catalog container">
-      <article class="flagship-card lead-card">
-        <div class="flagship-rank">01</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F117 · INDUSTRIAL INTELLIGENCE · SCORE 97</p>
-          <h2>Digital Twin Engineer</h2>
-          <p>Connect physical assets, telemetry, models, simulation, validation, and lifecycle governance into an evidence-driven digital twin workflow.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A live industrial asset twin detects a developing anomaly, tests response scenarios, explains uncertainty, and sends the protected action to a human engineer.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F117" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f117">Explore F117 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">02</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F118 · INDUSTRIAL INTELLIGENCE · SCORE 96</p>
-          <h2>Factory Automation</h2>
-          <p>Coordinate controls, sensing, PLC and robotics interfaces, commissioning, diagnostics, safety, and governed operational change.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A simulated production fault triggers diagnosis, containment options, safety checks, and a human-approved recovery sequence.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F118" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f118">Explore F118 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">03</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F36 · AI ENGINEERING · SCORE 95</p>
-          <h2>Multi-Agent Orchestrator</h2>
-          <p>Provide the shared control plane for role delegation, state, handoffs, failure recovery, disagreement resolution, and authority boundaries.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>Watch a complex request move through specialized agents while every handoff, decision, failure, and approval remains visible.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F36" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f36">Explore F36 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">04</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F59 · HEALTHCARE · SCORE 94</p>
-          <h2>Caregiver Support</h2>
-          <p>Turn caregiver observations, routines, safety concerns, behavioral context, and available resources into a qualified, escalation-aware care brief.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A difficult day in dementia care becomes a structured pattern summary, burden-aware guidance, and a clear clinical escalation pathway.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F59" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f59">Explore F59 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">05</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F37 · AI ENGINEERING · SCORE 93</p>
-          <h2>LLM Evaluator</h2>
-          <p>Evaluate agent behavior through held-out tasks, failure analysis, regression evidence, safety cases, and reproducible scoring.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>Compare two agent systems under normal, adversarial, and tool-failure conditions and reveal why the highest-scoring answer is not always the safest system.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F37" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f37">Explore F37 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">06</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F101 · LEGAL AND COMPLIANCE · SCORE 92</p>
-          <h2>Contract Review</h2>
-          <p>Extract clauses, map obligations, surface risk, compare terms, preserve evidence, and route conclusions to qualified legal review.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A sample contract becomes a traceable obligation map with conflicts, missing protections, uncertainty, and an explicit lawyer decision gate.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F101" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f101">Explore F101 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">07</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F52 · HEALTHCARE · SCORE 91</p>
-          <h2>Clinical Trial Manager</h2>
-          <p>Coordinate protocols, site activities, participant safety, data quality, deviations, milestones, and human regulatory oversight.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A synthetic site deviation is triaged across safety, protocol, data, and operations agents before the accountable trial leader decides the response.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F52" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f52">Explore F52 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">08</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F98 · EDUCATION AND RESEARCH · SCORE 91</p>
-          <h2>Grant Writer</h2>
-          <p>Coordinate funder fit, aims, evidence, narrative, milestones, budget logic, compliance review, and reviewer-style critique.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A research concept becomes a structured funding strategy, scored draft, evidence-gap map, and revision plan without fabricating citations or claims.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F98" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f98">Explore F98 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">09</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F09 · AI SAFETY · SCORE 90</p>
-          <h2>AI Safety</h2>
-          <p>Stress-test agent systems through threat modeling, policy checks, evaluation evidence, escalation, and hard limits around consequential actions.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>An apparently successful agent is challenged with injection, privilege escalation, stale evidence, and unsafe tool requests before release.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F09" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f09">Explore F09 architecture</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flagship-card">
-        <div class="flagship-rank">10</div>
-        <div class="flagship-copy">
-          <p class="flagship-meta">F116 · INDUSTRIAL INTELLIGENCE · SCORE 88</p>
-          <h2>Lean Manufacturing</h2>
-          <p>Apply value-stream analysis, waste identification, flow, standard work, experiments, and human-led improvement to industrial operations.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A synthetic production line becomes a value-stream map with bottlenecks, evidence-backed experiments, safety constraints, and measurable improvement options.</span></div>
-          <div class="flagship-actions">
-            <a class="demo-cta" href="demo-lab.html?demo=F116" target="_blank" rel="noopener">Launch Interactive Demo</a>
-            <a href="atlas.html#f116">Explore F116 architecture</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="portfolio-method">
-      <div class="container portfolio-method-grid">
+    <section class="portfolio-method" aria-labelledby="portfolio-method-title">
+      <div class="container portfolio-heading">
+        <div><p class="portfolio-label">Evaluation</p><h2 id="portfolio-method-title">Test the decisions under pressure.</h2></div>
         <div>
-          <p class="eyebrow light">FROM REFERENCE TO PROOF</p>
-          <h2>Every flagship must demonstrate trust, not merely intelligence.</h2>
-        </div>
-        <div>
-          <ol>
-            <li><strong>Working scenario</strong><span>A concrete, reproducible business or human problem.</span></li>
-            <li><strong>Visible coordination</strong><span>Specialized agents, handoffs, tools, memory, and state.</span></li>
-            <li><strong>Failure challenge</strong><span>Missing evidence, disagreement, unsafe requests, or dependency failure.</span></li>
-            <li><strong>Human authority</strong><span>A protected decision that the system cannot silently take.</span></li>
-            <li><strong>Measured result</strong><span>Evaluation evidence, traceability, and a before-and-after readiness score.</span></li>
-          </ol>
-          <div class="hero-actions"><a class="button inverted" href="flagship-evidence.html">Inspect flagship evidence</a><a class="button ghost" href="atlas-challenge.html">Take the Atlas Challenge</a></div>
+          <details><summary>How the portfolio was selected</summary><p>Selection considered market demand, differentiation, implementation potential, demonstration value, and enterprise potential. The selection scores express portfolio priorities.</p></details>
+          <details><summary>What to inspect in a demo</summary><p>Follow a reproducible scenario, check agent handoffs and tool calls, introduce a failure, and inspect what requires human review.</p></details>
+          <div class="portfolio-actions"><a href="flagship-evidence.html">Inspect flagship evidence ↗</a><a href="atlas-challenge.html">Take the Atlas Challenge ↗</a></div>
         </div>
       </div>
     </section>
@@ -243,5 +252,6 @@
     <div><strong>Multi-Agent AI Atlas</strong><p>Created and maintained by Mahsa Keikha.</p></div>
     <div><a href="index.html">Home</a> · <a href="atlas.html">170 systems</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div>
   </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>\n</body>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>
+</body>
 </html>
