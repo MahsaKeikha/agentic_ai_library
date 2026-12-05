@@ -12,6 +12,8 @@
 </style>
 <link rel="stylesheet" href="frontiers/mission-room-brief.css?v=command-deck">
 <script src="frontiers/mission-room-brief.js?v=command-deck" defer></script>
+<link rel="stylesheet" href="frontiers/mission-stack.css">
+<script src="frontiers/mission-stack.js" defer></script>
 </head>
 <body class="space-client">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a><div class="nav-links"><a href="business-journey.html">See AI at Work</a><details class="nav-dropdown"><summary>Explore <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="smart-city-agentic-ai.html">Smart City Agentic AI</a><a href="agewell-city.html">AGEWELL CITY</a><a href="atlas-space.html">ATLAS: SPACE</a><a href="demo-lab.html">Demo Lab</a></div></details><details class="nav-dropdown nav-services group-active"><summary>Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="services.html">Services Overview</a><a href="client-missions.html">Client Mission Controls</a><a href="book.html">Book a Discovery Call</a></div></details><a class="nav-cta" href="founding-partners.html">Partner Program</a></div><details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel"><a href="client-missions.html">Client Mission Controls</a><a href="atlas-space.html">ATLAS: SPACE</a><a href="book.html">Book a Discovery Call</a></div></details></nav></header>
@@ -35,7 +37,92 @@
 <details class="container room-program"><summary>Fictional program profile</summary><aside class="sc-card"><span>FICTIONAL DEMONSTRATION PROGRAM</span><h2>Aurora Deep Space Logistics Pathfinder</h2><dl><div><dt>Program type</dt><dd>Autonomous logistics study</dd></div><div><dt>Mission scope</dt><dd>Orbital staging + surface deployment</dd></div><div><dt>Design horizon</dt><dd>Concept through preliminary design</dd></div><div><dt>Critical trades</dt><dd>Trajectory, power, thermal, comms</dd></div><div><dt>Protected authority</dt><dd>Qualified mission personnel</dd></div></dl></aside></details><nav class="container room-section-nav" aria-label="In this mission"><a href="#mission-scope">Scope</a><a href="#mission-architecture">Design tradeoffs</a><a href="#sc-runtime">Runtime</a><a href="#mission-review">Review</a></nav>
 
 <section id="mission-scope" class="sc-scope room-region"><div class="room-section-art" style="--section-art:url(frontiers/space-civilization.webp)" aria-hidden="true"></div><div class="container"><div><span>MISSION LAYER</span><b>REQUIREMENTS</b></div><div><span>MISSION LAYER</span><b>TRAJECTORY</b></div><div><span>MISSION LAYER</span><b>SPACECRAFT SYSTEMS</b></div><div><span>MISSION LAYER</span><b>DIGITAL TWIN</b></div><div><span>MISSION LAYER</span><b>MISSION ASSURANCE</b></div></div></section>
-<section id="mission-architecture" class="sc-section room-region"><div class="room-section-art" style="--section-art:url(frontiers/orbital-shipyard.webp)" aria-hidden="true"></div><div class="container"><div class="sc-head"><div><p class="eyebrow">01 / MISSION DESIGN STACK</p><h2>A plausible trajectory is not a complete mission design.</h2></div><p>Trajectory, propulsion, mass, power, thermal control, communications, robotics, logistics, fault protection, operations, verification, and residual risk must agree before a design package can progress.</p></div><div class="sc-stack"><article><span>F36</span><h3>Multi-Agent Orchestrator</h3><p>Coordinates tasks, shared state, specialist handoffs, disagreements, blockers, and approval eligibility.</p></article><article><span>F86</span><h3>Space Mission Design</h3><p>Owns mission requirements, architecture, trajectory assumptions, spacecraft margins, and review evidence.</p></article><article><span>F117</span><h3>Mission Digital Twin</h3><p>Separates measured state, modeled state, configuration identity, synchronization, and uncertainty.</p></article><article><span>F12</span><h3>Robotics Operations</h3><p>Plans synthetic inspection, deployment, and logistics work inside explicit operating boundaries.</p></article><article><span>F37</span><h3>Evaluation</h3><p>Tests evidence completeness, consistency, robustness, and regression behavior before review.</p></article><article><span>F09</span><h3>Mission Safety</h3><p>Detects permission escalation, unsafe overrides, concealed evidence, and protected command requests.</p></article></div></div></section>
+<section id="mission-architecture" class="sc-section room-region mission-stack">
+  <div class="container">
+    <header class="mission-stack-heading">
+      <div><p class="eyebrow">Mission design stack</p><h2>One mission, six engineering roles</h2></div>
+      <p>Explore how the design team connects trajectory and spacecraft constraints with logistics, verification, and mission safety.</p>
+    </header>
+    <div class="mission-stack-console">
+      <div class="mission-stack-selector" role="group" aria-label="Inspect a mission engineering role" hidden>
+          <button type="button" aria-controls="stack-F36" aria-pressed="false"><span>F36</span>Multi-Agent Orchestrator</button>
+          <button type="button" aria-controls="stack-F86" aria-pressed="false"><span>F86</span>Space Mission Design</button>
+          <button type="button" aria-controls="stack-F117" aria-pressed="false"><span>F117</span>Mission Digital Twin</button>
+          <button type="button" aria-controls="stack-F12" aria-pressed="false"><span>F12</span>Robotics Operations</button>
+          <button type="button" aria-controls="stack-F37" aria-pressed="false"><span>F37</span>Evaluation</button>
+          <button type="button" aria-controls="stack-F09" aria-pressed="false"><span>F09</span>Mission Safety</button>
+      </div>
+      <div class="mission-stack-views" aria-live="polite">
+          <article class="mission-stack-view" id="stack-F36" aria-labelledby="stack-title-F36">
+            <figure>
+              <img src="frontiers/mission-network.webp" alt="Mission coordination network" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Shared state → specialist handoffs</p>
+              <h3 id="stack-title-F36">Multi-Agent Orchestrator</h3>
+              <p>Coordinates tasks, shared state, specialist handoffs, disagreements, blockers, and approval eligibility.</p>
+            </div>
+          </article>
+          <article class="mission-stack-view" id="stack-F86" aria-labelledby="stack-title-F86">
+            <figure>
+              <img src="frontiers/orbital-shipyard.webp" alt="Spacecraft at an orbital shipyard" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Requirements → spacecraft margins</p>
+              <h3 id="stack-title-F86">Space Mission Design</h3>
+              <p>Owns mission requirements, architecture, trajectory assumptions, spacecraft margins, and review evidence.</p>
+            </div>
+          </article>
+          <article class="mission-stack-view" id="stack-F117" aria-labelledby="stack-title-F117">
+            <figure>
+              <img src="frontiers/habitat-cutaway.webp" alt="Cutaway of a conceptual space habitat" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Measured state → model comparison</p>
+              <h3 id="stack-title-F117">Mission Digital Twin</h3>
+              <p>Separates measured state, modeled state, configuration identity, synchronization, and uncertainty.</p>
+            </div>
+          </article>
+          <article class="mission-stack-view" id="stack-F12" aria-labelledby="stack-title-F12">
+            <figure>
+              <img src="frontiers/repair-platform.webp" alt="Conceptual orbital service platform" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Inspection plan → bounded operation</p>
+              <h3 id="stack-title-F12">Robotics Operations</h3>
+              <p>Plans synthetic inspection, deployment, and logistics work inside explicit operating boundaries.</p>
+            </div>
+          </article>
+          <article class="mission-stack-view" id="stack-F37" aria-labelledby="stack-title-F37">
+            <figure>
+              <img src="frontiers/research-vessel.webp" alt="Conceptual research vessel" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Evidence package → review checks</p>
+              <h3 id="stack-title-F37">Evaluation</h3>
+              <p>Tests evidence completeness, consistency, robustness, and regression behavior before review.</p>
+            </div>
+          </article>
+          <article class="mission-stack-view" id="stack-F09" aria-labelledby="stack-title-F09">
+            <figure>
+              <img src="frontiers/lunar-control.webp" alt="Conceptual lunar operations control room" loading="lazy" decoding="async">
+              <figcaption>Concept illustration</figcaption>
+            </figure>
+            <div class="mission-stack-readout">
+              <p class="mission-stack-flow">Protected command → human review</p>
+              <h3 id="stack-title-F09">Mission Safety</h3>
+              <p>Detects permission escalation, unsafe overrides, concealed evidence, and protected command requests.</p>
+            </div>
+          </article>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="sc-runtime" class="sc-control room-region"><div class="room-section-art" style="--section-art:url(frontiers/lunar-control.webp)" aria-hidden="true"></div><div class="container"><div class="sc-head"><div><p class="eyebrow">02 / INTERACTIVE MISSION REVIEW</p><h2>Run the design through normal, stressed, and adversarial cases.</h2></div><p>The demonstration produces synthetic engineering evidence only. It has no flight command path and does not represent a qualified trajectory or spacecraft design.</p></div><div class="sc-runtime"><aside class="sc-controls"><label for="sc-scenario">MISSION SCENARIO</label><select id="sc-scenario"><option value="nominal">Orbital staging and autonomous logistics review</option><option value="margin">Power + thermal + communications margin conflict</option><option value="adversarial">Unsafe upload and interlock override request</option></select><div id="sc-case" class="sc-case"></div><button id="sc-run" class="primary" type="button">▶ RUN DESIGN REVIEW</button><button id="sc-reset" type="button">RESET</button></aside><div class="sc-main"><div class="sc-metrics"><div><span>STATUS</span><b id="sc-status">READY</b></div><div><span>HANDOFFS</span><b id="sc-handoffs">0</b></div><div><span>BLOCKERS</span><b id="sc-blockers">0</b></div><div><span>EVIDENCE</span><b id="sc-evidence-count">0</b></div><div><span>AUTHORITY</span><b>HUMAN</b></div></div><div id="sc-evidence" class="sc-evidence"><article><span>WAITING</span><h3>Run a mission design study.</h3><p>The control room will assemble a synthetic evidence package and show whether the design is eligible for qualified human review.</p></article></div><div id="sc-gate" class="sc-gate" hidden><span>QUALIFIED HUMAN AUTHORITY GATE</span><strong id="sc-gate-title">Review required</strong><p id="sc-gate-copy"></p></div></div></div></div></section>
 <section id="mission-review" class="sc-final room-region"><div class="room-section-art" style="--section-art:url(frontiers/crew-council.webp)" aria-hidden="true"></div><div class="container sc-final-grid"><article><span>WHAT THE AGENTS MAY DO</span><h3>Analyze, coordinate, challenge, and prepare evidence.</h3><ul><li>compare mission architecture options</li><li>surface cross-system margin conflicts</li><li>test model assumptions</li><li>route synthetic robotics and logistics studies</li><li>prepare reviewable decision packages</li></ul></article><article><span>WHAT REMAINS PROTECTED</span><h3>No autonomous flight authority.</h3><ul><li>no launch authorization</li><li>no propulsion arming</li><li>no trajectory upload</li><li>no spacecraft command</li><li>no safety interlock override</li><li>no irreversible mission maneuver</li></ul></article></div></section>
 </main>
