@@ -1,0 +1,15 @@
+.room-commerce .project-hero.illustrated-room-hero {
+  background: linear-gradient(90deg,#040f1dfa 10%,#07172596), url("civic-workshop.webp") center / cover;
+}
+.room-commerce .illustrated-room-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(36px, 5vw, 68px) !important;
+}
+.room-commerce .research-exhibit summary span {
+  display: inline;
+  margin-inline: 4px 8px;
+}
+@media (min-width: 761px) {
+  .room-commerce .research-exhibit figure { align-self: stretch; min-height: 230px; }
+  .room-commerce .research-exhibit img { position: absolute; inset: 0; height: 100%; }
+}
