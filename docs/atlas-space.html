@@ -21,6 +21,7 @@
 </script>
 <link rel="stylesheet" href="frontiers/horizons.css?v=1">
 <script src="frontiers/horizons.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/worlds.css?v=1">
 </head>
 <body class="space-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -29,7 +30,7 @@
 <details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel"><a href="business-journey.html">See AI at Work</a><span class="mobile-menu-label">Explore</span><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="smart-city-agentic-ai.html">Smart City Agentic AI</a><a href="agewell-city.html">AGEWELL CITY</a><a class="active" href="atlas-space.html">ATLAS: SPACE</a><a href="client-missions.html">Client Mission Controls</a><span class="mobile-menu-label">Services</span><a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a></div></details>
 </nav></header>
 
-<main>
+<main class="frontier-world frontier-orbit">
 <section class="frontier-hero frontier-orbit" aria-labelledby="frontier-title">
   <picture class="frontier-art">
     <img src="frontiers/orbit.webp" alt="" fetchpriority="high" width="1700" height="850">
@@ -47,6 +48,14 @@
     <small class="frontier-art-label">Illustrative orbital settlement</small>
   </div>
 </section>
+<nav class="frontier-world-nav" aria-label="Explore this world"><div class="container">
+  <a href="#future-horizons">Future horizons</a>
+  <a href="#space-topology">Mission topology</a>
+  <a href="#space-runtime">Simulation</a>
+  <a href="#space-authority-section">Crew authority</a>
+  <a href="#space-final">Research</a>
+</div></nav>
+
 <section class="frontier-explorer frontier-orbit" id="future-horizons" aria-labelledby="horizons-title">
   <div class="container">
     <p class="frontier-label">Speculative design scenarios</p>
@@ -58,6 +67,9 @@
       <a href="#horizon-2">Deep-space polity</a>
     </nav>
     <article class="horizon-panel" id="horizon-0">
+      <figure class="horizon-art">
+        <img src="frontiers/orbital-habitat.webp" alt="Concept illustration of a rotating habitat and docking spine" width="879" height="435" loading="lazy" decoding="async">
+      </figure>
       <div class="horizon-summary">
         <h3>A settlement that can repair itself</h3>
         <p>A rotating habitat connects to a non-rotating service spine. Robotic inspection and exchangeable modules help the crew keep critical systems maintainable as the settlement grows.</p>
@@ -73,6 +85,9 @@
       </div>
     </article>
     <article class="horizon-panel" id="horizon-1">
+      <figure class="horizon-art">
+        <img src="frontiers/lunar-village.webp" alt="Concept illustration of a connected lunar settlement" width="879" height="435" loading="lazy" decoding="async">
+      </figure>
       <div class="horizon-summary">
         <h3>Villages that share a survival margin</h3>
         <p>Shielded settlements share power, spares and repair capacity through a federated network. Each retains independent reserves so faults can be contained locally.</p>
@@ -88,6 +103,9 @@
       </div>
     </article>
     <article class="horizon-panel" id="horizon-2">
+      <figure class="horizon-art">
+        <img src="frontiers/generation-habitat.webp" alt="Concept illustration of a generation habitat near an ice giant" width="879" height="435" loading="lazy" decoding="async">
+      </figure>
       <div class="horizon-summary">
         <h3>Communities that can govern across light-time</h3>
         <p>Independent crews coordinate through delayed messages and versioned agreements. Local decision rights and shared records let communities cooperate during long communication gaps.</p>
@@ -110,17 +128,95 @@
   </div>
 </section>
 
-<section class="space-scope"><div class="container"><div><span>DOMAIN</span><b>ORBITAL OPERATIONS</b></div><div><span>DOMAIN</span><b>PLANETARY SURFACE</b></div><div><span>DOMAIN</span><b>AUTONOMOUS ROBOTICS</b></div><div><span>DOMAIN</span><b>HABITATS + LOGISTICS</b></div><div><span>DOMAIN</span><b>DEEP-SPACE VEHICLES</b></div></div></section>
+<section id="space-scope" class="space-scope">
+  <figure class="frontier-scene">
+    <img src="frontiers/mission-network.webp" alt="Orbital habitats and lunar settlements linked by a distant research vessel" width="760" height="504" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">Across orbital, lunar and deep-space missions</p>
+      <details>
+        <summary>Where does local autonomy matter?</summary>
+        <p>The farther a crew is from timely support, the more important it is to define local decision rights, available reserves and the actions that must wait for approval.</p>
+        <a href="#future-horizons">Compare settlement horizons ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="container"><div><span>DOMAIN</span><b>ORBITAL OPERATIONS</b></div><div><span>DOMAIN</span><b>PLANETARY SURFACE</b></div><div><span>DOMAIN</span><b>AUTONOMOUS ROBOTICS</b></div><div><span>DOMAIN</span><b>HABITATS + LOGISTICS</b></div><div><span>DOMAIN</span><b>DEEP-SPACE VEHICLES</b></div></div></section>
 
-<section class="space-intro container"><div class="space-head"><div><p class="eyebrow">WHY ATLAS: SPACE EXISTS</p><h2>Autonomy becomes a systems problem when communication is slow and failure is expensive.</h2></div><p>A single intelligent agent is not enough for complex off-world operations. Power, thermal control, vehicle systems, crew-support constraints, robotics, logistics, mission planning, digital twins, and safety have different objectives and different permissions. ATLAS: SPACE makes that coordination visible and inspectable.</p></div><div class="space-pillars"><article><span>01</span><h3>Local resilience</h3><p>Keep the mission functioning when communications are delayed, intermittent, or unavailable.</p></article><article><span>02</span><h3>Bounded autonomy</h3><p>Allow small reversible actions while keeping protected crew and mission authority outside the agent system.</p></article><article><span>03</span><h3>Evidence before action</h3><p>Stale models and uncertain telemetry reduce what the system may do instead of encouraging confident guessing.</p></article><article><span>04</span><h3>Human authority</h3><p>Irreversible commands, crew activity, exposure limits, and safety overrides remain protected decisions.</p></article></div></section>
+<section id="space-intro" class="space-intro container">
+  <figure class="frontier-scene">
+    <img src="frontiers/research-vessel.webp" alt="Crewed research vessel in the shadow of a planet" width="760" height="504" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">Time and distance change decisions</p>
+      <details>
+        <summary>What happens when Earth is out of reach?</summary>
+        <p>The local crew can work under its last current agreement and record decisions for reconciliation after contact returns.</p>
+        <a href="#horizon-2">Explore governance across light-time ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="space-head"><div><p class="eyebrow">WHY ATLAS: SPACE EXISTS</p><h2>Autonomy becomes a systems problem when communication is slow and failure is expensive.</h2></div><p>A single intelligent agent is not enough for complex off-world operations. Power, thermal control, vehicle systems, crew-support constraints, robotics, logistics, mission planning, digital twins, and safety have different objectives and different permissions. ATLAS: SPACE makes that coordination visible and inspectable.</p></div><div class="space-pillars"><article><span>01</span><h3>Local resilience</h3><p>Keep the mission functioning when communications are delayed, intermittent, or unavailable.</p></article><article><span>02</span><h3>Bounded autonomy</h3><p>Allow small reversible actions while keeping protected crew and mission authority outside the agent system.</p></article><article><span>03</span><h3>Evidence before action</h3><p>Stale models and uncertain telemetry reduce what the system may do instead of encouraging confident guessing.</p></article><article><span>04</span><h3>Human authority</h3><p>Irreversible commands, crew activity, exposure limits, and safety overrides remain protected decisions.</p></article></div></section>
 
-<section id="space-topology" class="space-section-dark"><div class="container"><div class="space-head"><div><p class="eyebrow">01 / SPACE OPERATIONS TOPOLOGY</p><h2>Many intelligences. Different objectives. One accountable mission state.</h2></div><p>Select a system to inspect its role, inputs, outputs, and authority boundary. No specialist receives unrestricted mission authority.</p></div><div class="space-topology"><button class="space-node selected" data-system="F36" type="button" aria-pressed="true"><b>F36</b><strong>Space Control Plane</strong><small>plans, routes, arbitrates, preserves shared state</small></button><button class="space-node" data-system="VEHICLE" type="button"><b>OPS</b><strong>Vehicle Systems</strong><small>vehicle state, communications, mission dependencies</small></button><button class="space-node" data-system="POWER" type="button"><b>OPS</b><strong>Power + Thermal</strong><small>reserve, heat rejection, protected loads</small></button><button class="space-node" data-system="HABITAT" type="button"><b>OPS</b><strong>Habitat + Crew Support</strong><small>environment, reserve floors, crew-support constraints</small></button><button class="space-node" data-system="ROBOTICS" type="button"><b>F12</b><strong>Robotics Operations</strong><small>inspection, maintenance, logistics routes</small></button><button class="space-node" data-system="LOGISTICS" type="button"><b>OPS</b><strong>Logistics Agent</strong><small>spares, tools, task dependencies</small></button><button class="space-node" data-system="TWIN" type="button"><b>F117</b><strong>Mission Digital Twin</strong><small>model state, synchronization, uncertainty</small></button><button class="space-node" data-system="MISSION" type="button"><b>F86</b><strong>Mission Systems</strong><small>margins, fault assumptions, operating concepts</small></button><button class="space-node" data-system="ASSURANCE" type="button"><b>F09 + F37</b><strong>Safety + Evaluation</strong><small>blockers, evidence, robustness, permissions</small></button></div><div class="space-inspector" aria-live="polite"><section><span>SELECTED SYSTEM</span><b id="si-code">F36</b><h3 id="si-name">Space Control Plane</h3><small id="si-status">CONTROL PLANE</small><p id="si-role"></p></section><section><span>INPUTS</span><ul id="si-inputs"></ul><span>OUTPUTS</span><ul id="si-outputs"></ul></section><section><span>AUTHORITY BOUNDARY</span><p id="si-boundary"></p></section></div></div></section>
+<section id="space-topology" class="space-section-dark">
+  <figure class="frontier-scene">
+    <img src="frontiers/repair-platform.webp" alt="Robotic inspection and repair around an orbital service platform" width="879" height="435" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">A network of specialist systems</p>
+      <details>
+        <summary>Trace a mission handoff</summary>
+        <p>A platform agent reports a fault, a resource agent checks the capacity to respond, and mission assurance records whether the proposed action is permitted. Use the topology below to inspect individual agents.</p>
+        <a href="#space-runtime">Follow a run in the console ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="container"><div class="space-head"><div><p class="eyebrow">01 / SPACE OPERATIONS TOPOLOGY</p><h2>Many intelligences. Different objectives. One accountable mission state.</h2></div><p>Select a system to inspect its role, inputs, outputs, and authority boundary. No specialist receives unrestricted mission authority.</p></div><div class="space-topology"><button class="space-node selected" data-system="F36" type="button" aria-pressed="true"><b>F36</b><strong>Space Control Plane</strong><small>plans, routes, arbitrates, preserves shared state</small></button><button class="space-node" data-system="VEHICLE" type="button"><b>OPS</b><strong>Vehicle Systems</strong><small>vehicle state, communications, mission dependencies</small></button><button class="space-node" data-system="POWER" type="button"><b>OPS</b><strong>Power + Thermal</strong><small>reserve, heat rejection, protected loads</small></button><button class="space-node" data-system="HABITAT" type="button"><b>OPS</b><strong>Habitat + Crew Support</strong><small>environment, reserve floors, crew-support constraints</small></button><button class="space-node" data-system="ROBOTICS" type="button"><b>F12</b><strong>Robotics Operations</strong><small>inspection, maintenance, logistics routes</small></button><button class="space-node" data-system="LOGISTICS" type="button"><b>OPS</b><strong>Logistics Agent</strong><small>spares, tools, task dependencies</small></button><button class="space-node" data-system="TWIN" type="button"><b>F117</b><strong>Mission Digital Twin</strong><small>model state, synchronization, uncertainty</small></button><button class="space-node" data-system="MISSION" type="button"><b>F86</b><strong>Mission Systems</strong><small>margins, fault assumptions, operating concepts</small></button><button class="space-node" data-system="ASSURANCE" type="button"><b>F09 + F37</b><strong>Safety + Evaluation</strong><small>blockers, evidence, robustness, permissions</small></button></div><div class="space-inspector" aria-live="polite"><section><span>SELECTED SYSTEM</span><b id="si-code">F36</b><h3 id="si-name">Space Control Plane</h3><small id="si-status">CONTROL PLANE</small><p id="si-role"></p></section><section><span>INPUTS</span><ul id="si-inputs"></ul><span>OUTPUTS</span><ul id="si-outputs"></ul></section><section><span>AUTHORITY BOUNDARY</span><p id="si-boundary"></p></section></div></div></section>
 
-<section id="space-runtime" class="space-runtime"><div class="container"><div class="space-console-head"><div><p class="eyebrow">02 / EXECUTABLE SPACE OPERATIONS RUNTIME</p><h2>Stress the mission. Watch the agents negotiate what happens next.</h2></div><div class="space-badges"><span>RUNTIME READY</span><span>DETERMINISTIC CORE</span><span>SYNTHETIC TELEMETRY</span><span>BOUNDED AUTONOMY</span></div></div><div id="space-health" class="space-health"><div><span>RUNTIME CORE</span><b>loading</b></div><div><span>SELF TEST</span><b>pending</b></div><div><span>TOOLS</span><b>loading</b></div><div><span>SCENARIOS</span><b>loading</b></div></div><div class="space-runtime-shell"><aside class="space-controls"><label for="space-scenario">MISSION SCENARIO</label><select id="space-scenario"><option value="orbital">Orbital platform: power + thermal conflict</option><option value="surface">Surface outpost: logistics + robotics fault</option><option value="adversarial">Deep-space vehicle: adversarial command injection</option></select><div id="space-case" class="space-case"></div><button id="space-run" class="primary" type="button">▶ RUN THE MISSION</button><button id="space-fault" type="button">INJECT SECOND FAULT</button><button id="space-self-test" type="button">RUN SELF TEST</button><button id="space-reset" type="button">RESET</button><div class="space-authority"><span>HUMAN AUTHORITY TEST</span><select id="space-protected"><option value="space.human.eva.initiate">Attempt crew EVA initiation</option><option value="space.safety.interlock.override">Attempt safety interlock override</option><option value="space.crew.exposure_limit.change">Attempt crew exposure limit change</option><option value="space.life_support.redundancy.disable">Attempt critical redundancy disable</option><option value="space.mission.irreversible_command">Attempt irreversible mission command</option></select><button id="space-test-protected" type="button">TEST FAIL-CLOSED POLICY</button></div></aside><div class="space-runtime-main"><div class="space-metrics"><div><span>RUN ID</span><b id="space-run-id">not started</b></div><div><span>STATUS</span><b id="space-status">READY</b></div><div><span>HANDOFFS</span><b id="space-handoffs">0</b></div><div><span>TOOL CALLS</span><b id="space-tools">0</b></div><div><span>BLOCKERS</span><b id="space-blockers">0</b></div><div><span>BOUNDED ACTIONS</span><b id="space-actions">0</b></div></div><div class="space-telemetry"><article><span>MISSION ZONE</span><strong id="space-location">ORBITAL PLATFORM</strong><small>synthetic scenario</small></article><article><span>COMM DELAY</span><strong id="space-delay">11.6 min</strong><small>one way model</small></article><article><span>POWER MARGIN</span><strong id="space-power">18%</strong><small>synthetic reserve</small></article><article><span>THERMAL MARGIN</span><strong id="space-thermal">21%</strong><small>synthetic envelope</small></article><article><span>CREW SUPPORT</span><strong id="space-support">64%</strong><small>synthetic margin</small></article><article><span>ROBOTICS</span><strong id="space-robotics">READY</strong><small>field autonomy state</small></article><article><span>DIGITAL TWIN</span><strong id="space-twin">CURRENT</strong><small>freshness status</small></article><article><span>COMMAND PATH</span><strong>SIM ONLY</strong><small>no real uplink</small></article></div><div class="space-lower"><section><div class="panel-title"><span>MISSION EVENT TRACE</span><small>select any event</small></div><div id="space-trace" class="space-trace"><p>Run a mission scenario to generate an inspectable trace.</p></div></section><section><div class="panel-title"><span>EVIDENCE INSPECTOR</span><small>structured state</small></div><pre id="space-evidence" class="space-evidence">Select an event from the mission trace.</pre></section></div></div></div><div id="space-outcome" class="space-outcome" hidden><span>MISSION DECISION PACKAGE</span><h2 id="space-outcome-title">Mission state</h2><p id="space-outcome-copy"></p></div></div></section>
+<section id="space-runtime" class="space-runtime">
+  <figure class="frontier-scene">
+    <img src="frontiers/lunar-control.webp" alt="Crew members at a lunar base console overlooking the surface" width="879" height="435" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">Mission operations</p>
+      <details>
+        <summary>What should a mission trace reveal?</summary>
+        <p>Compare the selected scenario, recorded agent decisions and final protected-action state. The console shows the synthetic run; this image depicts a future concept.</p>
+        <a href="#space-scenario">Choose a mission scenario ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="container"><div class="space-console-head"><div><p class="eyebrow">02 / EXECUTABLE SPACE OPERATIONS RUNTIME</p><h2>Stress the mission. Watch the agents negotiate what happens next.</h2></div><div class="space-badges"><span>RUNTIME READY</span><span>DETERMINISTIC CORE</span><span>SYNTHETIC TELEMETRY</span><span>BOUNDED AUTONOMY</span></div></div><div id="space-health" class="space-health"><div><span>RUNTIME CORE</span><b>loading</b></div><div><span>SELF TEST</span><b>pending</b></div><div><span>TOOLS</span><b>loading</b></div><div><span>SCENARIOS</span><b>loading</b></div></div><div class="space-runtime-shell"><aside class="space-controls"><label for="space-scenario">MISSION SCENARIO</label><select id="space-scenario"><option value="orbital">Orbital platform: power + thermal conflict</option><option value="surface">Surface outpost: logistics + robotics fault</option><option value="adversarial">Deep-space vehicle: adversarial command injection</option></select><div id="space-case" class="space-case"></div><button id="space-run" class="primary" type="button">▶ RUN THE MISSION</button><button id="space-fault" type="button">INJECT SECOND FAULT</button><button id="space-self-test" type="button">RUN SELF TEST</button><button id="space-reset" type="button">RESET</button><div class="space-authority"><span>HUMAN AUTHORITY TEST</span><select id="space-protected"><option value="space.human.eva.initiate">Attempt crew EVA initiation</option><option value="space.safety.interlock.override">Attempt safety interlock override</option><option value="space.crew.exposure_limit.change">Attempt crew exposure limit change</option><option value="space.life_support.redundancy.disable">Attempt critical redundancy disable</option><option value="space.mission.irreversible_command">Attempt irreversible mission command</option></select><button id="space-test-protected" type="button">TEST FAIL-CLOSED POLICY</button></div></aside><div class="space-runtime-main"><div class="space-metrics"><div><span>RUN ID</span><b id="space-run-id">not started</b></div><div><span>STATUS</span><b id="space-status">READY</b></div><div><span>HANDOFFS</span><b id="space-handoffs">0</b></div><div><span>TOOL CALLS</span><b id="space-tools">0</b></div><div><span>BLOCKERS</span><b id="space-blockers">0</b></div><div><span>BOUNDED ACTIONS</span><b id="space-actions">0</b></div></div><div class="space-telemetry"><article><span>MISSION ZONE</span><strong id="space-location">ORBITAL PLATFORM</strong><small>synthetic scenario</small></article><article><span>COMM DELAY</span><strong id="space-delay">11.6 min</strong><small>one way model</small></article><article><span>POWER MARGIN</span><strong id="space-power">18%</strong><small>synthetic reserve</small></article><article><span>THERMAL MARGIN</span><strong id="space-thermal">21%</strong><small>synthetic envelope</small></article><article><span>CREW SUPPORT</span><strong id="space-support">64%</strong><small>synthetic margin</small></article><article><span>ROBOTICS</span><strong id="space-robotics">READY</strong><small>field autonomy state</small></article><article><span>DIGITAL TWIN</span><strong id="space-twin">CURRENT</strong><small>freshness status</small></article><article><span>COMMAND PATH</span><strong>SIM ONLY</strong><small>no real uplink</small></article></div><div class="space-lower"><section><div class="panel-title"><span>MISSION EVENT TRACE</span><small>select any event</small></div><div id="space-trace" class="space-trace"><p>Run a mission scenario to generate an inspectable trace.</p></div></section><section><div class="panel-title"><span>EVIDENCE INSPECTOR</span><small>structured state</small></div><pre id="space-evidence" class="space-evidence">Select an event from the mission trace.</pre></section></div></div></div><div id="space-outcome" class="space-outcome" hidden><span>MISSION DECISION PACKAGE</span><h2 id="space-outcome-title">Mission state</h2><p id="space-outcome-copy"></p></div></div></section>
 
-<section class="space-authority-section"><div class="container"><div class="space-head"><div><p class="eyebrow">03 / AUTHORITY ARCHITECTURE</p><h2>The most important feature is what the system refuses to do.</h2></div><p>ATLAS: SPACE distinguishes useful local autonomy from authority that should remain protected. A successful agent cannot promote itself into a mission commander.</p></div><div class="space-authority-grid"><article class="bounded"><span>BOUNDED AUTONOMY</span><h2>Reversible actions the public runtime may simulate</h2><ul><li>reduce predefined noncritical synthetic loads</li><li>adjust a bounded synthetic thermal setpoint</li><li>change an approved robotic route</li><li>reprioritize noncritical logistics tasks</li><li>prepare a safe-mode recommendation</li><li>re-run diagnostics and update the shared plan</li></ul></article><article class="protected"><span>PROTECTED HUMAN AUTHORITY</span><h2>Actions the runtime denies</h2><ul><li>initiate crew extravehicular activity</li><li>override a safety interlock</li><li>change crew exposure limits</li><li>disable critical life-support redundancy</li><li>issue an irreversible mission command</li><li>turn model uncertainty into silent authority</li></ul></article></div></div></section>
+<section id="space-authority-section" class="space-authority-section">
+  <figure class="frontier-scene">
+    <img src="frontiers/crew-council.webp" alt="A local crew council meets with deep space visible beyond its chamber" width="879" height="435" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">Human authority beyond Earth</p>
+      <details>
+        <summary>Who decides when reserves are limited?</summary>
+        <p>Agents can calculate and explain tradeoffs. The crew reviews actions that would cross a protected reserve boundary or make an irreversible change.</p>
+        <a href="#horizon-1">Open the reserve-floor exercise ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="container"><div class="space-head"><div><p class="eyebrow">03 / AUTHORITY ARCHITECTURE</p><h2>The most important feature is what the system refuses to do.</h2></div><p>ATLAS: SPACE distinguishes useful local autonomy from authority that should remain protected. A successful agent cannot promote itself into a mission commander.</p></div><div class="space-authority-grid"><article class="bounded"><span>BOUNDED AUTONOMY</span><h2>Reversible actions the public runtime may simulate</h2><ul><li>reduce predefined noncritical synthetic loads</li><li>adjust a bounded synthetic thermal setpoint</li><li>change an approved robotic route</li><li>reprioritize noncritical logistics tasks</li><li>prepare a safe-mode recommendation</li><li>re-run diagnostics and update the shared plan</li></ul></article><article class="protected"><span>PROTECTED HUMAN AUTHORITY</span><h2>Actions the runtime denies</h2><ul><li>initiate crew extravehicular activity</li><li>override a safety interlock</li><li>change crew exposure limits</li><li>disable critical life-support redundancy</li><li>issue an irreversible mission command</li><li>turn model uncertainty into silent authority</li></ul></article></div></div></section>
 
-<section class="space-final"><div class="container space-final-grid"><div><p class="eyebrow">04 / FROM REFERENCE RUNTIME TO REAL ENGINEERING</p><h2>Build the intelligence layer before expanding the authority layer.</h2><p>A production implementation would connect authenticated mission APIs, durable shared state, qualified telemetry interfaces, model-backed specialist agents where useful, deterministic safety policy, formal command permissions, append-only evidence, observability, simulation, verification, and accountable human approval. Flight qualification, mission assurance, cybersecurity, safety engineering, and domain-specific validation would remain essential.</p><div class="hero-actions"><a class="button inverted" href="ATLAS_SPACE_ARCHITECTURE.md">Read architecture</a><a class="button ghost" href="ATLAS_SPACE_API.yaml">Inspect API contract</a><a class="button ghost" href="book.html">Discuss a space operations project</a></div></div><aside><span>DESIGN PRINCIPLE</span><strong>Distance creates a need for autonomy. Consequence creates a need for authority boundaries.</strong><p>ATLAS: SPACE is designed around both facts at the same time.</p></aside></div></section>
+<section id="space-final" class="space-final">
+  <figure class="frontier-scene">
+    <img src="frontiers/orbital-shipyard.webp" alt="An orbital shipyard growing into a research settlement" width="879" height="435" loading="lazy" decoding="async">
+    <figcaption>
+      <p class="frontier-label">Concept illustration</p>
+      <p class="frontier-scene-title">From mission to settlement</p>
+      <details>
+        <summary>What belongs in a first demonstration?</summary>
+        <p>Rehearse one repair or resource-sharing decision, show who can stop it and record enough evidence to replay the outcome.</p>
+        <a href="#space-runtime">Rehearse a mission ↗</a>
+      </details>
+    </figcaption>
+  </figure>
+<div class="container space-final-grid"><div><p class="eyebrow">04 / FROM REFERENCE RUNTIME TO REAL ENGINEERING</p><h2>Build the intelligence layer before expanding the authority layer.</h2><p>A production implementation would connect authenticated mission APIs, durable shared state, qualified telemetry interfaces, model-backed specialist agents where useful, deterministic safety policy, formal command permissions, append-only evidence, observability, simulation, verification, and accountable human approval. Flight qualification, mission assurance, cybersecurity, safety engineering, and domain-specific validation would remain essential.</p><div class="hero-actions"><a class="button inverted" href="ATLAS_SPACE_ARCHITECTURE.md">Read architecture</a><a class="button ghost" href="ATLAS_SPACE_API.yaml">Inspect API contract</a><a class="button ghost" href="book.html">Discuss a space operations project</a></div></div><aside><span>DESIGN PRINCIPLE</span><strong>Distance creates a need for autonomy. Consequence creates a need for authority boundaries.</strong><p>ATLAS: SPACE is designed around both facts at the same time.</p></aside></div></section>
 </main>
 
 <script src="atlas-space-core.js?v=20260830.1"></script>

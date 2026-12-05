@@ -1,0 +1,152 @@
+.frontier-world {
+  background: var(--frontier-bg);
+  color: var(--frontier-ink);
+}
+.frontier-world-nav {
+  border-block: 1px solid var(--frontier-line);
+  background: var(--frontier-panel);
+}
+.frontier-world-nav .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-block: 7px;
+}
+.frontier-world-nav a {
+  color: var(--frontier-ink);
+  padding-block: 9px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 650 14px/1.4 system-ui, sans-serif;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.frontier-world-nav a:hover { color: var(--frontier-accent); }
+.frontier-world :focus-visible { outline: 2px solid var(--frontier-accent); outline-offset: 3px; }
+.frontier-world :is(section[id], select[id], #agewell-district-map, #agewell-pilot-plan) { scroll-margin-top: 80px; }
+.frontier-world > section:not(.frontier-hero):not(.frontier-explorer) { padding-block: clamp(28px, 5vw, 66px); }
+.frontier-world > section:nth-of-type(even):not(.frontier-hero) { background-color: var(--frontier-panel); }
+.frontier-world > section:is(.aw-intro, .aw-human, .aw-global, .space-intro, .space-authority-section) {
+  background: var(--frontier-bg);
+  color: var(--frontier-ink);
+}
+.frontier-world :is(.aw-head, .space-head) h2,
+.frontier-world :is(.aw-console-head, .space-console-head, .aw-cta, .space-final) h2 {
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.frontier-world :is(.aw-head, .space-head, .aw-console-head, .space-console-head) > p {
+  color: var(--frontier-muted);
+}
+.frontier-world :is(.aw-human-grid, .aw-global-grid, .space-pillars, .space-authority-grid) > article {
+  background: var(--frontier-panel);
+  color: var(--frontier-ink);
+  border-color: var(--frontier-line);
+}
+.frontier-world :is(.aw-human-grid, .aw-global-grid, .space-pillars, .space-authority-grid) > article :is(h2, h3, p, li) {
+  color: var(--frontier-ink);
+}
+.frontier-world .frontier-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  width: min(1200px, calc(100% - 40px));
+  min-height: clamp(265px, 31vw, 460px);
+  margin: 0 auto clamp(20px, 4vw, 46px);
+  border: 1px solid var(--frontier-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--frontier-bg);
+  color: var(--frontier-ink);
+}
+.frontier-world > section.container > .frontier-scene { width: 100%; }
+.frontier-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.frontier-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #060c14f7, #060c146b 48%, transparent 83%);
+}
+.frontier-scene figcaption { padding: clamp(14px, 3vw, 32px); }
+.frontier-scene figcaption .frontier-label {
+  margin: 0 0 6px;
+  color: var(--frontier-accent);
+}
+.frontier-scene figcaption .frontier-scene-title {
+  color: var(--frontier-ink);
+  font: 650 clamp(22px, 3.4vw, 42px)/1.12 system-ui, sans-serif;
+  letter-spacing: -.04em;
+  margin: 0 0 10px;
+}
+.frontier-scene details {
+  width: fit-content;
+  max-width: min(100%, 62ch);
+  background: color-mix(in srgb, var(--frontier-bg) 95%, transparent);
+  border: 1px solid var(--frontier-line);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.frontier-scene details p {
+  color: var(--frontier-muted);
+  margin: 0 0 8px;
+  font: 400 15px/1.5 system-ui, sans-serif;
+}
+.frontier-scene summary {
+  color: var(--frontier-ink);
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+  font: 650 14px/1.5 system-ui, sans-serif;
+}
+.frontier-scene details a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--frontier-accent);
+  font: 650 14px/1.5 system-ui, sans-serif;
+}
+.frontier-world .horizon-art {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.frontier-world .horizon-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border-radius: 7px;
+}
+@media (max-width: 720px) {
+  .frontier-world .frontier-scene { min-height: 270px; }
+  .frontier-world .horizon-art img { aspect-ratio: 16 / 9; }
+}
+.frontier-world .agewell-signature-origin {
+  background: var(--frontier-bg);
+  border-color: var(--frontier-line);
+  color: var(--frontier-ink);
+}
+.frontier-world .agewell-origin-copy h2 {
+  font: 650 clamp(26px, 3.5vw, 46px)/1.1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.frontier-world .agewell-origin-copy > p,
+.frontier-world .agewell-lineage article p { color: var(--frontier-muted); font-family: system-ui, sans-serif; }
+.frontier-world :is(.agewell-lineage, .agewell-lineage article) {
+  background: var(--frontier-panel);
+  border-color: var(--frontier-line);
+}
+.frontier-world :is(.agewell-origin-badge, .agewell-lineage span) { color: var(--frontier-accent); }
+.frontier-world :is(.aw-head, .space-head, .aw-console-head, .space-console-head, .aw-cta, .space-final) .eyebrow {
+  color: var(--frontier-accent);
+}
