@@ -45,6 +45,7 @@
 <meta property="og:image" content="https://multiagentaiatlas.com/smart-city-art/flagship/panorama.webp">
 <meta property="og:image:alt" content="Concept panorama of a futuristic coastal city with elevated transit">
 <link rel="stylesheet" href="smart-city-flagship-experience.css?v=1">
+<link rel="stylesheet" href="smart-city-human-build.css?v=20261204-charter">
 </head>
 <body class="smart-city-page city-project city-flagship-experience">
 <a class="city-skip" href="#city-content">Skip to content</a>
@@ -136,6 +137,119 @@
 </section>
 <section class="city-proof container"><div class="city-section-head"><div><p class="eyebrow">04 / WHAT A CITY LEADER CAN SEE IN FIVE MINUTES</p><h2>The demo is built for executives and engineers at the same time.</h2></div><p>A mayor, city authority, development company, infrastructure operator or technology team can start with the visual city. An engineer can keep going into the event trace, tool policy and deterministic runtime.</p></div><div class="city-proof-grid"><article><span class="eyebrow">EXECUTIVE VIEW</span><h3>One operating picture</h3><p>See which city systems are under stress, which agents are active, where the conflict is, what action is proposed and what still requires accountable human authority.</p></article><article><span class="eyebrow">ENGINEERING VIEW</span><h3>Inspectable coordination</h3><p>Every run exposes the state, tool calls, handoffs, blockers, bounded actions, evidence and final decision graph instead of hiding the process behind a polished answer.</p></article><article><span class="eyebrow">GOVERNANCE VIEW</span><h3>Authority that can be tested</h3><p>The visitor can intentionally request an evacuation order, safety override, hospital power shutdown or unrestricted identity tracking and watch the system fail closed.</p></article></div></section>
 
+<section id="city-charter" class="city-human-charter" aria-labelledby="city-charter-title">
+  <div class="container">
+    <div class="city-charter-hero">
+      <div>
+        <p class="eyebrow">Human-centered city charter</p>
+        <h2 id="city-charter-title">A smarter city starts with clearer responsibilities.</h2>
+        <p>City systems should help operators coordinate essential services while protecting privacy and keeping consequential decisions with accountable people.</p>
+      </div>
+      <aside class="city-charter-principle">
+        <strong>What should a city system be allowed to do?</strong>
+        <p>These six principles guide data collection, approval gates, and how the system responds when evidence fails.</p>
+      </aside>
+    </div>
+    <p class="city-charter-caption">Concept illustrations</p>
+    <div class="city-charter-grid">
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/people.webp" alt="People cross a planted futuristic public plaza beneath an abstract aggregate flow overlay." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>People are not sensor nodes</h3>
+            <p>Use the minimum data needed for the problem.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Plan transit from aggregate demand</strong>
+                <p>Use district-level passenger counts to estimate how much service is needed. Keep the analysis focused on volume by place and time.</p>
+                <a href="smart-city-infrastructure.html">Explore Urban IoT</a>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/evidence.webp" alt="A telemetry instrument glows amber in a dark operations studio." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>Evidence before action</h3>
+            <p>Stale or missing evidence should reduce what the system may do.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Hold when pump telemetry goes stale</strong>
+                <p>In the flood scenario, a secondary fault leads to a review hold and records the stale digital twin as the blocker.</p>
+                <a href="smart-city-evidence.html#city-reference-runs">Inspect the reference runs</a>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/authority.webp" alt="A municipal operator faces a model of the city in a civic command hall." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>Human authority stays visible</h3>
+            <p>Emergency declarations, legal enforcement and critical overrides remain accountable.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Keep evacuation decisions with people</strong>
+                <p>The authority test in the synthetic runtime demonstrates how the policy layer denies autonomous evacuation orders.</p>
+                <a href="#city-runtime">Open the authority test</a>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/reversibility.webp" alt="Two illuminated transit paths branch over a model rail landscape." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>Reversible autonomy first</h3>
+            <p>Prefer actions that can be observed, measured, reversed and corrected.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Start with bounded service adjustments</strong>
+                <p>The simulator can adjust synthetic transit capacity within defined limits. Its decision package records the actions for review.</p>
+                <a href="smart-city-agentic-ai.html?scenario=heat#city-runtime">Open the heat scenario</a>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/privacy.webp" alt="A sealed glass data module sits within protective layers above a city silhouette." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>Privacy is architecture</h3>
+            <p>Purpose, minimization, access, retention and audit belong in the design.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Define what a service needs to know</strong>
+                <p>Specify which data are needed for a task, who can access them, and how long they can be retained. Include access and retention in the audit design.</p>
+                <a href="smart-city-governance.html">Explore governance</a>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="city-principle-card">
+          <img src="smart-city-art/charter/stop.webp" alt="An engineer reaches toward an amber pause control overlooking a city." width="1008" height="510" loading="lazy" decoding="async">
+          <div class="city-principle-copy">
+            <h3>The city can stop the system</h3>
+            <p>Operators need pause, rollback and manual operating procedures.</p>
+            <details>
+              <summary>See an example</summary>
+              <div class="city-principle-example">
+                <strong>Make a review hold explicit</strong>
+                <p>The demo exposes a hold in its decision record. A real deployment would also need operator procedures for rollback and manual control.</p>
+                <a href="smart-city-evidence.html#city-reference-runs">Review the hold case</a>
+              </div>
+            </details>
+          </div>
+        </article>
+    </div>
+    <div class="city-charter-actions">
+      <a href="SMART_CITY_HUMAN_CENTERED_CHARTER.md">Read the full charter</a>
+      <a href="#district-01">Explore the district implementation plan</a>
+    </div>
+  </div>
+</section>
+
 <section class="city-global"><div class="container"><div class="city-section-head"><div><p class="eyebrow light">05 / BUILT FOR THE NEXT GENERATION OF CITIES</p><h2>Relevant to new cities, rapidly growing cities and major urban development programs.</h2></div><p>The architecture reflects public themes that are already shaping advanced city programs: integrated digital infrastructure, urban digital twins, agentic government services, smart mobility, resilient energy and water systems, AI and robotics, privacy, and people centered services.</p></div><div class="city-global-grid"><article><span class="panel-kicker">GLOBAL DESIGN POSITION</span><h3>A city operating system should coordinate infrastructure without becoming an invisible authority.</h3><p>The demo is intentionally neutral. It is not branded for one country, one developer or one city. The same architecture can be adapted to a Gulf megaproject, a new industrial city, a fast growing American city, a mobility district or a municipal digital transformation program.</p><p>Public context used while shaping the demo includes <a href="https://www.digitaldubai.ae/about-us/city-strategy/digital-city" target="_blank" rel="noopener">Digital Dubai's Digital City strategy</a>, <a href="https://www.protocol.dubai.ae/en/media-listing/news-events/hamdan-bin-mohammed-witnesses-launch-of-dubai-digital-twin-platform/" target="_blank" rel="noopener">Dubai's Digital Twin Platform</a>, <a href="https://www.neom.com/en-us/our-business/sectors/technology-and-digital" target="_blank" rel="noopener">NEOM technology and digital infrastructure</a>, and <a href="https://www.neom.com/en-us/our-business/sectors/mobility" target="_blank" rel="noopener">NEOM mobility</a>. These links are context only and do not imply endorsement or affiliation.</p></article><article><span class="panel-kicker">للقيادات وصناع المدن</span><h3>مدينة ذكية لا تعني أن الذكاء الاصطناعي يملك كل القرار.</h3><p class="city-arabic">الفكرة هنا هي أن تعمل أنظمة الطاقة والنقل والمياه والبنية التحتية والخدمات والطوارئ معاً ضمن حالة تشغيلية مشتركة، مع بقاء القرارات السيادية والحساسة تحت مسؤولية الإنسان. هذا العرض تجريبي ويستخدم بيانات افتراضية فقط، لكنه يوضح كيف يمكن تصميم بنية ذكاء اصطناعي وكيلة للمدينة تكون قابلة للفحص والمساءلة والتوسع.</p></article></div></div></section>
 
 <section class="city-faq container"><p class="eyebrow">SMART CITY AGENTIC AI FAQ</p><h2>What this system is designed to demonstrate.</h2><details><summary>What is Smart City Agentic AI?</summary><p>It is a multi-agent architecture for coordinating city systems. Specialized agents handle energy, mobility, water, infrastructure, emergency coordination, citizen services and the urban digital twin. A control plane coordinates their shared constraints while safety, privacy and human authority remain explicit.</p></details><details><summary>Why not use one large city AI agent?</summary><p>A city contains different responsibilities, data boundaries and safety constraints. Specialization makes it easier to control permissions, evaluate failures, preserve accountability and prevent one component from quietly inheriting authority over everything.</p></details><details><summary>Does the demo use facial recognition or autonomous policing?</summary><p>No. The public runtime is built around aggregate synthetic data. Unrestricted identity tracking is explicitly classified as a protected request and is denied by the runtime policy.</p></details><details><summary>Could this architecture connect to a real smart city?</summary><p>Conceptually, yes, but a real deployment would need authenticated server side connectors, city specific digital twin services, utility and mobility APIs, durable event storage, data governance, cybersecurity controls, legal review, human approval services and independent verification for the actual operating environment.</p></details></section>
@@ -154,6 +268,6 @@
 <section class="container city-route-section" aria-labelledby="city-explore-title"><h2 id="city-explore-title">Continue exploring</h2><div class="city-routes"><a class="city-route-card" href="smart-city-infrastructure.html"><img src="smart-city-art/utilities.webp" alt="" width="830" height="465" decoding="async" loading="lazy"><div><h3>Urban IoT</h3><p>Follow street-level observations into a shared operating picture.</p></div></a><a class="city-route-card" href="smart-city-architecture.html"><img src="smart-city-art/mobility.webp" alt="" width="830" height="464" decoding="async" loading="lazy"><div><h3>City architecture</h3><p>Explore how specialist agents coordinate across city services.</p></div></a><a class="city-route-card" href="smart-city-governance.html"><img src="smart-city-art/operations.webp" alt="" width="830" height="465" decoding="async" loading="lazy"><div><h3>Governance</h3><p>See how decisions are bounded, reviewed and documented.</p></div></a></div></section>
 </main>
 <footer class="footer container"><div><strong>Multi-Agent AI Atlas</strong><p>Smart City Agentic AI flagship.</p></div><div><a href="SMART_CITY_AGENTIC_AI_ARCHITECTURE.md">Architecture</a> · <a href="atlas-space.html">ATLAS: SPACE</a> · <a href="client-missions.html">Mission Controls</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div></footer>
-<script src="smart-city-agentic-ai-core.js?v=20260830.1"></script><script src="smart-city-agentic-ai.js?v=20260830.1"></script><script src="navigation.js?v=20260830.1" defer></script>
+<script src="smart-city-agentic-ai-core.js?v=20260830.1"></script><script src="smart-city-agentic-ai.js?v=20261204-charter"></script><script src="navigation.js?v=20260830.1" defer></script>
 <script src="smart-city-flagship-experience.js?v=2" defer></script>
 </body></html>
