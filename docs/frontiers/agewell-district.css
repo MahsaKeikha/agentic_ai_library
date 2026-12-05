@@ -1,0 +1,96 @@
+.aw-district-lab {
+  --district-signal: #a4ead6;
+  --district-line: #416769;
+  --district-surface: #11272b;
+  --district-inset: #09191d;
+  color: var(--frontier-ink);
+  background: var(--district-inset);
+  border: 1px solid var(--district-line);
+  border-radius: 14px;
+  padding: clamp(12px, 2.5vw, 24px);
+  font: 400 15px/1.5 system-ui, sans-serif;
+}
+.district-toolbar, .district-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 9px;
+}
+.district-toolbar { justify-content: space-between; padding-bottom: 14px; }
+.district-toolbar label { display: grid; gap: 4px; }
+.district-toolbar p { margin: 0; min-height: 44px; display: flex; align-items: center; color: var(--district-signal); }
+.aw-district-lab :is(button, select) {
+  min-height: 44px;
+  background: var(--district-surface);
+  border: 1px solid var(--district-line);
+  color: var(--frontier-ink);
+  border-radius: 7px;
+  font: 650 14px/1.35 system-ui, sans-serif;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+.aw-district-lab button { cursor: pointer; }
+.aw-district-lab button:disabled { cursor: default; opacity: .48; }
+.aw-district-lab :is(button:hover:not(:disabled), button[aria-pressed="true"]) { border-color: var(--district-signal); }
+.aw-district-lab #district-play { background: var(--district-signal); color: #09251e; }
+.district-console {
+  display: grid;
+  grid-template-columns: minmax(230px,.8fr) minmax(0,1.7fr);
+  gap: 14px;
+}
+#district-policy { display: grid; grid-template-columns: 1fr; gap: 8px; }
+#district-policy fieldset {
+  min-width: 0;
+  margin: 0;
+  background: var(--district-surface);
+  border: 1px solid var(--district-line);
+  border-radius: 7px;
+  padding: 5px 10px 9px;
+}
+#district-policy legend { color: var(--district-signal); font-weight: 650; }
+#district-policy label { display: block; cursor: pointer; min-height: 34px; padding-block: 3px; }
+#district-policy :is(input[type="range"], select) { display: block; width: 100%; margin-top: 4px; }
+#district-policy input { accent-color: var(--district-signal); }
+#district-policy p { margin: 0; color: var(--frontier-muted); font-size: 13px; }
+.district-map {
+  position: relative;
+  isolation: isolate;
+  min-height: 385px;
+  display: grid;
+  align-items: end;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid var(--district-line);
+}
+.district-map img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.district-map figcaption { justify-self: start; background: var(--district-inset); border-radius: 5px; padding: 4px 7px; margin: 8px; font-size: 12px; }
+.district-map button { position: absolute; display: grid; text-align: left; background: #0a2329f0; }
+.district-map button strong { color: var(--district-signal); font-size: 12px; }
+.district-map [data-district-zone="home"] { top: 16%; left: 8%; }
+.district-map [data-district-zone="mobility"] { bottom: 19%; left: 28%; }
+.district-map [data-district-zone="care"] { top: 35%; right: 7%; }
+.district-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; margin: 8px 0 0; }
+.district-metrics div { min-width: 0; padding: 8px; border: 1px solid var(--district-line); background: var(--district-surface); border-radius: 7px; }
+.district-metrics dt, .district-metrics small { color: var(--frontier-muted); font-size: 12px; }
+.district-metrics dd { color: var(--district-signal); font: 700 24px/1.2 ui-monospace, monospace; margin: 4px 0 0; }
+.district-history, .district-log { border-top: 1px solid var(--district-line); margin-top: 15px; padding-top: 12px; }
+.district-history h3, .district-log h3 { font: 650 18px/1.2 system-ui, sans-serif; margin: 0 0 8px; }
+#district-hours { display: flex; flex-wrap: wrap; gap: 6px; }
+.district-history details { margin-top: 8px; }
+.aw-district-lab details summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+.district-log details { border-top: 1px solid var(--district-line); }
+.district-log [data-status="Queued"] summary { color: #ffd491; }
+.district-log details p { margin-top: 0; color: var(--frontier-muted); }
+@media (max-width: 850px) {
+  .district-console { grid-template-columns: 1fr; }
+  #district-policy { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #district-policy p { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  #district-policy { grid-template-columns: 1fr; }
+  .district-map { min-height: 295px; }
+  .district-map [data-district-zone="care"] { right: 4%; }
+  .district-map [data-district-zone="mobility"] { left: 9%; }
+  .district-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

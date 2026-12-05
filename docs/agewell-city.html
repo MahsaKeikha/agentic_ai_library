@@ -24,9 +24,12 @@
 <link rel="stylesheet" href="frontiers/worlds.css?v=2">
 <link rel="stylesheet" href="frontiers/agewell-controls.css?v=1">
 <script src="lead-config.js" defer></script>
-<script src="frontiers/agewell-controls.js?v=1" defer></script>
+<script src="frontiers/agewell-controls.js?v=2" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-engineering.css?v=1">
 <script src="frontiers/agewell-engineering.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/agewell-district.css?v=1">
+<script src="frontiers/agewell-district-core.js?v=1" defer></script>
+<script src="frontiers/agewell-district.js?v=1" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -302,21 +305,15 @@
 </section>
 
 <section id="aw-human" class="aw-human container">
-  <figure class="frontier-scene">
-    <img src="frontiers/civic-salon.webp" alt="An intergenerational group meeting in a private civic salon" width="879" height="435" loading="lazy" decoding="async">
-    <figcaption>
-      <p class="frontier-label">Concept illustration</p>
-      <p class="frontier-scene-title">Resident authority</p>
-      <details>
-        <summary>What happens if a resident says no?</summary>
-        <p>The system should stop optional processing, document the change and keep services that depend on neither the revoked signal nor the revoked permission available.</p>
-        <a href="#horizon-0">Open the adaptive-home exercise ↗</a>
-      </details>
-    </figcaption>
-  </figure>
-  <div class="agewell-control-mount" data-agewell-control="aw-human"></div>
-
-<div class="aw-head"><div><p class="eyebrow">04 / HUMAN CENTERED AGING CHARTER</p><h2>Technology should expand a person's life, not shrink it into a safety score.</h2></div><p>The flagship is designed around independence, dignity, privacy, relationships and qualified human care. Efficiency matters, but it is not the highest goal.</p></div><div class="aw-human-grid"><article><b>01</b><h3>Consent before sensing</h3><p>Collect less. Explain why. Let people understand what is used and who can see it.</p></article><article><b>02</b><h3>Support without surveillance</h3><p>Age friendly technology should not require permanent identity tracking or constant observation.</p></article><article><b>03</b><h3>Human relationships remain real</h3><p>AI can reduce coordination burden, but it should not pretend that companionship, trust and care are software functions.</p></article><article><b>04</b><h3>Clinical authority stays clinical</h3><p>Medication, diagnosis, treatment and emergency judgment stay with qualified people and authorized services.</p></article><article><b>05</b><h3>Accessibility is infrastructure</h3><p>Mobility, hearing, vision, cognition and language needs should shape transportation, buildings and digital services from the beginning.</p></article><article><b>06</b><h3>Independence is a measurable outcome</h3><p>Success includes time at home, reliable access, fewer avoidable disruptions, better caregiver coordination and stronger participation in community life.</p></article></div></section>
+  <header class="aw-engineering-heading">
+    <p class="frontier-label">Resident Charter · District simulation</p>
+    <h2>Operate a district around resident choice.</h2>
+    <p>Run eight synthetic hours. Change consent, staffing, accessibility, or service priorities and see which requests complete, queue, or stay with qualified humans.</p>
+  </header>
+  <div id="aw-district-lab" class="aw-district-lab">
+    <noscript><p>Enable JavaScript to run the district simulation.</p></noscript>
+  </div>
+</section>
 
 <section id="aw-real" class="aw-real">
   <figure class="frontier-scene">
