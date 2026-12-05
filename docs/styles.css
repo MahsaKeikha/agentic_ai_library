@@ -1080,3 +1080,18 @@ body main :is(.atlas-card h2,.system-card h2,.registry-card h2){font-size:clamp(
 body main :is(.hero-sub,.section-intro,.booking-copy){font-family:var(--atlas-type-family);font-size:clamp(16px,1.35vw,19px);line-height:1.65}
 body main :is(pre,code,kbd){font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 @media(max-width:600px){:root{--atlas-type-display:clamp(30px,8vw,40px);--atlas-type-h2:26px;--atlas-type-h3:19px;--atlas-type-body:15px}}
+
+/* V11: Smart City canonical type hierarchy, overrides legacy page-specific headings. */
+:root{--atlas-type-display:clamp(36px,4.1vw,64px);--atlas-type-h2:clamp(26px,2.55vw,40px)}
+html body main h1{font:650 var(--atlas-type-display)/1.12 var(--atlas-type-family)!important;letter-spacing:-.04em!important;text-wrap:balance}
+html body main h2{font:620 var(--atlas-type-h2)/1.2 var(--atlas-type-family)!important;letter-spacing:-.028em!important;text-wrap:balance}
+html body main h3{font:600 var(--atlas-type-h3)/1.3 var(--atlas-type-family)!important;letter-spacing:-.016em!important}
+html body main h4{font:600 17px/1.35 var(--atlas-type-family)!important;letter-spacing:0!important}
+html body main p{font-family:var(--atlas-type-family)!important;line-height:1.65}
+html body main :is(.hero-sub,.section-intro,.booking-copy,.metropolis-deck,.af-lede,.bk-hero-copy){font:400 clamp(16px,1.35vw,20px)/1.6 var(--atlas-type-family)!important}
+html body main :is(.eyebrow,.metropolis-kicker,.panel-kicker,.atlas-kicker,.af-kicker){font:650 11px/1.4 var(--atlas-type-family)!important;letter-spacing:.12em!important}
+html body main :is(.atlas-card,.system-card,.registry-card) h2{font:600 clamp(17px,1.5vw,22px)/1.3 var(--atlas-type-family)!important}
+html body main :is(button,select,input,textarea,summary){font-family:var(--atlas-type-family)!important}
+html body .nav-shell .nav-links>a.nav-cta{color:#07131f!important}
+html body .nav-shell :is(.nav-links>a,.nav-dropdown>summary,.mobile-menu>summary){font:650 13px/1.4 var(--atlas-type-family)!important}
+@media(max-width:600px){:root{--atlas-type-display:clamp(30px,8vw,40px);--atlas-type-h2:26px}}
