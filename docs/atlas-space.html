@@ -19,6 +19,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ATLAS: SPACE","applicationCategory":"SimulationApplication","operatingSystem":"Web browser","url":"https://multiagentaiatlas.com/atlas-space.html","description":"Executable public simulation of governed multi-agent coordination for space operations across orbital platforms, planetary surface systems, spacecraft, robotics, habitats, logistics, digital twins, safety and human authority.","author":{"@type":"Person","name":"Mahsa Keikha, PhD"},"isPartOf":{"@type":"WebSite","name":"Multi-Agent AI Atlas","url":"https://multiagentaiatlas.com/"}}
 </script>
+<link rel="stylesheet" href="frontiers/horizons.css?v=1">
+<script src="frontiers/horizons.js?v=1" defer></script>
 </head>
 <body class="space-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -28,7 +30,85 @@
 </nav></header>
 
 <main>
-<section class="space-hero"><div class="container space-hero-grid"><div><div class="space-badge"><i></i>ATLAS FLAGSHIP / OFF-WORLD AUTONOMOUS OPERATIONS</div><p class="eyebrow">SPACE SYSTEMS + MULTI-AGENT AUTONOMY</p><h1>When Earth cannot answer in time, what should intelligence be allowed to decide?</h1><p class="space-lede">ATLAS: SPACE is a governed multi-agent operating architecture for orbital platforms, deep-space vehicles, planetary surface systems, robotics, habitats, logistics, digital twins, and mission assurance. It is designed around a hard constraint of space operations: local intelligence may need to act before a distant human team can respond, but consequential authority still needs explicit boundaries.</p><div class="hero-actions"><a class="button inverted" href="#space-runtime">Run ATLAS: SPACE</a><a class="button ghost" href="#space-topology">Inspect the architecture</a><a class="button ghost" href="ATLAS_SPACE_ARCHITECTURE.md">Read technical architecture</a></div><p class="space-claim">Executable browser simulation with synthetic mission telemetry and simulated tools. No government agency, aerospace company, launch provider, spacecraft operator, or other organization affiliation is claimed. No real spacecraft, station, habitat, robot, life-support system, crew system, or command network is connected.</p></div><aside class="space-command-card"><span>SPACE OPERATIONS / GOVERNED AUTONOMY</span><h2>MISSION INTELLIGENCE CONTROL</h2><dl><div><dt>Operating domains</dt><dd>ORBITAL + SURFACE + DEEP SPACE</dd></div><div><dt>Autonomy mode</dt><dd>BOUNDED</dd></div><div><dt>Evidence model</dt><dd>TRACEABLE</dd></div><div><dt>Protected authority</dt><dd>HUMAN</dd></div><div><dt>Command path</dt><dd>SIMULATION ONLY</dd></div></dl><div class="space-mini-status"><span><i></i>LOCAL CONTROL PLANE ONLINE</span><span>FAIL-CLOSED PROTECTED ACTIONS</span><span>CI-TESTED DETERMINISTIC CORE</span></div></aside></div></section>
+<section class="frontier-hero frontier-orbit" aria-labelledby="frontier-title">
+  <picture class="frontier-art">
+    <img src="frontiers/orbit.webp" alt="" fetchpriority="high" width="1700" height="850">
+  </picture>
+  <div class="container frontier-hero-content">
+    <div>
+      <p class="frontier-label">ATLAS: SPACE / HUMAN FUTURES</p>
+      <h1 id="frontier-title">After the first landing, build a civilization.</h1>
+      <p class="frontier-lede">Imagine communities beyond Earth that can repair their own habitats, share scarce resources, and govern themselves across distances measured in light-time.</p>
+      <div class="frontier-actions">
+        <a class="frontier-primary" href="#future-horizons">Explore the horizons <span aria-hidden="true">↓</span></a>
+        <a href="#space-runtime">Run the mission simulation <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <small class="frontier-art-label">Illustrative orbital settlement</small>
+  </div>
+</section>
+<section class="frontier-explorer frontier-orbit" id="future-horizons" aria-labelledby="horizons-title">
+  <div class="container">
+    <p class="frontier-label">Speculative design scenarios</p>
+    <h2 id="horizons-title">Design for life beyond Earth</h2>
+    <p>Choose a settlement horizon, then test how its design priorities shift when a dependency fails. These scenarios describe design choices and evidence requirements.</p>
+    <nav class="horizon-controls" aria-label="Future horizons">
+      <a href="#horizon-0">Orbital commons</a>
+      <a href="#horizon-1">Lunar network</a>
+      <a href="#horizon-2">Deep-space polity</a>
+    </nav>
+    <article class="horizon-panel" id="horizon-0">
+      <div class="horizon-summary">
+        <h3>A settlement that can repair itself</h3>
+        <p>A rotating habitat connects to a non-rotating service spine. Robotic inspection and exchangeable modules help the crew keep critical systems maintainable as the settlement grows.</p>
+        <dl><dt>Human authority</dt><dd>Crew controls protected decisions</dd><dt>Protected priority</dt><dd>Habitable refuge</dd></dl>
+      </div>
+      <div class="horizon-response">
+        <details>
+          <summary>Stress test · A habitat service loop is isolated</summary>
+          <p>Prioritize a habitable refuge, inspect the isolated loop, and reserve shared capacity for life support. Crew reviews any irreversible reconfiguration.</p>
+        </details>
+        <p class="frontier-label">What would count as evidence</p>
+        <p>Show that the refuge can sustain the crew for the declared repair window under a modeled loss of capacity.</p>
+      </div>
+    </article>
+    <article class="horizon-panel" id="horizon-1">
+      <div class="horizon-summary">
+        <h3>Villages that share a survival margin</h3>
+        <p>Shielded settlements share power, spares and repair capacity through a federated network. Each retains independent reserves so faults can be contained locally.</p>
+        <dl><dt>Human authority</dt><dd>Settlement crews share allocation authority</dd><dt>Protected priority</dt><dd>Local reserve floors</dd></dl>
+      </div>
+      <div class="horizon-response">
+        <details>
+          <summary>Stress test · A neighboring settlement loses power</summary>
+          <p>Offer surplus capacity within the sharing agreement and protect each settlement’s reserve floor. Send competing requests to local crews for resolution.</p>
+        </details>
+        <p class="frontier-label">What would count as evidence</p>
+        <p>Show that a transfer helps the recipient while both settlements maintain their declared reserves.</p>
+      </div>
+    </article>
+    <article class="horizon-panel" id="horizon-2">
+      <div class="horizon-summary">
+        <h3>Communities that can govern across light-time</h3>
+        <p>Independent crews coordinate through delayed messages and versioned agreements. Local decision rights and shared records let communities cooperate during long communication gaps.</p>
+        <dl><dt>Human authority</dt><dd>Local crews hold emergency authority</dd><dt>Protected priority</dt><dd>Local decision rights</dd></dl>
+      </div>
+      <div class="horizon-response">
+        <details>
+          <summary>Stress test · Earth contact goes dark</summary>
+          <p>Fall back to the last current local agreement. Preserve essential operations and queue cross-settlement decisions that require agreement.</p>
+        </details>
+        <p class="frontier-label">What would count as evidence</p>
+        <p>Reconcile two independent records after contact returns and surface contradictory decisions for human review.</p>
+      </div>
+    </article>
+    <div class="frontier-actions">
+      <a href="ATLAS_SPACE_ARCHITECTURE.md">Read the technical architecture ↗</a>
+      <a href="agewell-city.html">Explore the future of life on Earth ↗</a>
+    </div>
+    <p class="frontier-scope">Executable browser simulation with synthetic mission telemetry and simulated tools. No government agency, aerospace company, launch provider, spacecraft operator, or other organization affiliation is claimed. No real spacecraft, station, habitat, robot, life-support system, crew system, or command network is connected.</p>
+  </div>
+</section>
 
 <section class="space-scope"><div class="container"><div><span>DOMAIN</span><b>ORBITAL OPERATIONS</b></div><div><span>DOMAIN</span><b>PLANETARY SURFACE</b></div><div><span>DOMAIN</span><b>AUTONOMOUS ROBOTICS</b></div><div><span>DOMAIN</span><b>HABITATS + LOGISTICS</b></div><div><span>DOMAIN</span><b>DEEP-SPACE VEHICLES</b></div></div></section>
 

@@ -1,0 +1,98 @@
+.frontier-garden {
+  --frontier-ink: #f5f6ed;
+  --frontier-muted: #c5d4cb;
+  --frontier-accent: #e8c68a;
+  --frontier-bg: #0b1919;
+  --frontier-panel: #142624;
+  --frontier-line: #47605a;
+}
+.frontier-orbit {
+  --frontier-ink: #f3f5ff;
+  --frontier-muted: #c2cae6;
+  --frontier-accent: #becaff;
+  --frontier-bg: #0b1024;
+  --frontier-panel: #161f38;
+  --frontier-line: #434f73;
+}
+.frontier-hero, .frontier-explorer {
+  background: var(--frontier-bg);
+  color: var(--frontier-ink);
+  font: 400 16px/1.6 system-ui, sans-serif;
+}
+.frontier-hero { position: relative; isolation: isolate; overflow: hidden; }
+.frontier-art, .frontier-art img, .frontier-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frontier-art { z-index: -2; }
+.frontier-art img { display: block; object-fit: cover; object-position: 62% center; }
+.frontier-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, var(--frontier-bg) 0%, color-mix(in srgb, var(--frontier-bg) 85%, transparent) 30%, transparent 82%),
+    linear-gradient(0deg, var(--frontier-bg), transparent 35%);
+}
+.frontier-hero-content {
+  display: grid;
+  align-content: end;
+  min-height: clamp(490px, 48vw, 740px);
+  padding-block: 64px 28px;
+}
+.frontier-label {
+  color: var(--frontier-accent);
+  font: 650 .72rem/1.45 system-ui, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.frontier-hero h1, .frontier-explorer h2, .frontier-explorer h3 {
+  color: var(--frontier-ink);
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+  line-height: 1.06;
+}
+.frontier-hero h1 { font-size: clamp(40px, 6.5vw, 96px); letter-spacing: -.068em; max-width: 12ch; margin: 12px 0 18px; text-wrap: balance; }
+.frontier-lede { max-width: 47ch; margin: 0; font-size: clamp(16px, 1.65vw, 21px); color: var(--frontier-muted); }
+.frontier-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.frontier-actions a, .horizon-controls a {
+  color: var(--frontier-ink);
+  border: 1px solid var(--frontier-line);
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: var(--frontier-panel);
+  font-weight: 650;
+  text-decoration: none;
+}
+.frontier-actions .frontier-primary, .horizon-controls a[aria-current] {
+  color: var(--frontier-bg);
+  background: var(--frontier-accent);
+  border-color: var(--frontier-accent);
+}
+.frontier-actions a:hover, .horizon-controls a:hover { border-color: var(--frontier-accent); }
+.frontier-art-label { justify-self: end; margin-top: 36px; color: var(--frontier-muted); }
+.frontier-explorer { padding-block: 38px 46px; scroll-margin-top: 76px; }
+.frontier-explorer h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -.05em; margin: 10px 0; }
+.frontier-explorer h3 { font-size: clamp(23px, 3vw, 34px); letter-spacing: -.035em; margin: 0 0 14px; }
+.frontier-explorer p:not(.frontier-label), .frontier-explorer dd { color: var(--frontier-muted); }
+.horizon-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; }
+.horizon-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(16px, 4vw, 48px);
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid var(--frontier-line);
+  border-radius: 12px;
+  background: var(--frontier-panel);
+  margin-bottom: 12px;
+  scroll-margin-top: 76px;
+}
+.horizon-panel[hidden] { display: none; }
+.horizon-summary dl { display: grid; gap: 4px; margin: 18px 0 0; }
+.horizon-summary dt { font-size: .78rem; font-weight: 650; }
+.horizon-summary dd { margin: 0 0 8px; }
+.horizon-response details { border: 1px solid var(--frontier-line); border-radius: 6px; background: var(--frontier-bg); padding: 0 12px; }
+.horizon-response summary { cursor: pointer; color: var(--frontier-accent); min-height: 44px; padding-block: 10px; font-weight: 650; }
+.horizon-response .frontier-label { margin-top: 18px; }
+.frontier-scope { font-size: 13px; margin-top: 22px; max-width: 95ch; }
+:is(.frontier-hero, .frontier-explorer) :focus-visible { outline: 2px solid var(--frontier-accent); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .frontier-hero::before { background: linear-gradient(0deg, var(--frontier-bg), color-mix(in srgb, var(--frontier-bg) 68%, transparent) 67%, transparent); }
+  .frontier-hero-content { min-height: 545px; }
+  .horizon-panel { grid-template-columns: 1fr; }
+}
