@@ -48,3 +48,64 @@
   .collection-workbench, .collection-copy dl { grid-template-columns: 1fr; }
   .collection-controls, .assurance-page .claim-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.collection-figure {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(200px, 29vw, 320px);
+  background: #0a1729;
+}
+.collection-figure img, .collection-figure::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.collection-figure img { object-position: center 45%; }
+.collection-figure::after {
+  content: "";
+  background: linear-gradient(0deg,#061423 4%,#061423e0 26%,#0614230a 82%);
+}
+.collection-figure figcaption { padding: 11px; }
+.collection-figure figcaption > span { display: block; margin-bottom: 6px; }
+.collection-trace { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.collection-trace button {
+  position: relative;
+  text-align: left;
+  padding: 6px 8px;
+  min-height: 54px;
+  color: #c6dfef;
+  background: #0a2031f5;
+  border: 1px solid #517687;
+  border-radius: 5px;
+  cursor: pointer;
+  font: 500 .72rem/1.35 system-ui, sans-serif;
+}
+.collection-trace button strong { display: block; color: #edf8ff; font-size: .8rem; margin-top: 3px; }
+.collection-trace button:not(:last-child)::after {
+  position: absolute;
+  content: "";
+  width: 11px;
+  height: 2px;
+  top: 50%;
+  left: 100%;
+  background: #83d9e5;
+}
+.collection-trace button:is(:hover,[aria-pressed=true]) {
+  border-color: #94eff6;
+  background: #164355;
+  box-shadow: inset 0 -2px #94eff6;
+}
+.collection-copy .collection-readout { display: block; }
+.collection-copy .collection-readout [hidden] { display: none; }
+.collection-copy .collection-readout [data-trace-panel=boundary] { border-left-color: #f0be7d; }
+@media(max-width:430px) {
+  .collection-trace { gap: 5px; }
+  .collection-trace button { padding-inline: 4px; }
+  .collection-trace button strong { font-size: .72rem; }
+  .collection-trace button:not(:last-child)::after { width: 6px; }
+}

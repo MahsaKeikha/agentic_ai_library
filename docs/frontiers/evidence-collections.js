@@ -3,18 +3,31 @@
   const table = section.querySelector('.status-table');
   const collections = [...table.tBodies[0].rows].map(row => {
     const [collection, proof, boundary] = row.cells;
-    return {title: collection.querySelector('strong').textContent, proof: proof.textContent, boundary: boundary.textContent};
+    return {title: collection.querySelector('strong').textContent, source: collection.lastChild.textContent.trim(), proof: proof.textContent, boundary: boundary.textContent};
   });
   const cards = [
     ['district-model.webp', 'atlas.html', 'Open architecture catalog'],
     ['gold-standard-core.webp', 'https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/MATURITY_REGISTRY.md', 'Open maturity registry'],
     ['flagship-observatory.webp', 'flagships.html', 'Explore flagship simulations'],
-    ['prototype-district.webp', 'flagship-evidence.html#f117', 'Open F117 evidence']
+    ['f117-motor-cutaway.webp', 'flagship-evidence.html#f117', 'Open F117 evidence']
+  ];
+  const labelsByCollection = [
+    ['Architecture catalog', 'Public repository history', 'Catalog scope'],
+    ['Maturity registry', 'CI and held-out tests', 'Atlas standard scope'],
+    ['Scenario library', 'Inspectable event trace', 'Synthetic environment'],
+    ['F117 case record', 'Telemetry and policy trace', 'Simulated outcomes']
   ];
   const panel = document.getElementById('evidence-collection-explorer');
   const controls = panel.querySelector('.collection-controls');
   const image = panel.querySelector('img');
   const link = panel.querySelector('a');
+  const traceButtons = [...panel.querySelectorAll('[data-trace]')];
+  const tracePanels = [...panel.querySelectorAll('[data-trace-panel]')];
+  function selectTrace(stage) {
+    traceButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.trace === stage)));
+    tracePanels.forEach(item => { item.hidden = item.dataset.tracePanel !== stage; });
+  }
+  traceButtons.forEach(button => button.addEventListener('click', () => selectTrace(button.dataset.trace)));
   const buttons = collections.map(({title}, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -25,9 +38,12 @@
   });
 
   function select(index) {
-    const {title, proof, boundary} = collections[index];
+    const {title, source, proof, boundary} = collections[index];
     const [asset, url, label] = cards[index];
     panel.querySelector('h3').textContent = title;
+    panel.querySelector('[data-source]').textContent = source;
+    traceButtons.forEach((button, i) => { button.querySelector('strong').textContent = labelsByCollection[index][i]; });
+    selectTrace('proof');
     panel.querySelector('[data-proof]').textContent = proof;
     panel.querySelector('[data-boundary]').textContent = boundary;
     image.src = 'frontiers/' + asset;
