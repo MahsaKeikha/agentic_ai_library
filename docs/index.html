@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://multiagentaiatlas.com/atlas-demo-lab-social-preview.png">
 <meta name="twitter:image:alt" content="The Multi-Agent AI Atlas and its interactive Demo Lab">
 <link rel="canonical" href="https://multiagentaiatlas.com/">
-<link rel="stylesheet" href="styles.css?v=20260824.7">
+<link rel="stylesheet" href="styles.css?v=20261204-atlas-v8">
 <link rel="stylesheet" href="growth.css">
 <script type="application/ld+json">
 {
@@ -34,7 +34,23 @@
   "sameAs": ["https://github.com/MahsaKeikha/agentic_ai_library"]
 }
 </script>
-</head>
+<style>
+#atlas-mission-explorer{padding:48px 0;background:radial-gradient(ellipse at 15% 0,#173c50,#07131f 65%);color:#e8f4fa}
+#atlas-mission-explorer h2{font:650 clamp(26px,3vw,42px)/1.2 system-ui;letter-spacing:-.03em;max-width:24ch}
+#atlas-mission-explorer p{color:#b0c8d6}
+#atlas-mission-explorer .eyebrow{color:#70e2ef}
+#atlas-mission-explorer .ame-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+#atlas-mission-explorer .ame-grid button{text-align:left;overflow:hidden;padding:0 0 12px;border:1px solid #315267;border-radius:9px;background:#102534;color:#e8f4fa;font:inherit;cursor:pointer}
+#atlas-mission-explorer .ame-grid button[aria-pressed=true]{border-color:#70e2ef;box-shadow:inset 0 -3px #70e2ef}
+#atlas-mission-explorer .ame-grid img{width:100%;height:130px;object-fit:cover;display:block}
+#atlas-mission-explorer .ame-grid span,#atlas-mission-explorer .ame-grid small{display:block;padding:8px 12px 0}
+#atlas-mission-explorer .ame-grid span{font-weight:650}
+#atlas-mission-explorer .ame-grid small{color:#b0c8d6;font-size:12px}
+#atlas-mission-explorer .ame-inspector{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#102534;border:1px solid #315267;border-radius:9px;margin-top:10px;padding:18px}
+#atlas-mission-explorer .ame-inspector h3{font:650 23px system-ui;margin:5px 0}
+#atlas-mission-explorer .ame-inspector .button{background:#70e2ef;color:#07131f;border:0;border-radius:5px}
+@media(max-width:800px){#atlas-mission-explorer .ame-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){#atlas-mission-explorer .ame-inspector{align-items:start;flex-direction:column}}
+</style></head>
 <body>
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
@@ -114,7 +130,7 @@
 </div>
 </div>
 </section>
-<section class="atlas-command" aria-labelledby="atlas-command-title">
+<section id="atlas-mission-explorer" class="atlas-mission-explorer"><div class="container"><p class="eyebrow">ATLAS / MISSION EXPLORER</p><h2>Intelligence across the physical and digital world.</h2><p>Choose an engineering domain to explore its architecture, simulation and evidence.</p><div class="ame-grid"><button type="button" data-ame="0" aria-pressed="true"><img src="smart-city-art/flagship/panorama.webp" alt="" loading="lazy"><span>Smart City</span><small>Urban intelligence · solar · compute</small></button><button type="button" data-ame="1" aria-pressed="false"><img src="smart-city-art/utilities.webp" alt="" loading="lazy"><span>Physical AI & factory</span><small>Robotics · digital twins · manufacturing</small></button><button type="button" data-ame="2" aria-pressed="false"><img src="smart-city-art/flagship/twin.webp" alt="" loading="lazy"><span>Agent runtime</span><small>Orchestration · tool calls · evidence</small></button><button type="button" data-ame="3" aria-pressed="false"><img src="smart-city-art/charter/people.webp" alt="" loading="lazy"><span>Human-centered AI</span><small>Care infrastructure · accountable autonomy</small></button></div><div class="ame-inspector"><div><span class="eyebrow">SELECTED MISSION</span><h3 id="ame-title">Smart City</h3><p id="ame-desc">Urban intelligence · solar · compute</p></div><a id="ame-link" class="button" href="smart-city-agentic-ai.html">Launch experience ↗</a></div></div></section><section class="atlas-command" aria-labelledby="atlas-command-title">
   <div class="container">
     <div class="command-intro">
       <div>
@@ -566,5 +582,5 @@ Gold Standard Candidate 90-100</span>
 </script>
 <script src="app.js">
 </script>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20260824.1" defer></script>\n</body>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-atlas-v8" defer></script>\n<script>(function(){const data=[["Smart City","Urban intelligence · solar · compute","smart-city-agentic-ai.html","smart-city-art/flagship/panorama.webp"],["Physical AI & factory","Robotics · digital twins · manufacturing","flagships.html","smart-city-art/utilities.webp"],["Agent runtime","Orchestration · tool calls · evidence","demo-lab.html","smart-city-art/flagship/twin.webp"],["Human-centered AI","Care infrastructure · accountable autonomy","agewell-city.html","smart-city-art/charter/people.webp"]];const nodes=[...document.querySelectorAll('[data-ame]')];nodes.forEach(b=>b.addEventListener('click',()=>{const d=data[Number(b.dataset.ame)];nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));document.getElementById('ame-title').textContent=d[0];document.getElementById('ame-desc').textContent=d[1];document.getElementById('ame-link').href=d[2];}));})();</script></body>
 </html>
