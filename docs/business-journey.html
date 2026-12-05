@@ -13,6 +13,8 @@
 <link rel="canonical" href="https://multiagentaiatlas.com/business-journey.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
 <link rel="stylesheet" href="business-journey.css?v=20261204-v13">
+<link rel="stylesheet" href="frontiers/journey-workbench.css">
+<script defer src="frontiers/journey-workbench.js"></script>
 </head>
 <body class="atlas-business">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -65,15 +67,22 @@
 
 <section id="simple-explanation" class="simple-section">
 <div class="container">
-<div class="center-heading">
-<p class="plain-kicker centered"><span></span>THE SIMPLEST EXPLANATION</p>
-<h2>Think of it as a carefully managed digital team.</h2>
-<p>One AI trying to do everything is like one employee trying to run every department. Multi-agent AI divides the job among specialists, then coordinates their work under your rules.</p>
-</div>
-<div class="simple-cards">
-<article><div class="simple-icon one">1</div><h3>You provide the goal</h3><p>Describe the business result you need in ordinary language.</p></article>
-<article><div class="simple-icon many">5</div><h3>Specialists divide the work</h3><p>Each AI role handles one part, then passes its work to the next.</p></article>
-<article><div class="simple-icon you">YOU</div><h3>You control the decision</h3><p>Important actions stop until an accountable person reviews them.</p></article>
+<header class="journey-explainer-heading">
+<p class="plain-kicker">WORKFLOW ARCHITECTURE</p><h2>Follow a request to a human decision</h2>
+<p>Inspect what enters the workflow, how specialists coordinate, and where authority stays with a person.</p>
+</header>
+<div class="journey-workbench" id="journey-workbench">
+ <figure><img src="frontiers/assurance-operations.webp" width="880" height="460" loading="lazy" alt="">
+ <figcaption>Concept illustration</figcaption></figure>
+ <div class="journey-workbench-console">
+  <div class="journey-path" role="group" aria-label="Inspect workflow stage" hidden>
+   <button type="button">Request</button><button type="button">Handoffs</button><button type="button">Review</button>
+  </div>
+  <div aria-live="polite"><h3 id="journey-path-title">Scope the request</h3>
+  <p id="journey-path-copy">Describe the outcome and the information the team may use.</p>
+  <p id="journey-path-system"></p></div>
+  <a class="journey-button primary-action" href="#journey">Open the selected workflow ↗</a>
+ </div>
 </div>
 </div>
 </section>
@@ -194,23 +203,23 @@
 </div>
 </section>
 
-<section class="translation-section">
+<section class="translation-section" id="workflow-terms">
 <div class="container translation-grid">
 <div>
 <p class="plain-kicker"><span></span>WHAT YOU JUST SAW</p>
 <h2>Technical words translated into business language.</h2>
 <p>You do not need to become an AI engineer. You need to understand who does what, what information they can use, what they are allowed to do, and when a person must decide.</p>
 </div>
-<dl class="translation-list">
-<div><dt>LLM</dt><dd>The language reasoning capability used by an AI role.</dd></div>
-<div><dt>Agent</dt><dd>A digital specialist with one job, instructions, tools, and boundaries.</dd></div>
-<div><dt>Multi-agent system</dt><dd>Several digital specialists coordinating to complete one larger job.</dd></div>
-<div><dt>Human in the loop</dt><dd>A named person reviews, corrects, approves, or stops important actions.</dd></div>
-</dl>
+<div class="translation-list">
+<details><summary>LLM</summary><p>The language reasoning capability used by an AI role.</p></details>
+<details><summary>Agent</summary><p>A digital specialist with one job, instructions, tools, and boundaries.</p></details>
+<details><summary>Multi-agent system</summary><p>Several digital specialists coordinating to complete one larger job.</p></details>
+<details><summary>Human in the loop</summary><p>A named person reviews, corrects, approves, or stops important actions.</p></details>
+</div>
 </div>
 </section>
 
-<section class="first-step-section">
+<section class="first-step-section" id="plan-a-pilot">
 <div class="container first-step-grid">
 <div class="first-step-copy">
 <p class="plain-kicker light-kicker"><span></span>YOUR FIRST RESPONSIBLE STEP</p>
@@ -219,15 +228,15 @@
 <a class="journey-button white-action" href="services.html">Map a business opportunity</a>
 </div>
 <div class="pilot-map">
-<article><span>01</span><div><h3>Choose one job</h3><p>A clear process with a visible beginning and result.</p></div></article>
-<article><span>02</span><div><h3>Name the human owner</h3><p>The person accountable for rules and final decisions.</p></div></article>
-<article><span>03</span><div><h3>Draw the boundaries</h3><p>What AI may read, recommend, change, or never do.</p></div></article>
-<article><span>04</span><div><h3>Test before scaling</h3><p>Measure quality, time, risk, and human workload.</p></div></article>
+<details><summary>Choose one job</summary><p>A clear process with a visible beginning and result.</p></details>
+<details><summary>Name the human owner</summary><p>The person accountable for rules and final decisions.</p></details>
+<details><summary>Draw the boundaries</summary><p>What AI may read, recommend, change, or never do.</p></details>
+<details><summary>Test before scaling</summary><p>Measure quality, time, risk, and human workload.</p></details>
 </div>
 </div>
 </section>
 
-<section class="next-level-section">
+<section class="next-level-section" id="next-labs">
 <div class="container center-heading">
 <p class="plain-kicker centered"><span></span>READY TO GO DEEPER?</p>
 <h2>Move from understanding to evidence.</h2>
