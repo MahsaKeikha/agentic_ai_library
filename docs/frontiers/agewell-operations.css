@@ -1,0 +1,85 @@
+.frontier-world .aw-ops-shell, .frontier-world .aw-ops-runtime {
+  --ops-line: #466c6b;
+  --ops-bg: #091a20;
+  --ops-panel: #10272c;
+  --ops-signal: #a4ead6;
+  margin: 0 0 14px;
+  padding: clamp(10px, 2.5vw, 24px);
+  border: 1px solid var(--ops-line);
+  border-radius: 14px;
+  background: var(--ops-bg);
+  color: var(--frontier-ink);
+  font: 400 15px/1.55 system-ui, sans-serif;
+}
+.aw-ops-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(255px, 38vw, 490px);
+  display: grid;
+  align-content: end;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ops-line);
+  border-radius: 10px;
+  background: var(--ops-panel);
+}
+.aw-ops-scene::before, .aw-ops-scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aw-ops-scene img { object-fit: cover; z-index: -2; }
+.aw-ops-scene::before { content: ""; z-index: -1; background: linear-gradient(0deg,#091a20f5 0%,#091a2060 26%,transparent 55%); }
+.aw-ops-scene figcaption {
+  justify-self: start;
+  color: var(--frontier-ink);
+  background: var(--ops-bg);
+  font-size: 12px;
+  padding: 4px 7px;
+  margin: 0 12px 6px;
+  border-radius: 5px;
+}
+.aw-ops-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
+.frontier-world :is(.aw-ops-shell, .aw-ops-runtime) :is(button,select) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 11px;
+  color: var(--frontier-ink);
+  background: var(--ops-panel);
+  border: 1px solid var(--ops-line);
+  border-radius: 7px;
+  font: 650 14px/1.3 system-ui, sans-serif;
+}
+.frontier-world :is(.aw-ops-shell, .aw-ops-runtime) button { cursor: pointer; }
+.frontier-world :is(.aw-ops-shell, .aw-ops-runtime) button[aria-pressed="true"],
+.frontier-world :is(.aw-ops-shell, .aw-ops-runtime) button:hover:not(:disabled) { border-color: var(--ops-signal); }
+.frontier-world .aw-ops-tabs button[aria-pressed="true"],
+.frontier-world :is(#aw-ops-run,#aw-pilot-test) { color: #0a2420; background: var(--ops-signal); font-weight: 700; }
+.frontier-world :is(.aw-ops-shell,.aw-ops-runtime) button:disabled { cursor: default; opacity: .5; }
+.aw-ops-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 10px; margin-top: 10px; }
+.aw-ops-card {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--ops-line);
+  border-radius: 9px;
+  background: var(--ops-panel);
+}
+.aw-ops-card fieldset { min-width: 0; border: 0; padding: 0; margin: 10px 0 0; }
+.aw-ops-card legend { color: var(--ops-signal); font-weight: 650; }
+.aw-ops-card label { display: block; padding-block: 6px; min-height: 40px; }
+.aw-ops-card label :is(select,input[type=range]) { display: block; width: 100%; margin-top: 4px; }
+.aw-ops-card input { accent-color: var(--ops-signal); }
+.aw-ops-card h3 { color: var(--frontier-ink); font: 650 22px/1.2 system-ui, sans-serif; margin: 0 0 7px; }
+.aw-ops-card p { color: var(--frontier-muted); margin: 0 0 10px; }
+.aw-ops-card button { margin: 4px 4px 0 0; }
+.aw-ops-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; }
+.aw-ops-links a, .aw-ops-runtime-actions a { color: var(--ops-signal); }
+.aw-ops-runtime > figcaption { margin: 0 0 10px; }
+.aw-ops-runtime .aw-runtime-stages {
+  padding: 0 12px 12px;
+}
+.frontier-world .aw-ops-runtime .aw-runtime-stages button { background: #0a2229eb; }
+.frontier-world .aw-ops-runtime .aw-runtime-stages .has-events { border-color: var(--ops-signal); }
+.aw-ops-runtime-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 10px; }
+.aw-ops-runtime-actions p { flex-basis: 100%; }
+@media (max-width: 700px) {
+  .aw-ops-grid { grid-template-columns: minmax(0, 1fr); }
+  .aw-ops-runtime .aw-ops-scene { min-height: 350px; }
+}

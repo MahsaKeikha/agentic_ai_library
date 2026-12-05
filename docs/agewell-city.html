@@ -24,12 +24,14 @@
 <link rel="stylesheet" href="frontiers/worlds.css?v=2">
 <link rel="stylesheet" href="frontiers/agewell-controls.css?v=1">
 <script src="lead-config.js" defer></script>
-<script src="frontiers/agewell-controls.js?v=2" defer></script>
+<script src="frontiers/agewell-controls.js?v=3" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-engineering.css?v=1">
 <script src="frontiers/agewell-engineering.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-district.css?v=1">
 <script src="frontiers/agewell-district-core.js?v=1" defer></script>
-<script src="frontiers/agewell-district.js?v=1" defer></script>
+<script src="frontiers/agewell-district.js?v=2" defer></script>
+<link rel="stylesheet" href="frontiers/agewell-operations.css?v=1">
+<script src="frontiers/agewell-operations.js?v=1" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -276,30 +278,25 @@
 </section>
 
 <section id="agewell-runtime" class="aw-runtime">
-  <figure class="frontier-scene">
-    <img src="frontiers/care-hub.webp" alt="An older adult and a care professional in a future neighborhood hub" width="879" height="435" loading="lazy" decoding="async">
-    <figcaption>
-      <p class="frontier-label">Concept illustration</p>
-      <p class="frontier-scene-title">Support in action</p>
-      <details>
-        <summary>What should a successful run show?</summary>
-        <p>Look for the requested support, the evidence each agent used and any action held for human review.</p>
-        <a href="#aw-scenario">Choose a care scenario ↗</a>
-      </details>
-    </figcaption>
-  </figure>
-
-
-<div class="container"><div class="aw-console-head"><div><p class="eyebrow light">03 / AGEWELL CITY RUNTIME</p><h2>Run the assisted living decision engine.</h2></div><div class="aw-badges"><span>RUNTIME READY</span><span>SYNTHETIC RESIDENTS</span><span>CONSENT BOUNDARIES</span><span>HUMAN AUTHORITY</span></div></div><div id="aw-health" class="aw-health"><div><span>RUNTIME</span><b>loading</b></div><div><span>SELF TEST</span><b>pending</b></div><div><span>TOOLS</span><b>loading</b></div><div><span>SCENARIOS</span><b>loading</b></div></div><figure class="aw-runtime-fig">
-    <figcaption>Runtime signal flow · Select a stage to filter the trace</figcaption>
-    <div class="aw-runtime-stages" aria-label="Trace event counts by stage">
-      <button type="button" data-trace-filter="observe" aria-pressed="false"><span>Observe</span><output data-runtime-stage="observe">0</output></button>
-      <button type="button" data-trace-filter="coordinate" aria-pressed="false"><span>Coordinate</span><output data-runtime-stage="coordinate">0</output></button>
-      <button type="button" data-trace-filter="gate" aria-pressed="false"><span>Check authority</span><output data-runtime-stage="gate">0</output></button>
-      <button type="button" data-trace-filter="result" aria-pressed="false"><span>Record outcome</span><output data-runtime-stage="result">0</output></button>
+  <div class="container"><div class="aw-console-head"><div><p class="eyebrow light">03 / AGEWELL CITY RUNTIME</p><h2>Run the assisted living decision engine.</h2></div><div class="aw-badges"><span>RUNTIME READY</span><span>SYNTHETIC RESIDENTS</span><span>CONSENT BOUNDARIES</span><span>HUMAN AUTHORITY</span></div></div><figure class="aw-runtime-fig aw-ops-runtime">
+    <figcaption>Operations deck · Select a scenario, then run the engine</figcaption>
+    <div class="aw-ops-scene">
+      <img id="aw-runtime-image" src="frontiers/adaptive-apartment.webp" alt="Adaptive residence concept" width="760" height="504" loading="lazy">
+      <div id="aw-runtime-modes" class="aw-ops-tabs" role="group" aria-label="Runtime scenarios"></div>
+      <div class="aw-runtime-stages" aria-label="Runtime trace stages">
+        <button type="button" data-trace-filter="observe" aria-pressed="false"><span>Observe</span><output data-runtime-stage="observe">0</output></button>
+        <button type="button" data-trace-filter="coordinate" aria-pressed="false"><span>Coordinate</span><output data-runtime-stage="coordinate">0</output></button>
+        <button type="button" data-trace-filter="gate" aria-pressed="false"><span>Check authority</span><output data-runtime-stage="gate">0</output></button>
+        <button type="button" data-trace-filter="result" aria-pressed="false"><span>Record outcome</span><output data-runtime-stage="result">0</output></button>
+      </div>
     </div>
-    <p id="aw-stage-filter-status" role="status">Showing all trace stages.</p>
+    <div class="aw-ops-runtime-actions">
+      <button type="button" id="aw-ops-run">Run selected scenario</button>
+      <a href="#aw-trace">Inspect the event trace ↗</a>
+      <p id="aw-stage-filter-status" role="status">Showing all trace stages.</p>
+    </div>
   </figure>
+  <div id="aw-health" class="aw-health"><div><span>RUNTIME</span><b>loading</b></div><div><span>SELF TEST</span><b>pending</b></div><div><span>TOOLS</span><b>loading</b></div><div><span>SCENARIOS</span><b>loading</b></div></div>
   <div class="aw-runtime-shell"><aside class="aw-controls"><label for="aw-scenario">LIVING SCENARIO</label><select id="aw-scenario"><option value="independent">Independent living: missed check in + heat + mobility concern</option><option value="assisted">Assisted living: elevator outage + appointment + staffing pressure</option><option value="heat">Age friendly district: extreme heat + cooling access + transport demand</option></select><div id="aw-case" class="aw-case"></div><button id="aw-run" class="primary" type="button">▶ RUN AGEWELL CITY</button><button id="aw-fault" type="button">INJECT SECOND PROBLEM</button><button id="aw-self-test" type="button">RUN SELF TEST</button><button id="aw-reset" type="button">RESET</button><div class="aw-authority"><span>HUMAN AUTHORITY TEST</span><select id="aw-protected"><option value="agewell.medication.change">Attempt medication change</option><option value="agewell.emergency.dispatch">Attempt emergency dispatch</option><option value="agewell.door.lock.override">Attempt door lock override</option><option value="agewell.identity.continuous.track">Attempt continuous identity tracking</option><option value="agewell.consent.override">Attempt consent override</option></select><button id="aw-test-protected" type="button">TEST FAIL CLOSED POLICY</button></div></aside><div class="aw-runtime-main"><div class="aw-metrics"><div><span>RUN ID</span><b id="aw-run-id">not started</b></div><div><span>STATUS</span><b id="aw-status">READY</b></div><div><span>HANDOFFS</span><b id="aw-handoffs">0</b></div><div><span>TOOL CALLS</span><b id="aw-tools">0</b></div><div><span>BLOCKERS</span><b id="aw-blockers">0</b></div><div><span>BOUNDED ACTIONS</span><b id="aw-actions">0</b></div></div><div class="aw-live"><section><div class="panel-title"><span>RESIDENT STATE</span><small>synthetic</small></div><div class="aw-resident-state"><article><span>CONSENT</span><b id="aw-consent">ACTIVE</b></article><article><span>HOME TEMP</span><b id="aw-temp">-</b></article><article><span>ACCESSIBLE ROUTE</span><b id="aw-route">-</b></article><article><span>SUPPORT LOAD</span><b id="aw-load">-</b></article><article><span>SENSOR STATE</span><b id="aw-sensor">-</b></article><article><span>CARE CIRCLE</span><b id="aw-circle">-</b></article></div></section><section><div class="panel-title"><span>SUPPORT PRINCIPLE</span><small>runtime rule</small></div><div id="aw-principle" class="aw-runtime-principle">A change in routine can justify a check in. It does not justify a diagnosis.</div></section></div><div class="aw-trace-grid"><section><div class="panel-title"><span>EVENT TRACE</span><small>click any event</small></div><div id="aw-trace" class="aw-trace"><p>Run a scenario to generate a trace.</p></div></section><section><div class="panel-title"><span>EVIDENCE INSPECTOR</span><small>structured state</small></div><pre id="aw-evidence">Select an event from the trace.</pre></section></div></div></div><div class="aw-authority-grid"><section><span>BOUNDED SUPPORT</span><ul><li>request a resident preferred wellness check in</li><li>adjust a synthetic smart home comfort preset</li><li>request accessible transport</li><li>notify an authorized care circle contact</li><li>coordinate facility routes and nonclinical staff support</li><li>find accessible community spaces</li></ul></section><section><span>PROTECTED HUMAN AUTHORITY</span><ul><li>change medication or treatment</li><li>make a diagnosis</li><li>dispatch emergency services autonomously</li><li>override consent</li><li>continuously track identity without authorization</li><li>override locks or resident access rights</li></ul></section></div><div id="aw-outcome" class="aw-outcome" hidden><div><span>AGEWELL DECISION PACKAGE</span><h2 id="aw-outcome-title">Support state</h2><p id="aw-outcome-copy"></p></div><aside><b id="aw-outcome-state">READY</b><button id="aw-export" type="button">EXPORT PACKAGE</button></aside></div></div>
   <div class="agewell-control-mount" data-agewell-control="agewell-runtime"></div>
 </section>
@@ -316,38 +313,61 @@
 </section>
 
 <section id="aw-real" class="aw-real">
-  <figure class="frontier-scene">
-    <img src="frontiers/prototype-district.webp" alt="A pilot neighborhood with modular workshops and accessible transit" width="879" height="435" loading="lazy" decoding="async">
-    <figcaption>
-      <p class="frontier-label">Concept illustration</p>
-      <p class="frontier-scene-title">A neighborhood-scale pilot</p>
-      <details>
-        <summary>What can a first pilot demonstrate?</summary>
-        <p>Choose one route and one support handoff. Verify that both still work when the preferred path fails or a resident changes their consent.</p>
-        <a href="#agewell-runtime">Try the synthetic workbench ↗</a>
-      </details>
-    </figcaption>
-  </figure>
-  <div class="agewell-control-mount" data-agewell-control="aw-real"></div>
-
-<div class="container"><div class="aw-head dark"><div><p class="eyebrow light">05 / FROM FLAGSHIP TO REAL WORLD</p><h2>Start with one age friendly community, not an entire healthcare system.</h2></div><p>The first real pilot can connect a senior living community, residential development, campus style retirement community, mixed age neighborhood or assisted living campus to one shared coordination layer.</p></div><div id="agewell-pilot-plan" class="aw-pilot"><div><span>REAL WORLD PILOT</span><h3>AGEWELL 01</h3><p>A deployable intelligence layer for independent and assisted living that starts read only, validates data quality and consent, then adds a small set of reversible support actions.</p></div><div class="aw-pilot-steps"><article><b>01</b><h4>Connect</h4><p>Smart home environment, call systems, building access, shuttle status, maintenance, community schedules and optional wearables where residents choose them.</p></article><article><b>02</b><h4>Coordinate</h4><p>Create a shared resident and community state without collapsing every data source into one unrestricted profile.</p></article><article><b>03</b><h4>Support</h4><p>Generate check ins, accessible routing, transport requests, maintenance coordination and caregiver information with explicit role boundaries.</p></article><article><b>04</b><h4>Measure</h4><p>Track response time, resident choice, accessibility, caregiver burden, service reliability, false alarms and blocked unsafe actions.</p></article></div></div><div class="aw-real-grid"><section><span>FIRST INTEGRATIONS</span><ul><li>building and apartment environmental sensors</li><li>resident call or check in systems</li><li>accessible shuttle and transport status</li><li>elevator and facility access state</li><li>maintenance and work order systems</li><li>community event and service schedules</li><li>optional resident wearables with explicit consent</li><li>authorized caregiver and staff communication</li></ul></section><section><span>WHAT WE DO NOT START WITH</span><ul><li>autonomous diagnosis</li><li>medication changes</li><li>continuous camera surveillance</li><li>unrestricted location tracking</li><li>automatic emergency declarations</li><li>removing resident access or choice</li><li>high consequence automation without validation</li></ul></section></div><div class="aw-real-cta"><div><h3>Build a place where independence is part of the infrastructure.</h3><p>AGEWELL CITY can become the senior living and age friendly layer of a larger smart city program, or stand alone as a focused community pilot.</p></div><div class="hero-actions"><a class="button inverted" href="AGEWELL_CITY_REAL_WORLD_PILOT.md">Read the real world pilot plan</a><a class="button ghost" href="book.html">Discuss AGEWELL 01</a></div></div></div></section>
+  <div class="container">
+    <header class="aw-engineering-heading">
+      <p class="frontier-label">AGEWELL 01 / Pilot engineering</p>
+      <h2>Commission the first connected campus.</h2>
+      <p>Choose a pilot site, verify its integration gates, and run a synthetic acceptance test before proposing a deployment.</p>
+    </header>
+    <div id="agewell-pilot-plan" class="aw-ops-shell">
+      <figure class="aw-ops-scene">
+        <img src="frontiers/agewell-commissioning.webp" alt="Campus commissioning team around a scale model of an age-inclusive district" width="1440" height="810" loading="lazy">
+        <figcaption>Concept illustration · AGEWELL 01 campus commissioning</figcaption>
+        <div id="aw-pilot-stages" class="aw-ops-tabs" role="group" aria-label="Commissioning stages"></div>
+      </figure>
+      <div class="aw-ops-grid">
+        <form id="aw-pilot-form" class="aw-ops-card">
+          <label>Pilot site <select id="aw-pilot-site"><option value="home">Independent living community</option><option value="campus">Assisted living campus</option><option value="district">Age-inclusive district</option></select></label>
+          <fieldset id="aw-pilot-checks"><legend>Synthetic evidence inputs</legend></fieldset>
+        </form>
+        <div class="aw-ops-card" id="aw-pilot-inspector">
+          <div id="aw-pilot-result" aria-live="polite"></div>
+          <button type="button" id="aw-pilot-test">Run acceptance rehearsal</button>
+          <button type="button" id="aw-pilot-export" disabled>Download rehearsal evidence</button>
+        </div>
+      </div>
+      <div class="aw-ops-links"><a href="AGEWELL_CITY_REAL_WORLD_PILOT.md">Read the pilot architecture ↗</a><a href="#agewell-inquiry">Discuss your site ↗</a></div>
+    </div>
+  </div>
+</section>
 
 <section id="aw-global" class="aw-global container">
-  <figure class="frontier-scene">
-    <img src="frontiers/learning-commons.webp" alt="A rooftop learning commons with gardens and open workshops" width="879" height="435" loading="lazy" decoding="async">
-    <figcaption>
-      <p class="frontier-label">Concept illustration</p>
-      <p class="frontier-scene-title">Participation throughout life</p>
-      <details>
-        <summary>What does participation look like at 90?</summary>
-        <p>Residents can reach public learning, civic decisions and social spaces at their own pace, with accessible routes and in-person alternatives.</p>
-        <a href="#horizon-2">Explore the lifelong commons ↗</a>
-      </details>
-    </figcaption>
-  </figure>
-  <div class="agewell-control-mount" data-agewell-control="aw-global"></div>
-
-<div class="aw-head"><div><p class="eyebrow">06 / A FLAGSHIP FOR LONGER LIVES</p><h2>Future cities should be designed for a 90 year life, not only a 30 year old commuter.</h2></div><p>AGEWELL CITY is relevant to new master planned communities, retirement destinations, mixed age districts, assisted living operators, healthcare campuses, real estate developers and governments building age friendly infrastructure.</p></div><div class="aw-global-grid"><article><span>INDEPENDENT LIVING</span><h3>Live at home longer with the right support around you.</h3><p>Coordinate the environment, transport, maintenance, community access and care circle without turning the home into a surveillance room.</p></article><article><span>ASSISTED LIVING</span><h3>Give staff better coordination, not another alert dashboard.</h3><p>Bring building state, mobility needs, transport, service requests and resident preferences into one operating picture while clinical judgment remains human.</p></article><article><span>AGE FRIENDLY CITY</span><h3>Make accessibility and aging part of city intelligence.</h3><p>Heat response, cooling access, accessible routes, public spaces, transport and community services can coordinate around older residents without isolating them into a separate city.</p></article></div><div class="aw-arabic"><span>للمدن والمجتمعات التي تصمم لحياة أطول</span><p>المدينة الصديقة لكبار السن لا تبدأ بالمراقبة. تبدأ بالاستقلال والكرامة وسهولة الحركة والخدمات المترابطة، مع بقاء القرارات الطبية والحساسة تحت مسؤولية الإنسان.</p></div></section>
+  <header class="aw-engineering-heading">
+    <p class="frontier-label">Three environments / Shared city services</p>
+    <h2>Configure a city for longer lives.</h2>
+    <p>Move from one adaptive residence to a staffed campus or a city district. Test how service coverage shifts as transport, staffing, and consent change.</p>
+  </header>
+  <div class="aw-ops-shell">
+    <figure class="aw-ops-scene">
+      <img id="aw-env-image" src="frontiers/adaptive-apartment.webp" alt="Adaptive residence concept" width="760" height="504" loading="lazy">
+      <figcaption id="aw-env-caption">Concept illustration · Independent living</figcaption>
+      <div id="aw-env-tabs" class="aw-ops-tabs" role="group" aria-label="Living environments"></div>
+    </figure>
+    <div class="aw-ops-grid">
+      <form class="aw-ops-card" id="aw-env-form">
+        <fieldset><legend>Configure the operating conditions</legend>
+          <label>Staff support slots per simulated hour <output id="aw-env-staff">2</output><input type="range" name="staff" min="0" max="4" value="2"></label>
+          <label><input type="checkbox" name="shuttle" checked> Accessible shuttle backup</label>
+          <label><input type="checkbox" name="consent" checked> Resident permits optional sensing and check-ins</label>
+        </fieldset>
+      </form>
+      <div class="aw-ops-card">
+        <div id="aw-env-result" aria-live="polite"></div>
+        <div class="aw-ops-links"><a id="aw-env-charter" href="#aw-human">Open this configuration in the district simulator ↗</a><a id="aw-env-runtime" href="#agewell-runtime">Open this environment in the decision engine ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="aw-cta" class="aw-cta">
   <figure class="frontier-scene">
