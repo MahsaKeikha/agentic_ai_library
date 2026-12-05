@@ -1,0 +1,75 @@
+.mission-portfolio {
+  --mp-ink: #ecf6fd;
+  --mp-muted: #b9cfde;
+  --mp-signal: #91e9f2;
+  --mp-border: #385a73;
+  --mp-panel: #102438;
+  color: var(--mp-ink);
+  background: #081726;
+}
+.mission-portfolio .container { width: min(1120px,calc(100% - 32px)); }
+.mission-portfolio .eyebrow { color: var(--mp-signal); }
+.mission-portfolio h1, .mission-portfolio h2, .mission-portfolio h3 { color: var(--mp-ink); line-height: 1.12; letter-spacing: -.035em; }
+.mission-portfolio p { color: var(--mp-muted); }
+.mission-portfolio a { color: var(--mp-signal); }
+.mission-portfolio .button.primary { color: #081726; background: var(--mp-signal); border-color: var(--mp-signal); }
+.mission-portfolio .button.secondary { color: var(--mp-ink); background: #102639; border-color: #5a7a8d; }
+.portfolio-hero {
+  padding: clamp(42px,7vw,98px) 0;
+  background: linear-gradient(90deg,#071626 12%,#071626b8 51%,#0716262e 100%),url('client-mission-operations.webp') center 54% / cover;
+  border-bottom: 1px solid var(--mp-border);
+}
+.portfolio-hero h1 { font-size: clamp(37px,5vw,66px); max-width: 13ch; margin: 8px 0 12px; }
+.portfolio-hero p:not(.eyebrow) { max-width: 48ch; color: #ddedf8; }
+.portfolio-hero .hero-actions { margin-top: 18px; }
+.mission-explorer, .portfolio-footer { padding-block: clamp(24px,4vw,45px); scroll-margin-top: 100px; }
+.mission-explorer h2, .portfolio-footer h2 { font-size: clamp(26px,3.5vw,40px); margin: 5px 0 14px; }
+.mission-explorer [hidden] { display: none; }
+.mission-fallback { display: flex; flex-wrap: wrap; gap: 12px; }
+.portfolio-missions, .portfolio-stages { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; }
+.portfolio-stages { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.portfolio-missions button, .portfolio-stages button {
+  border: 1px solid var(--mp-border);
+  border-radius: 5px;
+  color: var(--mp-ink);
+  background: #0b1f31;
+  font: 650 .88rem/1.35 system-ui,sans-serif;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.portfolio-missions button:is(:hover,[aria-pressed=true]), .portfolio-stages button:is(:hover,[aria-pressed=true]) {
+  border-color: var(--mp-signal);
+  background: #174155;
+  box-shadow: inset 0 -2px var(--mp-signal);
+}
+.portfolio-workbench {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  margin-top: 8px;
+  border: 1px solid var(--mp-border);
+  border-radius: 9px;
+  overflow: clip;
+  background: var(--mp-panel);
+}
+.portfolio-scene { position: relative; isolation: isolate; min-height: 250px; display: grid; align-items: end; margin: 0; }
+.portfolio-scene img, .portfolio-scene::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.portfolio-scene img { object-fit: cover; }
+.portfolio-scene::after { content: ""; background: linear-gradient(0deg,#061627 4%,#061627b0 32%,transparent 75%); }
+.portfolio-scene figcaption { display: grid; gap: 4px; padding: 14px; }
+.portfolio-scene strong { font-size: clamp(18px,2.5vw,28px); }
+.portfolio-inspector { padding: clamp(12px,2vw,24px); }
+.portfolio-inspector h3 { font-size: clamp(18px,2.4vw,25px); margin: 4px 0 12px; }
+.portfolio-inspector .eyebrow, .portfolio-readout p { margin: 4px 0 8px; }
+.portfolio-readout { padding-left: 10px; border-left: 2px solid #f0c584; margin: 12px 0; }
+.portfolio-details, .portfolio-footer details { background: #0b1f31; border: 1px solid var(--mp-border); border-radius: 6px; padding: 10px 12px; margin-top: 8px; }
+.mission-portfolio summary { color: var(--mp-signal); cursor: pointer; font-weight: 650; }
+.portfolio-details dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 8px; margin: 5px 0; }
+.portfolio-details dt { color: var(--mp-muted); font-size: .82rem; }
+.portfolio-details dd { margin: 0; }
+.portfolio-footer { border-top: 1px solid var(--mp-border); display: grid; align-items: start; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 15px; }
+@media(max-width:680px) {
+  .portfolio-workbench, .portfolio-footer { grid-template-columns: minmax(0,1fr); }
+  .portfolio-scene { min-height: 185px; }
+  .portfolio-missions { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
