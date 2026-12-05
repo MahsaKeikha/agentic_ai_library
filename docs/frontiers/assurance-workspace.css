@@ -1,0 +1,126 @@
+body.assurance-page {
+  --ink: #e7f2fa;
+  --muted: #b0c6d6;
+  --accent: #8ee7f2;
+  --line: #335469;
+  --surface: #102434;
+  --soft: #0b1c29;
+  --dark: #091723;
+  background: #081421;
+  color: var(--ink);
+  color-scheme: dark;
+}
+.assurance-page main { background: #081421; }
+.assurance-page main .container { width: min(1120px, calc(100% - 32px)); }
+.assurance-page main :is(h1,h2,h3) {
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.assurance-page main h2 { font-size: clamp(24px,3vw,36px); line-height: 1.15; }
+.assurance-page main h3 { font-size: clamp(17px,2vw,23px); }
+.assurance-page .eyebrow { color: var(--accent); }
+.assurance-page :is(#assessment,#records,#claim-types,#published-evidence,#review-paths) { scroll-margin-top: 100px; }
+.assurance-hero {
+  background: linear-gradient(90deg,#071422 16%,#071422e6 40%,#07142228 100%), url('assurance-operations.webp') center 54% / cover;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(36px,6vw,85px) 0;
+}
+.registry-page .assurance-hero {
+  background-image: linear-gradient(90deg,#071422 16%,#071422e8 40%,#07142244 100%),url('flagship-observatory.webp');
+}
+.assurance-page:not(.verification-page):not(.registry-page) .assurance-hero {
+  background-image: linear-gradient(90deg,#071422 16%,#071422e8 42%,#07142244 100%),url('trust-evidence-network.webp');
+}
+.assurance-hero h1 { font-size: clamp(32px,5.2vw,64px); line-height: 1.06; max-width: 17ch; margin: 8px 0 10px; }
+.assurance-hero p:not(.eyebrow) { max-width: 51ch; color: #d4e6f3; margin: 10px 0 18px; }
+.assurance-page main a, .assurance-page footer a { color: var(--accent); }
+.assurance-page main .button.primary { background: #8ae5f1; color: #081421; border-color: #8ae5f1; }
+.assurance-page main .button.secondary { background: #102636; color: var(--ink); border-color: #4d7589; }
+.assurance-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  padding-block: 12px;
+  margin-bottom: 12px;
+}
+.assurance-nav a, .claim-controls button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #102434;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 12px;
+  font: 600 .88rem/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.assurance-nav a[aria-current], .claim-controls button[aria-pressed=true], .claim-controls button:hover { border-color: var(--accent); background: #17374a; }
+.assurance-page main .section { padding-block: clamp(24px,4vw,46px); }
+.assurance-page .soft-bg { background: var(--soft); }
+.assurance-page .footer { border-color: var(--line); color: var(--muted); padding-block: 18px; }
+.assurance-page .footer a { text-underline-offset: 3px; }
+.assurance-page main :is(input:not([type=checkbox]), select) { background: #081723; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; min-width: 0; }
+.assurance-page .verification-shell { padding-bottom: 32px; gap: 12px; }
+.assurance-page .verification-form, .assurance-page .verification-result { padding: clamp(12px,2vw,23px); border-radius: 8px; }
+.assurance-page .section-heading { margin: 24px 0 8px; padding-bottom: 8px; border-color: var(--line); }
+.assurance-page .dimension-row, .assurance-page .gate-row { padding-block: 10px; border-color: var(--line); }
+.assurance-page .verification-method, .assurance-page .registry-boundary { padding-block: 30px; }
+.assurance-page :is(.method-grid,.boundary-grid) { gap: 20px; }
+.assurance-page .result-number { font: 650 3.4rem/1 ui-monospace,monospace; margin-top: 12px; color: var(--accent); }
+.assurance-page .verification-form-status.is-error { color: #ffb6aa; }
+.assurance-page .verification-form-status.is-success { color: #a1e6cb; }
+.assurance-progress { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding: 9px; margin-bottom: 12px; background: #081723; border: 1px solid var(--line); border-radius: 5px; }
+.assurance-progress progress { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.assurance-page [hidden] { display: none; }
+.assurance-page .registry-stats div { padding: 12px; }
+.assurance-page .registry-stats strong { font: 650 1.6rem/1.1 ui-monospace,monospace; color: var(--accent); }
+.assurance-page .registry-scope, .assurance-page .registry-records-heading { padding-block: 20px 12px; gap: 12px; }
+.registry-filters { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 12px; }
+.registry-filters label { display: grid; gap: 4px; flex: 1 1 185px; }
+.registry-filters :is(input,select) { padding: 8px; font: inherit; }
+.assurance-page .registry-list { padding-bottom: 25px; }
+.assurance-page .registry-card {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.assurance-page .record-id { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font: 650 1.35rem/1 ui-monospace,monospace; }
+.assurance-page .record-id small { margin: 0; }
+.assurance-page .record-evidence { grid-column: auto; padding: 0 0 0 12px; }
+.assurance-page .record-evidence .missing li, .assurance-page .registry-error { color: #ffc1a5; }
+.assurance-page .record-badge { background: #382f1b; color: #ffe3a3; border-color: #776647; }
+.assurance-page :is(.record-evidence details,.principle-list details) { background: #0a1b28; border: 1px solid var(--line); border-radius: 5px; padding: 9px; margin-bottom: 6px; }
+.assurance-page :is(.record-evidence,.principle-list) summary { color: var(--accent); font-weight: 600; cursor: pointer; }
+.assurance-page .claim-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.assurance-page .claim-inspector { display: block; border: 0; }
+.assurance-page .claim-inspector article {
+  display: grid;
+  grid-template-columns: minmax(115px,.7fr) minmax(0,1fr);
+  column-gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+  min-height: 0;
+}
+.assurance-page .claim-inspector article[hidden] { display: none; }
+.claim-inspector img { grid-row: span 4; width: 100%; height: clamp(135px,18vw,195px); object-fit: cover; border-radius: 4px; }
+.assurance-page .claim-inspector h3 { margin: 4px 0 7px; }
+.assurance-page .claim-inspector a { margin-top: 8px; }
+.assurance-page .status-table { margin-top: 12px; }
+.assurance-page .status-table :is(th,td) { padding: 9px; }
+.assurance-page .principle-list { gap: 6px; border: 0; }
+.assurance-page .review-callout { margin-top: 14px; padding: 13px; background: #102434; border-radius: 7px; }
+@media (max-width: 680px) {
+  .assurance-page .verification-shell { grid-template-columns: minmax(0,1fr); }
+  .assurance-page .dimension-row { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); }
+  .assurance-page .dimension-title { grid-column: 1 / -1; }
+  .assurance-page .registry-card, .assurance-page .claim-inspector article { grid-template-columns: minmax(0,1fr); }
+  .assurance-page .record-evidence { border-left: 0; padding: 8px 0 0; }
+  .claim-inspector img { grid-row: auto; }
+}
