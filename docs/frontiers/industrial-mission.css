@@ -1,0 +1,27 @@
+.room-industrial .project-hero.illustrated-room-hero {
+  background: linear-gradient(90deg,#040f1df5 8%,#071725e0 47%,#07172580), url("client-mission-operations.webp") center / cover;
+}
+.room-industrial .illustrated-room-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(36px, 5vw, 68px) !important;
+}
+.room-industrial .room-brief-on-deck figure img {
+  object-fit: contain;
+  background: #071522;
+}
+.room-industrial .research-exhibit summary span {
+  display: inline;
+  margin-inline: 4px 8px;
+}
+@media (min-width: 761px) {
+  .room-industrial .research-exhibit figure { align-self: stretch; min-height: 230px; }
+  .room-industrial .research-exhibit img { position: absolute; inset: 0; height: 100%; }
+}
+.room-industrial .docs-panel {
+  background: #0e2639;
+  color: #e2eef9;
+  border-color: #30536b;
+  margin-top: 12px;
+  padding: 16px;
+}
+.room-industrial .docs-panel :is(p,a) { color: #bdeaf3; }
