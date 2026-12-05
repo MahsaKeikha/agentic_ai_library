@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="frontiers/horizons.css?v=1">
 <script src="frontiers/horizons.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/worlds.css?v=1">
-<link rel="stylesheet" href="frontiers/space-console.css">
-<script defer src="frontiers/space-console.js"></script>
+<link rel="stylesheet" href="frontiers/space-console.css?v=habitat">
+<script defer src="frontiers/space-console.js?v=habitat"></script>
 </head>
 <body class="space-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -60,7 +60,7 @@
 </div></nav>
 
 <section id="space-intro" class="space-intro container" aria-labelledby="mission-control-title">
-<header class="space-head"><div><p class="eyebrow">MISSION CONTROL EXPERIMENT</p><h2 id="mission-control-title">Earth is minutes away. What can the habitat decide?</h2></div><p>Change the link, telemetry, and power reserve. Follow a proposed action through the mission’s policy gates. This tabletop model uses illustrative limits.</p></header>
+<header class="space-head"><div><p class="eyebrow">MISSION CONTROL EXPERIMENT</p><h2 id="mission-control-title">What can an orbital habitat decide on its own?</h2></div><p>Explore the habitat’s subsystems, then advance the mission clock to see when a proposed action loses its operating margin. The model uses synthetic inputs and illustrative limits.</p></header>
 <div class="mission-workbench" id="mission-workbench" hidden>
   <div class="mission-presets" role="group" aria-label="Load a mission condition">
     <button type="button" data-mission="resilience">Local resilience</button>
@@ -69,15 +69,25 @@
     <button type="button" data-mission="crew">Human authority</button>
   </div>
   <figure class="mission-scene">
-    <img id="mission-art" src="frontiers/research-vessel.webp" alt="" width="1000" height="550" loading="lazy">
+    <img id="mission-art" src="frontiers/habitat-cutaway.webp" alt="" width="1500" height="600" loading="lazy">
+    <div class="habitat-hotspots" role="group" aria-label="Inspect habitat subsystems">
+      <button type="button" data-habitat="link" aria-pressed="true"><span></span>Earth relay</button>
+      <button type="button" data-habitat="power" aria-pressed="false"><span></span>Power bus</button>
+      <button type="button" data-habitat="crew" aria-pressed="false"><span></span>Crew module</button>
+    </div>
     <figcaption><span class="eyebrow">CONCEPT ILLUSTRATION</span><strong id="mission-scene-name"></strong><span id="mission-scene-detail"></span></figcaption>
   </figure>
   <form id="mission-inputs" class="mission-inputs">
     <label>Earth link<select name="link"><option value="delayed">Delayed</option><option value="lost">Unavailable</option><option value="available">Available</option></select></label>
-    <label>Telemetry age <output name="ageDisplay" for="mission-age"></output><input id="mission-age" name="age" type="range" min="0" max="30" step="1"></label>
-    <label>Power reserve <output name="reserveDisplay" for="mission-reserve"></output><input id="mission-reserve" name="reserve" type="range" min="5" max="40" step="1"></label>
+    <label>Initial telemetry age <output name="ageDisplay" for="mission-age"></output><input id="mission-age" name="age" type="range" min="0" max="30" step="1"></label>
+    <label>Initial power reserve <output name="reserveDisplay" for="mission-reserve"></output><input id="mission-reserve" name="reserve" type="range" min="5" max="40" step="1"></label>
     <label>Proposed action<select name="action"><option value="shed">Shed noncritical load</option><option value="reroute">Reroute a field robot</option><option value="eva">Initiate crew EVA</option></select></label>
+    <label>Mission time <output name="elapsedDisplay" for="mission-clock"></output><input id="mission-clock" name="elapsed" type="range" min="0" max="15" step="1" value="0"></label>
   </form>
+  <div class="habitat-inspector">
+    <div><p class="eyebrow">SUBSYSTEM INSPECTOR</p><strong id="habitat-name"></strong><p id="habitat-detail"></p></div>
+    <div><p class="eyebrow">POWER RESERVE</p><div class="habitat-meter" aria-hidden="true"><i id="habitat-reserve-band"></i><b></b></div><p id="habitat-reserve-text"></p></div>
+  </div>
   <div class="mission-result">
     <div class="mission-gates" aria-label="Policy gates">
       <div>Telemetry<strong id="mission-evidence"></strong></div>
@@ -85,6 +95,7 @@
       <div>Authority<strong id="mission-authority"></strong></div>
     </div>
     <div role="status"><strong id="mission-outcome"></strong><p id="mission-rationale"></p></div>
+    <details class="habitat-model"><summary>Read the model assumptions</summary><p>Mission time ages the current telemetry sample by one minute per elapsed minute. The simulated reserve declines by 0.5 percentage points per minute, with a floor of zero. Shedding load adds four projected points and rerouting costs three. A projection does not execute or change the current reserve.</p></details>
     <a class="button secondary" id="mission-handoff" href="#space-runtime">Load a related runtime scenario ↗</a>
   </div>
 </div>
