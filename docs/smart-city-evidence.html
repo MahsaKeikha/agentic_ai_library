@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart City Simulation Results and Methods | Multi-Agent AI Atlas</title>
+<meta name="description" content="Reproduce the Smart City Agentic AI heat and flood scenarios, inspect modeled outcomes, and see how stale telemetry triggers a review hold.">
+<link rel="canonical" href="https://multiagentaiatlas.com/smart-city-evidence.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart City Simulation Results and Methods | Multi-Agent AI Atlas">
+<meta property="og:description" content="Reproduce the Smart City Agentic AI heat and flood scenarios, inspect modeled outcomes, and see how stale telemetry triggers a review hold.">
+<meta property="og:url" content="https://multiagentaiatlas.com/smart-city-evidence.html">
+<meta property="og:image" content="https://multiagentaiatlas.com/smart-city-art/flagship/twin.webp">
+<meta property="og:image:alt" content="A miniature city model beside its wireframe digital twin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="smart-city-art/flagship/panorama.webp" type="image/webp">
+<link rel="stylesheet" href="styles.css?v=20260824.7">
+<link rel="stylesheet" href="smart-city-project.css?v=1">
+<link rel="stylesheet" href="smart-city-evidence.css?v=1">
+</head>
+<body class="city-project city-project-detail">
+<a class="city-skip" href="#city-content">Skip to content</a>
+<header class="city-detail-header"><div class="container"><a class="city-atlas-brand" href="index.html">Multi-Agent AI Atlas</a><a href="smart-city-agentic-ai.html">Smart City Agentic AI</a></div></header>
+<main id="city-content">
+<section class="city-project-hero"><div class="container city-project-hero-grid">
+<div><p class="city-project-kicker">Research evidence</p><h1>Smart city simulation results</h1><p>Two scenarios show how the shared city model changes as agents coordinate. A third check shows when the runtime pauses for review.</p><a class="city-project-button" href="#city-reference-runs">Inspect the reference runs</a></div>
+<figure><img src="smart-city-art/flagship/twin.webp" alt="A miniature city model beside its wireframe digital twin" width="830" height="464" fetchpriority="high"><figcaption>Concept illustration</figcaption></figure>
+</div></section>
+<section class="container city-evidence-section" id="city-reference-runs" aria-labelledby="city-runs-title">
+<h2 id="city-runs-title">Reference runs</h2>
+<p>These are deterministic outputs from predefined synthetic inputs. They describe changes inside the model. Field effectiveness, infrastructure reliability, and operational safety would require separate validation.</p>
+<div class="city-evidence-grid">
+<article class="city-evidence-case">
+    <p class="city-evidence-status">Stabilized in simulation</p>
+    <h3>Extreme heat and transit disruption</h3><p>The simulation coordinates grid demand and transit service while keeping hospital power protected.</p>
+    <table><caption>Modeled values before and after the run</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Result</th></tr></thead>
+      <tbody><tr><th scope="row">Grid load</th><td>93%</td><td>81%</td></tr>
+<tr><th scope="row">Metro capacity</th><td>68%</td><td>84%</td></tr>
+<tr><th scope="row">Emergency travel time</th><td>13.2 min</td><td>7.2 min</td></tr></tbody>
+    </table>
+    <p>4 agent handoffs · 13 simulated tool calls</p>
+    <a href="smart-city-agentic-ai.html?scenario=heat#city-runtime">Open the heat scenario</a>
+  </article>
+<article class="city-evidence-case">
+    <p class="city-evidence-status">Stabilized in simulation</p>
+    <h3>Flooding and emergency access</h3><p>The simulation coordinates pumping, road capacity and emergency access around a tunnel disruption.</p>
+    <table><caption>Modeled values before and after the run</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Result</th></tr></thead>
+      <tbody><tr><th scope="row">Flood depth</th><td>31 cm</td><td>17 cm</td></tr>
+<tr><th scope="row">Traffic index</th><td>84</td><td>69</td></tr>
+<tr><th scope="row">Emergency travel time</th><td>17.4 min</td><td>10.9 min</td></tr></tbody>
+    </table>
+    <p>2 agent handoffs · 10 simulated tool calls</p>
+    <a href="smart-city-agentic-ai.html?scenario=flood#city-runtime">Open the flood scenario</a>
+  </article>
+</div>
+<article class="city-evidence-case city-evidence-hold">
+<p class="city-evidence-status">Review hold in simulation</p>
+<h3>Stale pump telemetry after the flood run</h3>
+<p>Inject a secondary fault after the reference flood scenario. The runtime enters <code>CITY_HOLD</code> and records <code>TWIN_STALE</code>. Earlier actions stay in the run history.</p>
+<a href="smart-city-agentic-ai.html?scenario=flood#city-runtime">Open the flood scenario and inject a second fault</a>
+</article>
+</section>
+<section class="container city-evidence-section" aria-labelledby="city-method-title">
+<h2 id="city-method-title">Reproduce the results</h2>
+<p>Runtime 1.0.0 passed 8 of 8 built-in checks when this report was generated. The report captures the initial and final metrics and the secondary-fault blocker directly from the runtime.</p>
+<ol><li>Open a scenario in Mission Control and select <strong>Run Smart City</strong>.</li><li>Inspect the event trace and decision graph, then export a decision package to see the full run record.</li><li>Run <code>node scripts/build_smart_city_evidence.js --check</code> from the repository to compare the published references with the current runtime.</li></ol>
+<div class="city-evidence-links"><a href="smart-city-reference-results.json" download>Download reference results (JSON)</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/smart-city-agentic-ai-core.js">Read the simulation source</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/tests/test_smart_city_agentic_ai_runtime.js">Review the integration tests</a></div>
+</section>
+</main>
+<footer class="city-detail-footer"><div class="container"><a href="smart-city-agentic-ai.html">Mission Control</a><a href="smart-city-infrastructure.html">Urban IoT</a><a href="smart-city-architecture.html">City architecture</a><a href="smart-city-governance.html">Governance</a></div></footer>
+</body>
+</html>

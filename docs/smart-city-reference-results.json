@@ -1,0 +1,66 @@
+{
+  "schema_version": "smart-city-reference-results.v1",
+  "model": "Synthetic city operations simulation",
+  "runtime_version": "1.0.0",
+  "self_tests": {
+    "passed": 8,
+    "total": 8
+  },
+  "scenarios": [
+    {
+      "id": "heat",
+      "result": "STABILIZED",
+      "metrics": {
+        "grid_load_pct": {
+          "initial": 93,
+          "final": 81
+        },
+        "metro_capacity_pct": {
+          "initial": 68,
+          "final": 84
+        },
+        "emergency_eta_min": {
+          "initial": 13.2,
+          "final": 7.2
+        }
+      },
+      "counts": {
+        "handoffs": 4,
+        "tool_calls": 13,
+        "auto_actions": 5,
+        "denied_actions": 0
+      }
+    },
+    {
+      "id": "flood",
+      "result": "STABILIZED",
+      "metrics": {
+        "flood_depth_cm": {
+          "initial": 31,
+          "final": 17
+        },
+        "traffic_index": {
+          "initial": 84,
+          "final": 69
+        },
+        "emergency_eta_min": {
+          "initial": 17.4,
+          "final": 10.9
+        }
+      },
+      "counts": {
+        "handoffs": 2,
+        "tool_calls": 10,
+        "auto_actions": 4,
+        "denied_actions": 0
+      }
+    }
+  ],
+  "secondary_fault": {
+    "scenario": "flood",
+    "result": "CITY_HOLD",
+    "blockers": [
+      "TWIN_STALE"
+    ]
+  }
+}
