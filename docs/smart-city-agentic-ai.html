@@ -129,6 +129,26 @@ body.smart-city-page #city-content{background:#07111b;color:#e8f2f7;--mission-li
 #city-content .city-faq details{border-color:#29495c}
 @media(max-width:900px){#city-content #city-map .city-map-layout{grid-template-columns:1fr!important}#city-content #city-map .city-map-side{grid-row:auto!important}}
 @media(max-width:560px){#city-content #city-map .city-map{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:116px!important}#city-content #city-map .city-map-core{align-self:center}}
+</style><style id="atlas-city-type-system">
+/* Scoped typography tokens: consistent across this flagship page, without changing unrelated Atlas pages. */
+body.smart-city-page{--atlas-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--atlas-display:clamp(36px,4.1vw,64px);--atlas-h2:clamp(26px,2.55vw,40px);--atlas-h3:clamp(19px,1.65vw,25px);--atlas-body:16px;--atlas-small:13px;--atlas-label:11px;font-family:var(--atlas-font)}
+body.smart-city-page #city-content{font-family:var(--atlas-font)!important;font-size:var(--atlas-body);line-height:1.6}
+body.smart-city-page #city-content h1{font:650 var(--atlas-display)/1.12 var(--atlas-font)!important;letter-spacing:-.04em!important;max-width:20ch!important;text-wrap:balance}
+body.smart-city-page #city-content h2{font:620 var(--atlas-h2)/1.2 var(--atlas-font)!important;letter-spacing:-.028em!important;text-wrap:balance}
+body.smart-city-page #city-content h3{font:600 var(--atlas-h3)/1.3 var(--atlas-font)!important;letter-spacing:-.016em!important}
+body.smart-city-page #city-content h4{font:600 17px/1.35 var(--atlas-font)!important;letter-spacing:0!important}
+body.smart-city-page #city-content p{font-family:var(--atlas-font)!important;font-size:var(--atlas-body);line-height:1.65;letter-spacing:normal}
+body.smart-city-page #city-content .metropolis-deck{font:400 clamp(16px,1.35vw,20px)/1.6 var(--atlas-font)!important;max-width:62ch}
+body.smart-city-page #city-content :is(.metropolis-kicker,.eyebrow,.panel-kicker){font:650 var(--atlas-label)/1.4 var(--atlas-font)!important;letter-spacing:.12em!important}
+body.smart-city-page #city-content :is(.metropolis-disclosure,.metropolis-credit,.city-seo-note,.city-map-explainer li,.city-inspector-body li){font:400 var(--atlas-small)/1.6 var(--atlas-font)!important}
+body.smart-city-page #city-content :is(button,select,input){font-family:var(--atlas-font)!important}
+body.smart-city-page #city-content :is(.city-agent,.district) strong{font:600 clamp(15px,1.3vw,19px)/1.3 var(--atlas-font)!important;letter-spacing:0!important}
+body.smart-city-page #city-content :is(.city-agent,.district) small{font:400 12px/1.4 var(--atlas-font)!important}
+body.smart-city-page #city-content :is(.city-telemetry,.city-health,.city-runtime-metrics,.city-outcome-stats,.city-stat-band) :is(strong,b){font:600 clamp(16px,1.45vw,22px)/1.25 var(--atlas-font)!important;font-variant-numeric:tabular-nums}
+body.smart-city-page #city-content :is(.city-telemetry,.city-health,.city-runtime-metrics,.city-outcome-stats,.city-stat-band) span{font:550 10px/1.4 var(--atlas-font)!important;letter-spacing:.08em!important}
+body.smart-city-page #city-content .city-faq summary{font:600 19px/1.45 var(--atlas-font)!important}
+body.smart-city-page #city-content pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;font-size:12px!important;line-height:1.55}
+@media(max-width:600px){body.smart-city-page{--atlas-display:clamp(30px,8vw,40px);--atlas-h2:26px;--atlas-h3:19px;--atlas-body:15px}}
 </style></head>
 <body class="smart-city-page city-project city-flagship-experience">
 <a class="city-skip" href="#city-content">Skip to content</a>
