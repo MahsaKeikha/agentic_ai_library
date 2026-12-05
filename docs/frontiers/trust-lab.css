@@ -137,3 +137,4 @@ body.atlas-front main #trust {
   .trust-lab-toolbar select { width: 100%; }
   .trust-readout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 }
+#trust { scroll-margin-top: 82px; }
