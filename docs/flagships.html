@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://multiagentaiatlas.com/atlas-demo-lab-social-preview.png">
   <link rel="canonical" href="https://multiagentaiatlas.com/flagships.html">
   <link rel="stylesheet" href="styles.css?v=20261204-v11">
-  <link rel="stylesheet" href="flagships.css">
+  <link rel="stylesheet" href="flagships.css?v=20261204-gallery1">
   <link rel="stylesheet" href="growth.css">
 </head>
 <body class="flagship-page">
@@ -53,7 +53,7 @@
       <p class="eyebrow">THE SELECTED FLAGSHIP PORTFOLIO</p>
       <div class="flagship-hero-grid">
         <div>
-          <h1>Ten systems designed to make the Atlas impossible to ignore.</h1>
+          <h1>Ten flagship systems. Explore how they decide.</h1>
         </div>
         <div class="flagship-intro">
           <p>These systems were selected from the full field of 170 for market relevance, differentiation, demonstration value, and the importance of visible authority boundaries.</p>
@@ -67,32 +67,34 @@
       </div>
     </section>
 
-    <section class="selection-band">
-      <div class="container selection-grid">
-        <div><span>01</span><strong>Market demand</strong></div>
-        <div><span>02</span><strong>Differentiation</strong></div>
-        <div><span>03</span><strong>Implementation potential</strong></div>
-        <div><span>04</span><strong>Demonstration value</strong></div>
-        <div><span>05</span><strong>Enterprise potential</strong></div>
-      </div>
-    </section>
+    <section class="container flagship-selector" id="flagship-selector" hidden aria-label="Choose a flagship"></section>
+    <p class="container flagship-score-note">Portfolio scores reflect the Atlas selection criteria: market demand, differentiation, implementation potential, demonstration value and enterprise potential.</p>
 
     <section class="flagship-catalog container">
       <article class="flagship-card lead-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/flagship/twin.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">01</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F117 · INDUSTRIAL INTELLIGENCE · SCORE 97</p>
           <h2>Digital Twin Engineer</h2>
           <p>Connect physical assets, telemetry, models, simulation, validation, and lifecycle governance into an evidence-driven digital twin workflow.</p>
-          <div class="demo-line"><strong>Flagship demonstration</strong><span>A live industrial asset twin detects a developing anomaly, tests response scenarios, explains uncertainty, and sends the protected action to a human engineer.</span></div>
+          <div class="demo-line"><strong>Flagship demonstration</strong><span>A simulated industrial asset twin detects a developing anomaly, tests response scenarios, explains uncertainty, and sends the protected action to a human engineer.</span></div>
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F117" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f117">Explore F117 architecture</a>
+            <a href="flagship-evidence.html#f117">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/operations.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">02</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F118 · INDUSTRIAL INTELLIGENCE · SCORE 96</p>
@@ -102,11 +104,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F118" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f118">Explore F118 architecture</a>
+            <a href="flagship-evidence.html#f118">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/flagship/mesh.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">03</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F36 · AI ENGINEERING · SCORE 95</p>
@@ -116,11 +123,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F36" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f36">Explore F36 architecture</a>
+            <a href="flagship-evidence.html#f36">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/charter/people.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">04</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F59 · HEALTHCARE · SCORE 94</p>
@@ -130,11 +142,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F59" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f59">Explore F59 architecture</a>
+            <a href="flagship-evidence.html#f59">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/flagship/authority.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">05</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F37 · AI ENGINEERING · SCORE 93</p>
@@ -144,11 +161,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F37" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f37">Explore F37 architecture</a>
+            <a href="flagship-evidence.html#f37">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/charter/privacy.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">06</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F101 · LEGAL AND COMPLIANCE · SCORE 92</p>
@@ -158,11 +180,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F101" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f101">Explore F101 architecture</a>
+            <a href="flagship-evidence.html#f101">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/charter/reversibility.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">07</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F52 · HEALTHCARE · SCORE 91</p>
@@ -172,11 +199,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F52" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f52">Explore F52 architecture</a>
+            <a href="flagship-evidence.html#f52">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/flagship/waterfront.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">08</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F98 · EDUCATION AND RESEARCH · SCORE 91</p>
@@ -186,11 +218,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F98" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f98">Explore F98 architecture</a>
+            <a href="flagship-evidence.html#f98">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/flagship/stress.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">09</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F09 · AI SAFETY · SCORE 90</p>
@@ -200,11 +237,16 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F09" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f09">Explore F09 architecture</a>
+            <a href="flagship-evidence.html#f09">Review evidence</a>
           </div>
         </div>
       </article>
 
       <article class="flagship-card">
+        <figure class="flagship-art">
+          <img src="smart-city-art/utilities.webp" width="720" height="340" loading="lazy" alt="">
+          <figcaption>Concept illustration</figcaption>
+        </figure>
         <div class="flagship-rank">10</div>
         <div class="flagship-copy">
           <p class="flagship-meta">F116 · INDUSTRIAL INTELLIGENCE · SCORE 88</p>
@@ -214,6 +256,7 @@
           <div class="flagship-actions">
             <a class="demo-cta" href="demo-lab.html?demo=F116" target="_blank" rel="noopener">Launch Interactive Demo</a>
             <a href="atlas.html#f116">Explore F116 architecture</a>
+            <a href="flagship-evidence.html#f116">Review evidence</a>
           </div>
         </div>
       </article>
@@ -243,5 +286,34 @@
     <div><strong>Multi-Agent AI Atlas</strong><p>Created and maintained by Mahsa Keikha.</p></div>
     <div><a href="index.html">Home</a> · <a href="atlas.html">170 systems</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div>
   </footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>\n</body>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>
+<script>
+(() => {
+  const selector = document.getElementById('flagship-selector');
+  const cards = [...document.querySelectorAll('.flagship-card')];
+  const controls = cards.map(card => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('h2').textContent;
+    const id = card.querySelector('.flagship-meta').textContent.split(' ')[0];
+    card.id = 'flagship-' + id.toLowerCase();
+    button.setAttribute('aria-controls', card.id);
+    selector.append(button);
+    return button;
+  });
+
+  function select(index) {
+    cards.forEach((card, i) => {
+      card.hidden = i !== index;
+      controls[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  controls.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  if (cards.length) {
+    select(0);
+    selector.hidden = false;
+  }
+})();
+</script>
+</body>
 </html>
