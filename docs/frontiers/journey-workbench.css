@@ -1,0 +1,27 @@
+#simple-explanation { padding-block:clamp(24px,4vw,48px); }
+.journey-explainer-heading { max-width:62ch; margin-bottom:12px; }
+.journey-explainer-heading h2 { margin:5px 0; font-size:clamp(24px,3vw,38px); }
+.journey-explainer-heading p { margin:4px 0; }
+.journey-workbench {
+ display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+ background:#102637;border:1px solid #3c6176;border-radius:8px;overflow:clip;
+}
+.journey-workbench figure { position:relative;isolation:isolate;min-height:205px;display:grid;align-items:end;margin:0; }
+.journey-workbench img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1; }
+.journey-workbench figcaption { background:#071929dd;padding:7px 11px;color:#c6e3ee;font-size:.78rem; }
+.journey-workbench-console { padding:clamp(11px,2.5vw,23px); }
+.journey-path { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+.journey-path[hidden] { display:none; }
+.journey-path button { background:#0a1c2b;border:1px solid #486d81;border-radius:5px;color:#e0f4fa;min-height:42px;font:650 .85rem system-ui;cursor:pointer; }
+.journey-path button:is(:hover,[aria-pressed=true]) { border-color:#8ce6ef;background:#174353; }
+#journey-path-title { color:#eaf5fb;margin:9px 0 4px; }
+#journey-path-copy { color:#c9deeb;margin:3px 0; }
+#journey-path-system { color:#8ce6ef;margin:4px 0 9px;font-size:.83rem; }
+:is(.translation-list,.pilot-map) details { background:#0e2637;border:1px solid #395f74;border-radius:5px;padding:8px 11px;margin-bottom:6px; }
+:is(.translation-list,.pilot-map) summary { color:#9cecf3;font-weight:650;cursor:pointer; }
+:is(.translation-list,.pilot-map) details p { color:#c9deeb;margin:4px 0; }
+#next-labs { background:linear-gradient(90deg,#081a29ed,#081a29ce),url('client-mission-operations.webp') center / cover; }
+@media(max-width:680px) {
+ .journey-workbench { grid-template-columns:minmax(0,1fr); }
+ .journey-workbench figure { min-height:140px; }
+}
