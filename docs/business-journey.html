@@ -12,9 +12,9 @@
 <meta property="og:image" content="https://multiagentaiatlas.com/atlas-demo-lab-social-preview.png">
 <link rel="canonical" href="https://multiagentaiatlas.com/business-journey.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
-<link rel="stylesheet" href="business-journey.css?v=20260824.3">
+<link rel="stylesheet" href="business-journey.css?v=20261204-v13">
 </head>
-<body>
+<body class="atlas-business">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
 <div class="nav-links">
@@ -48,11 +48,11 @@
 <div class="container visual-hero-grid">
 <div class="visual-hero-copy">
 <p class="plain-kicker"><span></span>MULTI-AGENT AI VISUAL EXPLORER</p>
-<h1>Choose any system. Watch its AI team work.</h1>
+<h1>Intelligence in motion.<br><em>Human authority intact.</em></h1>
 <p class="visual-lede">Explore all 170 multi-agent systems without needing to understand code. See each specialist contribute, follow every handoff, and take control when human judgment is required.</p>
 <div class="visual-actions">
-<button class="journey-button primary-action" type="button" data-start>Start the visual journey</button>
-<a class="journey-button secondary-action" href="#simple-explanation">Explain it simply</a>
+<button class="journey-button primary-action" type="button" data-start>Explore AI workflows</button>
+<a class="journey-button secondary-action" href="#simple-explanation">Understand the architecture</a>
 </div>
 <div class="promise-row">
 <span><b>170</b> visual AI systems</span>
@@ -60,18 +60,7 @@
 <span><b>1</b> human decision maker</span>
 </div>
 </div>
-<div class="team-preview" aria-label="Preview of an AI team working with a human owner">
-<div class="preview-heading"><span class="live-dot"></span>BUSINESS TEAM IN MOTION</div>
-<div class="mini-workflow">
-<div class="mini-person customer"><span>C</span><strong>Customer</strong><small>asks for help</small></div>
-<div class="mini-arrow"><i></i></div>
-<div class="mini-person ai"><span>1</span><strong>AI team</strong><small>prepares the work</small></div>
-<div class="mini-arrow"><i></i></div>
-<div class="mini-person human"><span>YOU</span><strong>Business owner</strong><small>makes the decision</small></div>
-</div>
-<div class="preview-result"><span>AI can prepare and recommend</span><strong>You remain in charge</strong></div>
-</div>
-</div>
+<div class="team-preview"><img class="bj-art" src="smart-city-art/flagship/twin.webp" alt="Concept illustration of connected digital infrastructure"><div class="preview-heading">ARCHITECTURE / INTERACTIVE CONTROL PLANE</div><div class="bj-flow" role="group" aria-label="Workflow layers"><button type="button" data-bj-layer="0" aria-pressed="true"><small>01 / INPUT</small><strong>Human intent</strong></button><button type="button" data-bj-layer="1" aria-pressed="false"><small>02 / EXECUTION</small><strong>Specialist agents</strong></button><button type="button" data-bj-layer="2" aria-pressed="false"><small>03 / CONTROL</small><strong>Human authority</strong></button></div><div class="bj-layer-inspector"><h3 id="bj-layer-title">Human intent</h3><p id="bj-layer-copy">Define a task, permitted information and the desired outcome.</p><button class="journey-button primary-action" type="button" data-start>Open workflow simulator ↗</button></div></div></div>
 </section>
 
 <section id="simple-explanation" class="simple-section">
@@ -135,7 +124,7 @@
 </div>
 </div>
 <div id="change-request-panel" class="change-request-panel" hidden>
-<div><span>CHANGE THE REQUEST</span><h3>Tell the AI team what must change.</h3><p>The current work will pause. Your instruction will be recorded, and the team will restart from the revised goal.</p></div>
+<div><span>CHANGE THE REQUEST</span><h3>Tell the AI team what must change.</h3><p>The current work will pause. Your instruction will be recorded and the scripted demonstration will restart. It does not execute a new AI inference.</p></div>
 <label for="change-request-text">Your revised instruction</label>
 <textarea id="change-request-text" rows="3" placeholder="For example: Focus only on safety risks and compare two lower-cost options."></textarea>
 <div class="change-actions"><button id="apply-change" type="button">Apply change and restart</button><button id="cancel-change" type="button">Cancel</button></div>
@@ -173,7 +162,7 @@
 </article>
 </div>
 
-<div class="room-bottom">
+<div class="bj-agent-inspector" aria-live="polite"><div><span class="bj-label">SELECTED AGENT / LIVE WORKFLOW STATE</span><h3 id="bj-agent-title">Request Coordinator</h3><p id="bj-agent-role">Select a station to inspect its role and current output.</p></div><div><span class="bj-label" id="bj-agent-state">WAITING</span><p id="bj-agent-output">Waiting for the task.</p><button type="button" id="bj-export">Export visible workflow trace</button></div></div><div class="room-bottom">
 <div class="activity-panel">
 <div class="panel-title"><span>WHAT IS HAPPENING</span><small>PLAIN LANGUAGE ACTIVITY</small></div>
 <div id="activity-feed" class="activity-feed"><p class="empty-activity">Select “Run this job” to watch the team work.</p></div>
@@ -251,6 +240,6 @@
 <footer class="visual-footer"><div class="container"><div><strong>The Multi-Agent AI Atlas</strong><p>Making intelligent systems visible, bounded, and accountable.</p></div><div><a href="about.html">About</a><a href="evidence.html">Evidence</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></footer>
 <script src="atlas-data.js?v=20260824.2"></script>
 <script src="agent-role-manifest.js?v=20260824.1"></script>
-<script src="business-journey.js?v=20260824.11"></script>
+<script src="business-journey.js?v=20261204-v13"></script>
 <script src="navigation.js?v=20261204-v11" defer></script>\n</body>
 </html>
