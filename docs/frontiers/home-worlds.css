@@ -1,4 +1,5 @@
 .afh-grid.afh-frontiers {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: start;
   row-gap: 16px;
 }
@@ -11,60 +12,87 @@
   align-self: center;
   grid-column: 2;
   grid-row: 1 / 3;
-  gap: 12px;
+  min-width: 0;
+  gap: 8px;
 }
-.af-world-card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 6px;
-  overflow: hidden;
-  min-height: 158px;
-  padding: 12px;
-  border: 1px solid #52768a;
-  border-radius: 8px;
-  background: #102534;
+.af-world-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #315267;
+  border-radius: 9px;
+  background: #081c29;
+}
+body.atlas-front main .af-world-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #e8f4fa;
+  font: 650 clamp(11px, 1.2vw, 14px)/1.25 system-ui, sans-serif;
+  text-align: center;
   text-decoration: none;
 }
-.af-world-card img, .af-world-card::after {
+body.atlas-front main .af-world-tabs a:hover { border-color: #70e2ef; }
+body.atlas-front main .af-world-tabs a[aria-selected="true"] {
+  background: #70e2ef;
+  color: #07131f;
+}
+.af-world-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  min-width: 0;
+  min-height: clamp(310px, 35vw, 444px);
+  border: 1px solid #466b83;
+  border-radius: 10px;
+  background: #0a2030;
+}
+.af-world-panel[hidden] { display: none; }
+.af-world-panel img, .af-world-panel::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.af-world-card img {
+.af-world-panel img {
   z-index: -2;
   object-fit: cover;
-  object-position: 66% 50%;
+  object-position: 64% center;
 }
-.af-world-card::after {
+.af-world-panel::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(0deg, #07121cfa, #07121c9c 40%, transparent 85%);
+  background: linear-gradient(0deg, #07121c 0%, #07121cf0 25%, #07121c91 49%, transparent 85%);
 }
-.af-world-card :is(strong, small) {
-  display: block;
-  color: #edf6fc;
+.af-world-copy { padding: clamp(13px, 2.7vw, 28px); }
+body.atlas-front main .af-world-copy .af-world-layer {
+  color: #a0edf4;
+  margin: 0 0 6px;
+  font: 650 11px/1.4 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-.af-world-card strong {
-  font: 700 clamp(15px, 2vw, 21px)/1.2 system-ui, sans-serif;
-  letter-spacing: -.025em;
+body.atlas-front main .af-world-copy h2 {
+  color: #f1f8fc;
+  font-size: clamp(24px, 3.2vw, 40px);
+  margin: 0;
+  text-wrap: balance;
 }
-.af-world-card small {
-  margin-top: 4px;
-  font-size: 12px;
-  line-height: 1.35;
+body.atlas-front main .af-world-copy p:not(.af-world-layer) {
+  color: #deebf3;
+  max-width: 46ch;
+  margin: 8px 0;
+  line-height: 1.5;
 }
-.af-world-arrow { color: #9de5ef; font-size: 20px; }
-.af-world-card:hover { border-color: #72dfeb; }
+.af-world-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.af-world-actions .af-btn { min-height: 44px; }
 @media (max-width: 850px) {
-  .af-worlds {
-    grid-column: 1;
-    grid-row: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .af-world-card { min-height: 128px; }
+  .afh-grid.afh-frontiers { grid-template-columns: 1fr; }
+  .af-worlds { grid-column: 1; grid-row: auto; }
 }
