@@ -56,6 +56,8 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 @media(max-width:850px){.afh-grid,.af-heading,.af-lab{grid-template-columns:1fr}.afh-art{background:linear-gradient(90deg,#07121cf2,#07121c99),url('smart-city-art/flagship/panorama.webp') center/cover}.af-hero-caption{justify-self:start}.afh-grid{padding-block:42px}}@media(max-width:520px){.af-stats,.af-lab-metrics{grid-template-columns:repeat(2,1fr)}.af-trace{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="frontiers/home-worlds.css?v=2">
 <script src="frontiers/home-worlds.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/trust-lab.css?v=1">
+<script src="frontiers/trust-lab.js?v=1" defer></script>
 </head>
 <body class="atlas-front">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -199,46 +201,56 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <p>A production agent is the model plus the tools it can call, the memory it can retain, the permissions it can exercise, the evidence it can access, the failures it can trigger, and the humans who remain accountable. This project studies that larger engineering surface.</p>
 </div>
 </section>
-<section id="trust" class="section trust-section">
-<div class="container">
-<p class="eyebrow">FIVE LAYERS OF TRUST</p>
-<h2>Trust is not a badge. It is a record anyone can inspect.</h2>
-<p class="section-intro">The library is built around visible evidence, consistent evaluation, reproducible behavior, and meaningful human authority. These are the commitments behind every maturity claim.</p>
-<div class="trust-grid">
-<article>
-<b>01</b>
-<h3>Verified agent systems</h3>
-<p>Each system is expected to expose its architecture, agents, tools, approval gates, risks, test results, maturity status, and last verification date.</p>
-<a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/MATURITY_REGISTRY.md">View maturity registry</a>
-</article>
-<article>
-<b>02</b>
-<h3>A public evaluation framework</h3>
-<p>Transparent scoring covers reliability, safety, evidence quality, human oversight, failure handling, observability, reproducibility, security, documentation, and production readiness.</p>
-<a href="verification.html">Run a verification</a>
-</article>
-<article>
-<b>03</b>
-<h3>Evidence behind every claim</h3>
-<p>Technical claims should trace to primary research, official documentation, standards, or reproducible results, with established evidence separated from interpretation and experimental work.</p>
-<a href="https://github.com/MahsaKeikha/agentic_ai_library">Inspect the source</a>
-</article>
-<article>
-<b>04</b>
-<h3>Real demonstrations</h3>
-<p>Scenarios make coordination visible through agent roles, evidence and tool traces, failure cases, human approval points, and downloadable results.</p>
-<a href="demo-lab.html">Enter the Demo Lab</a>
-</article>
-<article>
-<b>05</b>
-<h3>Independent credibility</h3>
-<p>Public issues, named contributors, version history, citation guidance, a correction path, and transparent limitations make the work open to scrutiny and improvement.</p>
-<a href="https://github.com/MahsaKeikha/agentic_ai_library/issues">Review or challenge the work</a>
-</article>
-</div>
-<p class="trust-close">The standard is simple: do not ask people to trust what they cannot inspect.</p>
-<div class="hero-actions"><a class="button primary" href="evidence.html">See what each claim proves</a><a class="button secondary" href="about.html">Meet the founder</a></div>
-</div>
+<section id="trust" class="section atlas-trust-lab" aria-labelledby="atlas-trust-title">
+  <div class="container">
+    <header class="trust-lab-heading">
+      <div><p class="eyebrow">Five layers of trust</p><h2 id="atlas-trust-title">Follow the evidence behind a decision.</h2></div>
+      <p>Run the Smart City simulation, then inspect which agents acted, what they recorded, and where human authority stopped the system.</p>
+    </header>
+    <div class="trust-lab-shell">
+      <div class="trust-lab-toolbar">
+        <label for="trust-case">Synthetic city scenario
+          <select id="trust-case">
+            <option value="heat">Heat stress · Baseline response</option>
+            <option value="stale">Heat stress · Stale sensor evidence</option>
+            <option value="protected">Heat stress · Protected evacuation request</option>
+          </select>
+        </label>
+        <button id="trust-run" type="button" class="trust-primary">Run scenario</button>
+        <button id="trust-export" type="button" disabled>Download run evidence</button>
+        <div class="trust-live" role="status"><span>Simulation outcome</span><strong id="trust-outcome">Ready</strong></div>
+      </div>
+      <div class="trust-lab-grid">
+        <figure class="trust-map" aria-label="Interactive map of the five evidence layers">
+          <img src="frontiers/trust-evidence-network.webp" alt="" width="1440" height="810" loading="lazy" decoding="async">
+          <svg viewBox="0 0 500 330" preserveAspectRatio="none" aria-hidden="true">
+            <path data-link="system" d="M250 165L111 63"/>
+            <path data-link="evaluation" d="M250 165L388 63"/>
+            <path data-link="evidence" d="M250 165L423 236"/>
+            <path data-link="execution" d="M250 165L250 281"/>
+            <path data-link="review" d="M250 165L78 236"/>
+            <circle cx="250" cy="165" r="38"/>
+          </svg>
+          <div class="trust-map-core" aria-hidden="true"><span>Smart City</span><strong id="trust-core-total">—</strong><small>trace events</small></div>
+          <button type="button" data-trust-layer="system" aria-pressed="true" aria-controls="trust-inspector">System identity</button>
+          <button type="button" data-trust-layer="evaluation" aria-pressed="false" aria-controls="trust-inspector">Evaluation</button>
+          <button type="button" data-trust-layer="evidence" aria-pressed="false" aria-controls="trust-inspector">Evidence trail</button>
+          <button type="button" data-trust-layer="execution" aria-pressed="false" aria-controls="trust-inspector">Execution</button>
+          <button type="button" data-trust-layer="review" aria-pressed="false" aria-controls="trust-inspector">Human review</button>
+          <figcaption>Evidence map · Select a layer</figcaption>
+        </figure>
+        <div class="trust-inspector" id="trust-inspector">
+          <div aria-live="polite"><p class="eyebrow">Layer inspector</p><h3 id="trust-layer-title">System identity</h3><p id="trust-layer-description">Identify the control plane and agents responsible for a decision.</p></div>
+          <label for="trust-events">Recorded event <select id="trust-events" disabled><option>Run a scenario to inspect events</option></select></label>
+          <dl class="trust-readout"><div><dt>Actor</dt><dd id="trust-event-actor">—</dd></div><div><dt>Event ID</dt><dd id="trust-event-id">—</dd></div></dl>
+          <p id="trust-event-summary" role="status">Select a recorded event to read its outcome.</p>
+          <details><summary>Inspect event payload</summary><pre id="trust-payload" tabindex="0">No event selected.</pre></details>
+          <a id="trust-reference" class="af-btn" href="verification-registry.html">Open maturity registry ↗</a>
+        </div>
+      </div>
+      <div class="trust-lab-links"><a href="evidence.html">Explore Atlas evidence ↗</a><a href="about.html">Meet Mahsa Keikha ↗</a><a href="#inquiry" class="af-btn primary">Discuss a project or role ↗</a><span>Local simulation · No city infrastructure connected</span></div>
+    </div>
+  </div>
 </section>
 <section id="architectures" class="section container">
 <p class="eyebrow">THE ARCHITECTURE ATLAS</p>
