@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://multiagentaiatlas.com/client-project.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
 <link rel="stylesheet" href="client-project.css?v=20260829.2">
+<link rel="stylesheet" href="frontiers/mission-room-brief.css">
+<script src="frontiers/mission-room-brief.js" defer></script>
 </head>
 <body>
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -25,10 +27,26 @@
 </div></details>
 </nav></header>
 <main>
-<section class="project-hero"><div class="container hero-grid">
-<div><p class="eyebrow light">CLIENT MISSION CONTROL / END-TO-END IMPLEMENTATION</p><h1>From business lead to governed multi-agent operations.</h1><p class="hero-copy">A mission-control view of a real delivery engagement: qualify the opportunity, define decision rights, compose the agent stack, connect tools, execute cases, inspect evidence, test failure modes, measure outcomes, and stop every protected action at an accountable human gate.</p><div class="hero-actions"><a class="button inverted" href="#runtime">Enter mission control</a><a class="button ghost" href="#architecture">Inspect agent stack</a><a class="button ghost" href="client-project-guide.html">Read implementation guide</a></div></div>
+<section class="project-hero illustrated-room-hero" style="--room-art:url(frontiers/civic-workshop.webp)"><div class="container hero-grid">
+<div><p class="eyebrow light">CLIENT MISSION CONTROL / END-TO-END IMPLEMENTATION</p><h1>Trace an order to a reviewable refund</h1><p class="hero-copy">A mission-control view of a real delivery engagement: qualify the opportunity, define decision rights, compose the agent stack, connect tools, execute cases, inspect evidence, test failure modes, measure outcomes, and stop every protected action at an accountable human gate.</p><div class="hero-actions"><a class="button inverted" href="#runtime">Enter mission control</a><a class="button ghost" href="#architecture">Inspect agent stack</a><a class="button ghost" href="client-project-guide.html">Read implementation guide</a></div></div>
 <aside class="lead-card"><span>FICTIONAL DEMONSTRATION CLIENT</span><h2>Northstar Commerce</h2><p>Mid-market e-commerce company</p><dl><div><dt>Business lead</dt><dd>VP, Customer Experience</dd></div><div><dt>Problem</dt><dd>18,000 support tickets / month</dd></div><div><dt>Primary workflow</dt><dd>Damage, return, refund resolution</dd></div><div><dt>Current AHT</dt><dd>9.2 minutes</dd></div><div><dt>Pilot objective</dt><dd>Reduce repetitive handling while preserving policy and human authority</dd></div></dl></aside>
 </div></section>
+<section class="container room-brief" data-room="commerce" aria-labelledby="room-brief-title">
+ <header><p class="eyebrow">SIMULATION BRIEF</p><h2 id="room-brief-title">Commerce operations</h2></header>
+ <div class="room-brief-grid">
+  <figure><img src="frontiers/district-model.webp" alt="" width="900" height="500" loading="lazy">
+  <figcaption><span>Concept illustration</span><strong>Commerce operations</strong></figcaption></figure>
+  <div class="room-brief-content">
+   <div class="room-brief-stages" role="group" aria-label="Inspect a workflow stage" hidden>
+    <button type="button">Observe</button><button type="button">Assess</button><button type="button">Authorize</button>
+   </div>
+   <p id="room-stage-copy" aria-live="polite"></p>
+   <div class="room-scenario-control" hidden><label for="room-brief-scenario">Choose a synthetic case</label><select id="room-brief-scenario"></select></div>
+   <div class="room-brief-actions"><a class="button primary room-case-link" href="#runtime">Open runtime ↗</a><a class="button secondary" href="#architecture">Inspect agent architecture</a></div>
+  </div>
+ </div>
+</section>
+
 
 <section class="section container"><div class="section-head"><div><p class="eyebrow">01 / LEAD TO SCOPE</p><h2>What we establish before writing agent code.</h2></div><p>The business project starts with workflow evidence, operational constraints, measurable outcomes, and decision authority, not with choosing a model.</p></div>
 <div class="scope-grid">
