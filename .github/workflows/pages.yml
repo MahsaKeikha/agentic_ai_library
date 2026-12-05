@@ -36,9 +36,9 @@ jobs:
           test "$(wc -c < docs/books/handbook-series-showcase.webp)" -gt 50000
       - name: Verify Smart City reference results
         run: node scripts/build_smart_city_evidence.js --check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
