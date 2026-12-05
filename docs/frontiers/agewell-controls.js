@@ -98,25 +98,6 @@
       ],
       evidence: 'Attach a synthetic run identifier and its protected-action result.'
     },
-    'aw-real': {
-      name: 'Pilot release gate',
-      action: 'Propose a bounded pilot for stakeholder review.',
-      gates: [
-        ['Read-only workflow verified', 'Start with read-only evidence collection.'],
-        ['Resident representatives reviewed scope', 'Bring resident representatives into pilot review.'],
-        ['Rollback rehearsed', 'Rehearse recovery and name its accountable owner.']
-      ],
-      evidence: 'Collect a baseline, resident feedback and rollback records.'
-    },
-    'aw-global': {
-      name: 'Civic participation access',
-      action: 'Publish the accessible participation options.',
-      gates: [
-        ['Step-free venue route verified', 'Review the venue route with participants.'],
-        ['In-person and remote channels tested', 'Test alternate participation channels.']
-      ],
-      evidence: 'Verify that residents can participate using the channel they choose.'
-    },
     'aw-cta': {
       name: 'Discovery brief readiness',
       action: 'Carry the synthetic outcome into a discovery conversation.',

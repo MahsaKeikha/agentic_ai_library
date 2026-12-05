@@ -196,5 +196,16 @@
     selectedHour = index;
     render();
   }));
+  document.addEventListener('agewell:district-config', ({detail}) => {
+    if (!detail || !Object.hasOwn(model.scenarios, detail.scenario)) return;
+    if (state.hours.length && !window.confirm('Start a new district run with this configuration?')) return;
+    scenario.value = detail.scenario;
+    reset();
+    for (const name of ['consent', 'lift', 'shuttle']) {
+      if (typeof detail.policy?.[name] === 'boolean') form.elements[name].checked = detail.policy[name];
+    }
+    if (Number.isInteger(detail.policy?.staff)) form.elements.staff.value = detail.policy.staff;
+    form.dispatchEvent(new Event('input'));
+  });
   reset();
 })();
