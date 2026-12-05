@@ -1,0 +1,153 @@
+.space-client .mission-stack {
+  background: radial-gradient(ellipse at 75% 0%, #163751, transparent 65%), #081421;
+  color: #e8f4ff;
+  border-block: 1px solid #2b5168;
+  padding-block: clamp(30px, 4vw, 56px);
+}
+
+.mission-stack-heading {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.75fr);
+  gap: 12px 24px;
+  align-items: end;
+  margin-block-end: 20px;
+}
+
+.mission-stack-heading h2,
+.mission-stack-heading p {
+  margin: 0;
+}
+
+.mission-stack-heading .eyebrow {
+  color: #8ee9f4;
+  margin-block-end: 6px;
+}
+
+.mission-stack-heading > p,
+.mission-stack-readout > p:last-child {
+  color: #bed1e2;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.mission-stack-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  border: 1px solid #315771;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #315771;
+}
+
+.mission-stack-console:has(.mission-stack-selector:not([hidden])) {
+  grid-template-columns: minmax(205px, .33fr) minmax(0, 1fr);
+}
+
+.mission-stack-selector {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  background: #0a1a29;
+}
+
+.mission-stack-selector button {
+  display: flex;
+  gap: .7em;
+  align-items: center;
+  min-height: 46px;
+  padding: 7px 9px;
+  color: #d1e2ed;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: 600 .86rem/1.3 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mission-stack-selector button span,
+.mission-stack-flow,
+.mission-stack-view figcaption {
+  color: #9beaf4;
+  font: 600 .75rem/1.35 ui-monospace, monospace;
+}
+
+.mission-stack-selector button:hover,
+.mission-stack-selector button[aria-pressed="true"] {
+  background: #17374a;
+  border-color: #5494aa;
+  color: #fff;
+}
+
+.mission-stack-selector button:focus-visible {
+  outline: 2px solid #96eff7;
+  outline-offset: -3px;
+}
+
+.mission-stack-view {
+  background: #0e2233;
+}
+
+.mission-stack-view + .mission-stack-view:not([hidden]) {
+  border-top: 1px solid #315771;
+}
+
+.mission-stack-view figure {
+  position: relative;
+  margin: 0;
+  background: #071521;
+}
+
+.mission-stack-view img {
+  display: block;
+  width: 100%;
+  height: clamp(178px, 22vw, 306px);
+  object-fit: cover;
+}
+
+.mission-stack-view figcaption {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 4px 7px;
+  background: #071521;
+  border: 1px solid #315771;
+}
+
+.mission-stack-readout {
+  padding: 13px 16px 16px;
+}
+
+.mission-stack-readout p,
+.mission-stack-readout h3 {
+  margin: 0;
+}
+
+.mission-stack-readout h3 {
+  margin-block: 4px;
+  color: #edf8ff;
+  font: 650 clamp(1rem, 2vw, 1.35rem)/1.2 system-ui, sans-serif;
+}
+
+.mission-stack [hidden] {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .mission-stack-heading,
+  .mission-stack-console:has(.mission-stack-selector:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mission-stack-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+  }
+
+  .mission-stack-selector button {
+    gap: .45em;
+    padding-inline: 5px;
+    font-size: .8rem;
+  }
+}
