@@ -1,0 +1,36 @@
+.illustrated-room-hero:is(.project-hero,.sc-hero) {
+  position: relative;
+  background: linear-gradient(90deg,#061422 5%,#061422e8 40%,#06142248 100%),var(--room-art) center 54% / cover;
+  padding-block: clamp(26px,4vw,54px);
+}
+.illustrated-room-hero :is(.hero-grid,.sc-grid), .room-brief.container { width:min(1120px,calc(100% - 32px)); }
+.illustrated-room-hero h1 { font: 650 clamp(32px,4.7vw,61px)/1.08 system-ui,sans-serif !important; letter-spacing: -.04em; }
+.illustrated-room-hero :is(p.hero-copy,.sc-grid > div:first-child > p) { font-size: 1rem; color:#deebf5; }
+.room-brief { padding-block: clamp(20px,3vw,37px); color:#e9f5fc; }
+.room-brief header h2 { font-size: clamp(23px,3vw,36px); margin: 3px 0 10px; }
+.room-brief .eyebrow { color:#8ce6ef; }
+.room-brief [hidden] { display:none; }
+.room-brief-grid { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); overflow:clip; border:1px solid #365972; border-radius:8px; background:#0d2233; }
+.room-brief figure { position:relative; isolation:isolate; display:grid; align-items:end; min-height:220px; margin:0; }
+.room-brief figure img,.room-brief figure::after { position:absolute;inset:0;width:100%;height:100%;z-index:-1; }
+.room-brief figure img { object-fit:cover; }
+.room-brief figure::after { content:"";background:linear-gradient(0deg,#061523 3%,#061523aa 25%,transparent 75%); }
+.room-brief figcaption { display:grid;gap:3px;padding:12px; }
+.room-brief figcaption span { font-size:.74rem;color:#acd8e4; }
+.room-brief figcaption strong { font-size:clamp(18px,2vw,26px); }
+.room-brief-content { padding:clamp(12px,2vw,20px); }
+.room-brief-stages { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+.room-brief button,.room-brief select { padding:7px 5px;min-height:42px;background:#0a1b2a;color:#e5f1f9;border:1px solid #426278;border-radius:5px;font:inherit; }
+.room-brief button { cursor:pointer; }
+.room-brief button:is(:hover,[aria-pressed=true]) { border-color:#8ce6ef;background:#164154; }
+#room-stage-copy { color:#d2e4f0; border-left:2px solid #edbc77; padding-left:9px;margin:10px 0; }
+.room-scenario-control { display:grid;gap:3px; }
+.room-scenario-control select { width:100%;min-width:0; }
+.room-brief-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.room-brief .button.primary { background:#8ce6ef;color:#071523;border-color:#8ce6ef; }
+.room-brief .button.secondary { background:#102639;color:#eaf6fe;border-color:#527181; }
+@media(max-width:690px) {
+ .room-brief-grid { grid-template-columns:minmax(0,1fr); }
+ .room-brief figure { min-height:160px; }
+ .illustrated-room-hero:is(.project-hero,.sc-hero) { background-image:linear-gradient(90deg,#061422ed,#061422aa),var(--room-art); }
+}

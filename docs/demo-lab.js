@@ -14,14 +14,39 @@ const $=id=>document.getElementById(id),select=$("demo-select"),approval=$("appr
 demos.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=d.id+" · "+d.title;select.append(o)});
 function choose(i,scroll=true){selected=i;values=[...demos[i].defaults];approval.checked=false;history.replaceState({},"","?demo="+demos[i].id);render();if(scroll)scrollTo({top:0,behavior:"smooth"})}
 function assess(){const severity=Math.round(values.reduce((a,b)=>a+b,0)/3),choice=severity>=76?2:severity>=52?1:0;return{severity,choice,band:choice===2?"HIGH ATTENTION":choice===1?"REVIEW NEEDED":"WITHIN BOUNDS",confidence:Math.min(98,66+Math.round(Math.abs(severity-50)*.35))}}
-function render(){const d=demos[selected],r=assess();select.value=selected;$("demo-meta").textContent=d.id+" · "+d.sector.toUpperCase()+" · SCORE "+d.score;$("demo-title").textContent=d.title;$("demo-brief").textContent=d.brief+" Every result is synthetic, inspectable, and bounded by human authority.";$("case-name").textContent=d.caseName;
+const demoArtwork = {
+  F117:'f117-motor-cutaway.webp', F118:'prototype-district.webp', F36:'flagship-observatory.webp',
+  F59:'care-operations.webp', F37:'trust-evidence-network.webp', F101:'civic-salon.webp',
+  F52:'care-hub.webp', F98:'learning-commons.webp', F09:'assurance-operations.webp', F116:'district-model.webp'
+};
+function render(){const d=demos[selected];select.value=selected;$("demo-scene").src="frontiers/"+demoArtwork[d.id];$("demo-meta").textContent=d.id+" · "+d.sector.toUpperCase()+" · SCORE "+d.score;$("demo-title").textContent=d.title;$("demo-brief").textContent=d.brief+" Every result is synthetic, inspectable, and bounded by human authority.";$("case-name").textContent=d.caseName;
 $("sliders").innerHTML=d.inputs.map((x,i)=>'<label class="slider"><div><span>'+x+'</span><b id="value-'+i+'">'+values[i]+d.units[i]+'</b></div><input aria-label="'+x+'" data-slider="'+i+'" type="range" min="0" max="100" value="'+values[i]+'"><small>LOW 0 · HIGH 100</small></label>').join("");
 document.querySelectorAll("[data-slider]").forEach(el=>el.oninput=e=>{values[+e.target.dataset.slider]=+e.target.value;approval.checked=false;renderAssessment()});
-$("trace").innerHTML=d.agents.map((x,i)=>'<article><span>0'+(i+1)+'</span><div><h3>'+x+'</h3><p>'+trace(i,d)+'</p></div></article>').join("");
-$("demo-grid").innerHTML=demos.map((x,i)=>'<button data-demo="'+i+'" class="'+(i===selected?"active":"")+'"><span>'+x.id+" · "+x.sector+'</span><h3>'+x.title+'</h3><p>'+x.brief+'</p><b>'+(i===selected?"CURRENT DEMO":"OPEN DEMO →")+'</b></button>').join("");document.querySelectorAll("[data-demo]").forEach(el=>el.onclick=()=>choose(+el.dataset.demo));renderAssessment()}
+$("trace").innerHTML=d.agents.map((agent,i)=>`<article><details name="demo-agent-stage" ${i===0?'open':''}><summary>${agent}</summary><p>${trace(i,d)}</p><p class="trace-live" data-trace-live="${i}"></p></details></article>`).join("");
+$("demo-grid").innerHTML=demos.map((x,i)=>`<button type="button" data-demo="${i}" aria-pressed="${i===selected}" class="${i===selected?'active':''}"><img src="frontiers/${demoArtwork[x.id]}" alt="" width="440" height="180" loading="lazy"><span>${x.id} · ${x.sector}</span><h3>${x.title}</h3><p>${x.brief}</p><b>${i===selected?'CURRENT DEMO':'OPEN DEMO →'}</b></button>`).join("");document.querySelectorAll("[data-demo]").forEach(el=>el.onclick=()=>choose(+el.dataset.demo));renderAssessment()}
 let twinPart=0;
 function renderAssessment(){const d=demos[selected],r=assess();values.forEach((v,i)=>{const el=$("value-"+i);if(el)el.textContent=v+d.units[i]});$("signal").textContent=r.band;$("signal").className="signal "+(r.choice===2?"hot":r.choice===1?"warm":"ok");$("severity").textContent=r.severity+"%";$("confidence").textContent=r.confidence+"%";$("recommendation").textContent=d.options[r.choice];$("finding").textContent=r.choice?d.finding:"No material exception in this synthetic state";$("alternatives").textContent=r.choice?d.alternatives:"Continue normal monitoring and retain the evidence trace.";
-$("scenarios").innerHTML=d.options.map((x,i)=>'<article class="'+(i===r.choice?"selected":"")+'"><div><span>'+x+'</span><b>'+(i===2?"CAUTIOUS":i===1?"BALANCED":"FAST")+'</b></div><strong>0'+(i+1)+'</strong><small>bounded scenario</small><p>'+d.outcomes[i]+'</p>'+(i===r.choice?"<em>RECOMMENDED</em>":"")+'</article>').join("");$("gate-status").textContent=approval.checked?"AUTHORIZED FOR HUMAN PROCEDURE - NO ACTION ISSUED":"AWAITING "+d.authority.toUpperCase()+" APPROVAL";$("approval-copy").textContent="Confirm review of "+d.options[r.choice].toLowerCase();syncTwin();wireResponses(d,r); }
+$("scenarios").innerHTML=d.options.map((x,i)=>'<article class="'+(i===r.choice?"selected":"")+'"><div><span>'+x+'</span><b>'+(i===2?"CAUTIOUS":i===1?"BALANCED":"FAST")+'</b></div><strong>0'+(i+1)+'</strong><small>bounded scenario</small><p>'+d.outcomes[i]+'</p>'+(i===r.choice?"<em>RECOMMENDED</em>":"")+'</article>').join("");$("gate-status").textContent=approval.checked?"AUTHORIZED FOR HUMAN PROCEDURE - NO ACTION ISSUED":"AWAITING "+d.authority.toUpperCase()+" APPROVAL";$("approval-copy").textContent="Confirm review of "+d.options[r.choice].toLowerCase();syncTwin();wireResponses(d,r);updateTrace(d,r); }
+function updateTrace(d,r) {
+  const entries = [
+    d.inputs.map((input,i)=>input+' '+values[i]+d.units[i]).join(' · '),
+    'Composite signal '+r.severity+'% · confidence '+r.confidence+'%',
+    r.choice ? d.finding : 'No material exception in this synthetic state.',
+    'Current recommendation: '+d.options[r.choice],
+    approval.checked ? 'Review confirmed in simulation. No action issued.' : 'Awaiting '+d.authority+' review.'
+  ];
+  document.querySelectorAll('[data-trace-live]').forEach((item,i)=>{item.textContent=entries[i];});
+}
+
+const assetViews = [...document.querySelectorAll('[data-twin-view]')];
+assetViews.forEach(button=>button.addEventListener('click',()=>{
+  const schematic = button.dataset.twinView==='schematic';
+  $('twin-cutaway').hidden=schematic;
+  $('twin-schematic').toggleAttribute('hidden', !schematic);
+  $('twin-mode').textContent=schematic?'SYNTHETIC SCHEMATIC':'F117 CONCEPT CUTAWAY';
+  assetViews.forEach(view=>view.setAttribute('aria-pressed',String(view===button)));
+}));
+
 function trace(i,d){return["Receives and validates the synthetic case without external transmission.","Transforms inputs into an explicit state with visible thresholds.","Surfaces the leading finding and preserves alternatives: "+d.alternatives,"Compares three bounded scenarios without executing any action.","Stops at the protected decision until the "+d.authority+" reviews it."][i]}
 select.onchange=e=>choose(+e.target.value);$("previous-demo").onclick=()=>choose((selected-1+demos.length)%demos.length);$("next-demo").onclick=()=>choose((selected+1)%demos.length);approval.onchange=renderAssessment;$("reset").onclick=()=>{values=[...demos[selected].defaults];approval.checked=false;render()};$("challenge").onclick=()=>{values=[88,78,72];approval.checked=false;render()};$("baseline").onclick=()=>{values=[28,34,31];approval.checked=false;render()};function syncTwin(){const d=demos[selected],view=$('twin-viewport');view.hidden=d.id!=='F117';if(view.hidden)return;$('twin-part-title').textContent=d.inputs[twinPart];$('twin-part-value').textContent=values[twinPart]+' '+d.units[twinPart];$('twin-input').value=values[twinPart];$('twin-part-detail').textContent=['Thermal signal contributes to the illustrative composite assessment.','Vibration signal supports inspection of possible bearing degradation; it does not establish a diagnosis.','Current signal represents illustrative electrical loading.'][twinPart];values.forEach((v,i)=>$('tw-bar-'+i).setAttribute('width',String(2.2*v)));$('tw-thermal').setAttribute('opacity',String(values[0]/100));}
 document.querySelectorAll('[data-twin-part]').forEach(b=>b.addEventListener('click',()=>{twinPart=Number(b.dataset.twinPart);document.querySelectorAll('[data-twin-part]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));syncTwin();}));
