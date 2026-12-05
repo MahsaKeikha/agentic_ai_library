@@ -18,6 +18,16 @@
   selectStage(0);
   controls.hidden = false;
 
+  const sectionLinks = [...document.querySelectorAll('.room-section-nav a')];
+  function updateSectionLink() {
+    sectionLinks.forEach(link => {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', updateSectionLink);
+  updateSectionLink();
+
   const scenario = document.querySelector('#scenario, #sc-scenario');
   const picker = document.getElementById('room-brief-scenario');
   picker.replaceChildren(...Array.from(scenario.options, option => new Option(option.text, option.value)));
