@@ -32,6 +32,8 @@
 <script src="frontiers/agewell-district.js?v=2" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-operations.css?v=1">
 <script src="frontiers/agewell-operations.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/agewell-inspectors.css?v=1">
+<script src="frontiers/agewell-inspectors.js?v=1" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -278,7 +280,36 @@
 </section>
 
 <section id="agewell-runtime" class="aw-runtime">
-  <div class="container"><div class="aw-console-head"><div><p class="eyebrow light">03 / AGEWELL CITY RUNTIME</p><h2>Run the assisted living decision engine.</h2></div><div class="aw-badges"><span>RUNTIME READY</span><span>SYNTHETIC RESIDENTS</span><span>CONSENT BOUNDARIES</span><span>HUMAN AUTHORITY</span></div></div><figure class="aw-runtime-fig aw-ops-runtime">
+  <div class="container"><div class="aw-console-head"><div><p class="eyebrow light">03 / AGEWELL CITY RUNTIME</p><h2>Run the assisted living decision engine.</h2></div></div>
+  <div class="aw-runtime-inspectors">
+    <div class="aw-inspector-tabs" role="group" aria-label="Runtime inspectors">
+      <button type="button" data-runtime-inspector="health" aria-pressed="true" aria-controls="aw-inspect-health">Runtime health <small data-inspector-status="health">Loading</small></button>
+      <button type="button" data-runtime-inspector="resident" aria-pressed="false" aria-controls="aw-inspect-resident">Synthetic resident <small data-inspector-status="resident">Scenario</small></button>
+      <button type="button" data-runtime-inspector="consent" aria-pressed="false" aria-controls="aw-inspect-consent">Consent boundaries <small data-inspector-status="consent">Policy</small></button>
+      <button type="button" data-runtime-inspector="authority" aria-pressed="false" aria-controls="aw-inspect-authority">Human authority <small data-inspector-status="authority">Protected</small></button>
+    </div>
+    <section id="aw-inspect-health" class="aw-inspector-panel" aria-labelledby="aw-inspect-health-title">
+      <h3 id="aw-inspect-health-title">Runtime health</h3>
+      <dl data-inspector-readout="health"></dl>
+      <div class="aw-inspector-actions"><button type="button" data-inspector-action="run">Run selected scenario</button><button type="button" data-inspector-action="self-test">Run self-test</button></div>
+    </section>
+    <section id="aw-inspect-resident" class="aw-inspector-panel" aria-labelledby="aw-inspect-resident-title" hidden>
+      <h3 id="aw-inspect-resident-title">Synthetic resident and surroundings</h3>
+      <label>Scenario <select id="aw-inspector-scenario"></select></label>
+      <dl data-inspector-readout="resident"></dl>
+    </section>
+    <section id="aw-inspect-consent" class="aw-inspector-panel" aria-labelledby="aw-inspect-consent-title" hidden>
+      <h3 id="aw-inspect-consent-title">Consent boundaries</h3>
+      <dl data-inspector-readout="consent"></dl>
+      <div class="aw-inspector-actions"><button type="button" data-inspector-action="consent">Test an unauthorized override</button><a href="#aw-human">Try consent withdrawal in the district simulator ↗</a></div>
+    </section>
+    <section id="aw-inspect-authority" class="aw-inspector-panel" aria-labelledby="aw-inspect-authority-title" hidden>
+      <h3 id="aw-inspect-authority-title">Protected human decisions</h3>
+      <label>Protected request <select id="aw-inspector-protected"></select></label>
+      <dl data-inspector-readout="authority"></dl>
+      <div class="aw-inspector-actions"><button type="button" data-inspector-action="authority">Test protected request</button><a href="#aw-evidence">Open trace evidence ↗</a></div>
+    </section>
+  </div><figure class="aw-runtime-fig aw-ops-runtime">
     <figcaption>Operations deck · Select a scenario, then run the engine</figcaption>
     <div class="aw-ops-scene">
       <img id="aw-runtime-image" src="frontiers/adaptive-apartment.webp" alt="Adaptive residence concept" width="760" height="504" loading="lazy">
@@ -423,5 +454,5 @@
 </section>
 </main>
 <footer class="footer container"><div><strong>Multi-Agent AI Atlas</strong><p>AGEWELL CITY flagship.</p></div><div><a href="AGEWELL_CITY_ARCHITECTURE.md">Architecture</a> · <a href="AGEWELL_CITY_REAL_WORLD_PILOT.md">Pilot plan</a> · <a href="smart-city-agentic-ai.html">Smart City</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div></footer>
-<script src="agewell-city-core.js?v=20260829.1"></script><script src="agewell-city.js?v=engineering1"></script><script src="navigation.js?v=20261204-v11" defer></script>
+<script src="agewell-city-core.js?v=20260829.1"></script><script src="agewell-city.js?v=engineering2"></script><script src="navigation.js?v=20261204-v11" defer></script>
 </body></html>
