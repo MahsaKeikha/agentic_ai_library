@@ -1,0 +1,218 @@
+.city-flagship-experience {
+  --flagship-night: #071522;
+  --flagship-panel: #0d2230;
+  --flagship-edge: #385768;
+  --flagship-ink: #f0fbfb;
+  --flagship-muted: #c2d7df;
+  --flagship-accent: #a4f2dd;
+}
+
+.metropolis-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(620px, 78svh, 960px);
+  overflow: hidden;
+  background: var(--flagship-night);
+  color: var(--flagship-ink);
+}
+
+.metropolis-panorama,
+.metropolis-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.metropolis-panorama {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 60% 62%;
+}
+.metropolis-hero::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #06121df5 3%, #06121dc7 30%, #06121d46 66%, transparent),
+              linear-gradient(0deg, #06121df0, #06121d00 48%);
+}
+
+.metropolis-hero-content { padding-block: clamp(3.25rem, 9vw, 8rem); }
+.metropolis-kicker {
+  margin: 0;
+  color: var(--flagship-accent);
+  font: 750 .85rem/1.4 system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.metropolis-kicker span { margin-inline: .28rem; color: #a6bcc9; }
+.metropolis-hero h1 {
+  max-width: 14ch;
+  margin: .22em 0 .28em;
+  color: #f4ffff;
+  font: 500 clamp(3.8rem, 8.7vw, 9rem)/.88 Georgia, serif;
+  letter-spacing: -.065em;
+  text-shadow: 0 4px 24px #06121d65;
+}
+.metropolis-deck {
+  max-width: 48ch;
+  margin: 0 0 1.5rem;
+  color: #e1eff3;
+  font-size: clamp(1.05rem, 1.65vw, 1.3rem);
+  line-height: 1.6;
+}
+.metropolis-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.metropolis-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.95rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--flagship-accent);
+  border-radius: .34rem;
+  background: var(--flagship-accent);
+  color: #072027;
+  font-weight: 750;
+  text-decoration: none;
+}
+.metropolis-button.secondary {
+  background: #081a29bd;
+  color: var(--flagship-ink);
+  border-color: #a6bfc9;
+}
+.metropolis-button:hover, .metropolis-button:focus-visible {
+  color: #072027;
+  background: #efffff;
+  border-color: #efffff;
+  text-decoration: none;
+}
+.metropolis-disclosure { max-width: 53ch; margin: 1rem 0 0; color: #d6e7eb; font-size: .85rem; }
+.metropolis-credit {
+  position: absolute;
+  right: clamp(.85rem, 3vw, 3rem);
+  bottom: .85rem;
+  padding: .3rem .5rem;
+  border: 1px solid #608290;
+  border-radius: .25rem;
+  background: #071522dd;
+  color: #e5f4f3;
+  font-size: .75rem;
+}
+
+.metropolis-gallery {
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+  background: radial-gradient(ellipse at 83% 9%, #153d4b, var(--flagship-night) 58%);
+  color: var(--flagship-ink);
+}
+.metropolis-section-head { margin-bottom: 1.55rem; }
+.metropolis-section-head h2 {
+  margin: .32em 0 .18em;
+  color: var(--flagship-ink);
+  font: 500 clamp(2rem, 4.6vw, 4.45rem)/1 Georgia, serif;
+  letter-spacing: -.038em;
+}
+.metropolis-section-head > p:last-child { color: var(--flagship-muted); margin: .75rem 0 0; }
+.metropolis-selector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .7rem;
+  margin-bottom: .75rem;
+}
+.metropolis-selector button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 6rem;
+  padding: .8rem;
+  overflow: hidden;
+  border: 1px solid #63818f;
+  border-radius: .36rem;
+  background: #132939;
+  color: white;
+  font: 700 .95rem/1.2 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.metropolis-selector button::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg, #061622f5, #06162222);
+}
+.metropolis-selector button img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.metropolis-selector button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--flagship-accent);
+  box-shadow: inset 0 -3px var(--flagship-accent);
+}
+.metropolis-gallery-view[hidden] { display: none; }
+.metropolis-gallery-view,
+.metropolis-editorial figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--flagship-edge);
+  border-radius: .6rem;
+  background: var(--flagship-panel);
+  color: var(--flagship-ink);
+}
+.metropolis-gallery-view img,
+.metropolis-editorial img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.metropolis-gallery-view figcaption,
+.metropolis-editorial figcaption {
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  padding: clamp(1.1rem, 3.4vw, 2.8rem);
+}
+.metropolis-gallery-view figcaption > span,
+.metropolis-editorial figcaption > span {
+  color: var(--flagship-accent);
+  font-size: .78rem;
+}
+.metropolis-gallery-view h3,
+.metropolis-editorial h2 {
+  margin: 0;
+  color: var(--flagship-ink);
+  font: 500 clamp(1.55rem, 3vw, 2.8rem)/1.08 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.metropolis-gallery-view p, .metropolis-editorial p { margin: 0; color: var(--flagship-muted); line-height: 1.6; }
+.metropolis-gallery-view a, .metropolis-editorial a { color: var(--flagship-accent); text-underline-offset: .18em; }
+
+.metropolis-editorial { padding-block: clamp(1.6rem, 4.5vw, 3.35rem); }
+.metropolis-editorial figure { box-shadow: 0 1.25rem 2.75rem #07152226; }
+
+@media (min-width: 781px) {
+  .metropolis-editorial-reverse figure { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+  .metropolis-editorial-reverse img { order: 1; }
+}
+
+@media (max-width: 780px) {
+  .metropolis-hero { min-height: 40rem; align-items: end; }
+  .metropolis-panorama { object-position: 65% center; }
+  .metropolis-hero::after { background: linear-gradient(0deg, #071522 2%, #071522a6 68%, #07152228); }
+  .metropolis-hero-content { padding-block: 3rem 4.5rem; }
+  .metropolis-gallery-view, .metropolis-editorial figure { grid-template-columns: 1fr; }
+  .metropolis-gallery-view img, .metropolis-editorial img { height: auto; min-height: 0; }
+}
+@media (max-width: 510px) {
+  .metropolis-hero h1 { font-size: clamp(3.15rem, 12vw, 4.4rem); }
+  .metropolis-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metropolis-selector button { min-height: 4.6rem; }
+}
