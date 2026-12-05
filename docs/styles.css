@@ -1066,3 +1066,17 @@ main :is(button,a,input,select,textarea,summary):focus-visible,.atlas-launcher :
 .atlas-reading-progress{position:fixed;top:0;left:0;height:2px;background:#70e2ef;z-index:1100;width:0;pointer-events:none}
 @media(max-width:1100px){.atlas-launcher-trigger{padding:8px}.nav{gap:12px}.nav-links{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.atlas-launcher *{transition:none}}
+
+/* ATLAS V10 — shared responsive typography tokens. Domain dashboards retain their semantic colors. */
+:root{--atlas-type-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--atlas-type-display:clamp(36px,4.2vw,64px);--atlas-type-h2:clamp(26px,2.7vw,42px);--atlas-type-h3:clamp(19px,1.65vw,25px);--atlas-type-body:16px;--atlas-type-small:13px;--atlas-type-label:11px}
+body{font-family:var(--atlas-type-family);font-size:var(--atlas-type-body);line-height:1.62}
+body main h1{font-family:var(--atlas-type-family)!important;font-size:var(--atlas-type-display)!important;font-weight:650!important;line-height:1.12!important;letter-spacing:-.04em!important}
+body main h2{font-family:var(--atlas-type-family)!important;font-size:var(--atlas-type-h2);font-weight:630;line-height:1.2;letter-spacing:-.03em}
+body main h3{font-family:var(--atlas-type-family)!important;font-size:var(--atlas-type-h3);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+body main h4{font-family:var(--atlas-type-family)!important;font-size:17px;line-height:1.4;font-weight:600}
+body main :is(button,input,select,textarea){font-family:var(--atlas-type-family)}
+body main :is(.eyebrow,.panel-kicker,.atlas-kicker){font-family:var(--atlas-type-family)!important;font-size:var(--atlas-type-label);font-weight:650;letter-spacing:.12em;line-height:1.5}
+body main :is(.atlas-card h2,.system-card h2,.registry-card h2){font-size:clamp(19px,1.6vw,24px);line-height:1.25}
+body main :is(.hero-sub,.section-intro,.booking-copy){font-family:var(--atlas-type-family);font-size:clamp(16px,1.35vw,19px);line-height:1.65}
+body main :is(pre,code,kbd){font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:600px){:root{--atlas-type-display:clamp(30px,8vw,40px);--atlas-type-h2:26px;--atlas-type-h3:19px;--atlas-type-body:15px}}
