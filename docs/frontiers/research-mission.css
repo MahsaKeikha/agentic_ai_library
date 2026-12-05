@@ -1,58 +1,58 @@
-:is(.room-research,.room-industrial,.room-commerce) {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) {
   background: #071522;
   color: #ebf6ff;
   color-scheme: dark;
 }
-:is(.room-research,.room-industrial,.room-commerce) main {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) main {
   background: repeating-linear-gradient(90deg, transparent 0 63px, #6ccfff0a 63px 64px), #071522;
 }
-:is(.room-research,.room-industrial,.room-commerce) .project-hero.illustrated-room-hero {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .project-hero.illustrated-room-hero {
   background: linear-gradient(90deg,#040f1df5 8%,#071725d9 43%,#07172571), url("flagship-observatory.webp") center 48% / cover;
   padding-block: clamp(25px, 4vw, 52px);
 }
-:is(.room-research,.room-industrial,.room-commerce) .illustrated-room-hero .hero-grid {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .illustrated-room-hero .hero-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
 }
-:is(.room-research,.room-industrial,.room-commerce) .illustrated-room-hero h1 {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .illustrated-room-hero h1 {
   max-width: 10ch;
   font-size: clamp(39px, 6vw, 78px) !important;
   letter-spacing: -.055em;
 }
-:is(.room-research,.room-industrial,.room-commerce) .room-brief-on-deck figure { min-height: clamp(150px, 17vw, 235px); }
-:is(.room-research,.room-industrial,.room-commerce) .room-region {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .room-brief-on-deck figure { min-height: clamp(150px, 17vw, 235px); }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .room-region {
   background: transparent;
   border-block-start: 1px solid #29475c;
   scroll-margin-top: 94px;
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.section-head,.mission-console-head) { margin-block-end: 16px; gap: 12px; }
-:is(.room-research,.room-industrial,.room-commerce) :is(.section-head,.mission-console-head,.cta-box) h2 { color: #eaf5ff; }
-:is(.room-research,.room-industrial,.room-commerce) :is(.section-head > p,.eyebrow,.assumption-note,.footer p) { color: #a9cada; }
-:is(.room-research,.room-industrial,.room-commerce) .room-section-nav { margin-block: 12px; }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit,
-:is(.room-research,.room-industrial,.room-commerce) .research-system-deck {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.section-head,.mission-console-head) { margin-block-end: 16px; gap: 12px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.section-head,.mission-console-head,.cta-box) h2 { color: #eaf5ff; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.section-head > p,.eyebrow,.assumption-note,.footer p) { color: #a9cada; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .room-section-nav { margin-block: 12px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit,
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-system-deck {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-system-deck {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-system-deck {
   grid-template-columns: minmax(180px, .29fr) minmax(0, 1fr);
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.research-exhibit,.research-system-deck) figure {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.research-exhibit,.research-system-deck) figure {
   margin: 0;
   position: relative;
   overflow: hidden;
   border: 1px solid #315973;
   border-radius: 7px;
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.research-exhibit,.research-system-deck) img {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.research-exhibit,.research-system-deck) img {
   width: 100%;
   height: clamp(145px, 20vw, 255px);
   display: block;
   object-fit: cover;
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.research-exhibit,.research-system-deck) figcaption {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.research-exhibit,.research-system-deck) figcaption {
   position: absolute;
   inset: auto 8px 8px auto;
   padding: 3px 7px;
@@ -60,54 +60,54 @@
   color: #b9eafa;
   font-size: .72rem;
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.scope-grid,.delivery-grid,.architecture-grid) {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.scope-grid,.delivery-grid,.architecture-grid) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   border: 0;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit details,
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit details,
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card {
   background: #0c2234;
   border: 1px solid #30536b;
   border-radius: 5px;
   color: #e9f5ff;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit summary {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit summary {
   padding: 10px 12px;
   cursor: pointer;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit summary span {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit summary span {
   display: block;
   color: #91ddee;
   font-size: .68rem;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit details p {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit details p {
   color: #bfd3e3;
   margin: 0;
   padding: 0 12px 12px;
 }
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card {
   min-height: 44px;
   padding: 8px 10px;
   display: flex;
   gap: 8px;
   align-items: center;
 }
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card h3 { font: 650 .84rem/1.3 system-ui, sans-serif; margin: 0; }
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card b { font-size: .76rem; color: #97e7f1; }
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card :is(p,span) { display: none; }
-:is(.room-research,.room-industrial,.room-commerce) .architecture-card:is(:hover,[aria-pressed=true]),
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit details[open] { border-color: #78d7ed; background: #14354b; }
-:is(.room-research,.room-industrial,.room-commerce) .systems-inspector { margin: 0; min-width: 0; }
-:is(.room-research,.room-industrial,.room-commerce) :is(.runtime-layout,.roi-layout) { gap: 12px; }
-:is(.room-research,.room-industrial,.room-commerce) :is(.case-control,.runtime-main,.roi-controls,.roi-results article,.telemetry-strip > div) {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card h3 { font: 650 .84rem/1.3 system-ui, sans-serif; margin: 0; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card b { font-size: .76rem; color: #97e7f1; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card :is(p,span) { display: none; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-card:is(:hover,[aria-pressed=true]),
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit details[open] { border-color: #78d7ed; background: #14354b; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .systems-inspector { margin: 0; min-width: 0; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.runtime-layout,.roi-layout) { gap: 12px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.case-control,.runtime-main,.roi-controls,.roi-results article,.telemetry-strip > div) {
   background: #0e2639;
   color: #e2eef9;
   border-color: #30536b;
 }
-:is(.room-research,.room-industrial,.room-commerce) :is(.case-control,.runtime-main,.roi-controls,.roi-results) :is(label,small,.empty,.runtime-note) { color: #bfd3e3; }
-:is(.room-research,.room-industrial,.room-commerce) .research-capacity {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :is(.case-control,.runtime-main,.roi-controls,.roi-results) :is(label,small,.empty,.runtime-note) { color: #bfd3e3; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-capacity {
   grid-column: 1/-1;
   display: grid;
   gap: 6px;
@@ -115,27 +115,27 @@
   background: #0e2639;
   color: #bfe9f2;
 }
-:is(.room-research,.room-industrial,.room-commerce) .research-capacity meter { width: 100%; height: 16px; }
-:is(.room-research,.room-industrial,.room-commerce) .research-capacity meter::-webkit-meter-optimum-value { background: #70ddeb; }
-:is(.room-research,.room-industrial,.room-commerce) .cta-section {
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-capacity meter { width: 100%; height: 16px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-capacity meter::-webkit-meter-optimum-value { background: #70ddeb; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .cta-section {
   background: linear-gradient(90deg,#071522f5,#071522c7), url("client-mission-operations.webp") center / cover;
 }
-:is(.room-research,.room-industrial,.room-commerce) .footer a { color: #bdeaf3; }
-:is(.room-research,.room-industrial,.room-commerce) :focus-visible { outline: 2px solid #9deaff; outline-offset: 2px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .footer a { color: #bdeaf3; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) :focus-visible { outline: 2px solid #9deaff; outline-offset: 2px; }
 
 @media (max-width: 760px) {
-  :is(.room-research,.room-industrial,.room-commerce) .illustrated-room-hero .hero-grid,
-  :is(.room-research,.room-industrial,.room-commerce) .research-exhibit,
-  :is(.room-research,.room-industrial,.room-commerce) .research-system-deck { grid-template-columns: minmax(0, 1fr); }
-  :is(.room-research,.room-industrial,.room-commerce) .architecture-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .illustrated-room-hero .hero-grid,
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit,
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-system-deck { grid-template-columns: minmax(0, 1fr); }
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .architecture-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-:is(.room-research,.room-industrial,.room-commerce) .mission-operator-bar { position: relative; }
-:is(.room-research,.room-industrial,.room-commerce) .runtime-bottom { min-height: 275px; }
-:is(.room-research,.room-industrial,.room-commerce) .research-exhibit summary span { display: inline; margin-inline: 4px 8px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .mission-operator-bar { position: relative; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .runtime-bottom { min-height: 275px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit summary span { display: inline; margin-inline: 4px 8px; }
 @media (min-width: 761px) {
-  :is(.room-research,.room-industrial,.room-commerce) .research-exhibit figure { align-self: stretch; min-height: 210px; }
-  :is(.room-research,.room-industrial,.room-commerce) .research-exhibit img { position: absolute; inset: 0; height: 100%; }
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit figure { align-self: stretch; min-height: 210px; }
+  :is(.room-research,.room-industrial,.room-commerce,.room-clinical) .research-exhibit img { position: absolute; inset: 0; height: 100%; }
 }
 
-:is(.room-research,.room-industrial,.room-commerce) .mission-operator-bar { position: relative; }
-:is(.room-research,.room-industrial,.room-commerce) .runtime-bottom { min-height: 275px; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .mission-operator-bar { position: relative; }
+:is(.room-research,.room-industrial,.room-commerce,.room-clinical) .runtime-bottom { min-height: 275px; }
