@@ -24,7 +24,7 @@
 }
 .frontier-world-nav a:hover { color: var(--frontier-accent); }
 .frontier-world :focus-visible { outline: 2px solid var(--frontier-accent); outline-offset: 3px; }
-.frontier-world :is(section[id], select[id], #agewell-district-map, #agewell-pilot-plan) { scroll-margin-top: 80px; }
+.frontier-world :is(section[id], select[id], #agewell-chapters, #agewell-district-map, #agewell-pilot-plan) { scroll-margin-top: 80px; }
 .frontier-world > section:not(.frontier-hero):not(.frontier-explorer) { padding-block: clamp(28px, 5vw, 66px); }
 .frontier-world > section:nth-of-type(even):not(.frontier-hero) { background-color: var(--frontier-panel); }
 .frontier-world > section:is(.aw-intro, .aw-human, .aw-global, .space-intro, .space-authority-section) {
@@ -150,3 +150,4 @@
 .frontier-world :is(.aw-head, .space-head, .aw-console-head, .space-console-head, .aw-cta, .space-final) .eyebrow {
   color: var(--frontier-accent);
 }
+.frontier-garden.frontier-hero h1 { max-width: 14ch; }
