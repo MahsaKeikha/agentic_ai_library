@@ -28,3 +28,33 @@ const self=core.runSelfTest();
 assert(self.ok===true,'runtime self test should pass');
 assert(core.packageRun(independent).events.length===independent.events.length,'exported package should preserve events');
 console.log(`AGEWELL CITY runtime tests passed: ${self.passed}/${self.total} self tests`);
+const district = require('../docs/frontiers/agewell-district-core.js');
+const strict = require('node:assert/strict');
+const closed = {
+  ...district.defaults, lift: false, shuttle: false, consent: false,
+  reviewer: false, staff: 0
+};
+const initial = district.create('outage');
+const blocked = district.step(initial, closed);
+strict.equal(initial.hours.length, 0, 'stepping preserves prior state');
+strict.equal(blocked.pending.length, 3, 'transport and clinical work queue when resources are unavailable');
+strict.ok(blocked.hours[0].events.every(event => event.status === 'Queued'));
+const supported = district.step(blocked, {...closed, shuttle: true, reviewer: true, staff: 1});
+const nextEvents = supported.hours[1].events;
+strict.equal(nextEvents.filter(event => event.route === 'Accessible shuttle').length, 1, 'shuttle has limited capacity');
+strict.ok(nextEvents.some(event => event.type === 'review' && event.status === 'Handed off'));
+strict.ok(nextEvents.some(event => event.type === 'check-in' && event.status === 'Declined'));
+strict.equal(supported.hours[1].sensors, 0);
+strict.deepEqual(supported.hours[0].policy, closed, 'later policy changes cannot alter an earlier record');
+
+const normal = district.baseline('ordinary', 8);
+const manual = district.step(district.create('ordinary'), {data: 'manual', staff: 1});
+strict.equal(normal.hours[0].sensors, 1);
+strict.equal(manual.hours[0].sensors, 0);
+strict.ok(manual.hours[0].events.some(event => event.reason.includes('manual support')));
+strict.equal(district.step(normal, closed), normal, 'a completed day cannot advance');
+const districtHeat = district.step(district.create('heat'), {staff: 2});
+const oldest = district.step(districtHeat, {staff: 1, data: 'manual', priority: 'arrival'});
+const goalFirst = district.step(districtHeat, {staff: 1, data: 'manual', priority: 'independence'});
+strict.ok(goalFirst.hours[1].goals > oldest.hours[1].goals, 'queue policy changes allocation under scarcity');
+console.log('AGEWELL district policy and capacity tests passed.');

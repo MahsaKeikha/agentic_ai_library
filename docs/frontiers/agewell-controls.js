@@ -98,15 +98,6 @@
       ],
       evidence: 'Attach a synthetic run identifier and its protected-action result.'
     },
-    'aw-human': {
-      name: 'Consent withdrawal',
-      action: 'Resume only services within the revised consent scope.',
-      gates: [
-        ['Dependent services confirmed revocation', 'Keep affected optional processing paused.'],
-        ['Essential access tested without monitoring', 'Provide a human service channel before changing access.']
-      ],
-      evidence: 'Confirm revocation and check that essential services remain reachable.'
-    },
     'aw-real': {
       name: 'Pilot release gate',
       action: 'Propose a bounded pilot for stakeholder review.',
