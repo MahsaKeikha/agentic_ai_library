@@ -13,6 +13,11 @@
   });
 
   const scenario = document.getElementById('city-scenario');
+  const requestedScenario = new URLSearchParams(window.location.search).get('scenario');
+  if (scenario && ['heat', 'flood'].includes(requestedScenario)) {
+    scenario.value = requestedScenario;
+    scenario.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   gallery.querySelectorAll('[data-gallery-scenario]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (!scenario || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
