@@ -1,0 +1,50 @@
+.assurance-page #published-evidence table.status-table { background: #0b1d2a; color: #e1eef7; }
+.assurance-page #published-evidence .status-table[hidden] { display: none; }
+.assurance-page #published-evidence .status-table td { background: #102434; color: #d9e8f1; }
+.assurance-page .claim-controls {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #0b1b2a;
+}
+.assurance-page .claim-controls button { text-align: left; }
+.assurance-page .claim-controls button[aria-pressed=true], .collection-controls button[aria-pressed=true] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.assurance-page .claim-inspector article { align-items: center; }
+.assurance-page .claim-inspector article a { width: fit-content; }
+.collection-workbench {
+  display: grid;
+  grid-template-columns: minmax(155px,.58fr) minmax(0,1.7fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.collection-workbench[hidden] { display: none; }
+.collection-controls { display: grid; align-content: start; gap: 6px; }
+.collection-controls button {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  min-height: 42px;
+  background: #0d2232;
+  color: #e9f4fb;
+  font: 600 .88rem/1.35 system-ui,sans-serif;
+  cursor: pointer;
+}
+.collection-controls button:is(:hover,[aria-pressed=true]) { border-color: var(--accent); background: #17394d; }
+.collection-display { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #102434; }
+.collection-display img { display: block; width: 100%; height: clamp(115px,19vw,200px); object-fit: cover; }
+.collection-copy { padding: 12px; }
+.collection-copy h3 { margin: 0 0 8px; }
+.collection-copy dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 0 0 10px; }
+.collection-copy dl div { border-left: 2px solid #72dce9; padding: 5px 8px; background: #0a1a28; }
+.collection-copy dl div:last-child { border-left-color: #f0be7d; }
+.collection-copy dt { font-size: .76rem; font-weight: 700; }
+.collection-copy dd { color: #c9dce9; margin: 3px 0 0; font-size: .88rem; }
+@media(max-width:620px) {
+  .collection-workbench, .collection-copy dl { grid-template-columns: 1fr; }
+  .collection-controls, .assurance-page .claim-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
