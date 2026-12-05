@@ -16,11 +16,10 @@
 <meta name="twitter:image" content="https://multiagentaiatlas.com/books/The_Multi_Agent_AI_Atlas_Cover.png">
 <link rel="canonical" href="https://multiagentaiatlas.com/atlas-book.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
-<style>
-.book-hero{padding:88px 0 80px;display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr);gap:86px;align-items:center}.book-hero img{display:block;width:100%;max-width:410px;box-shadow:0 28px 70px rgba(8,20,32,.25)}.book-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(52px,6.5vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.96;margin:0 0 25px}.book-deck{font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.4;color:#364452;margin:0 0 24px}.book-summary{font-size:17px;line-height:1.75;color:var(--muted);max-width:720px}.book-details{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.book-details div{padding:17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.book-details strong{display:block;font-family:Georgia,serif;font-size:27px;font-weight:500}.book-details span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.inside-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.inside-grid article{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:175px}.inside-grid h3{font-family:Georgia,serif;font-size:25px;font-weight:500;margin:0 0 9px}.inside-grid p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.book-note{padding:30px;border-left:4px solid var(--accent);background:var(--surface);font-family:Georgia,serif;font-size:23px;line-height:1.5}.read-section{background:var(--dark);color:white}.read-section h2{color:white}.read-section p{color:#c3ced8;max-width:780px;font-size:17px}.read-section .secondary{color:white;border-color:#8796a5}@media(max-width:850px){.book-hero{grid-template-columns:1fr;gap:52px;padding-top:55px}.book-hero img{max-width:330px;margin:auto}.book-details,.inside-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.book-details,.inside-grid{grid-template-columns:1fr}.book-hero h1{font-size:50px}}
-</style>
+<link rel="stylesheet" href="frontiers/field-guide.css">
+<script src="frontiers/field-guide.js" defer></script>
 </head>
-<body>
+<body class="field-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
 <div class="nav-links">
@@ -49,21 +48,96 @@
 </div></details>
 </nav></header>
 <main>
-<section class="book-hero container">
-<div><img src="books/The_Multi_Agent_AI_Atlas_Cover.png" alt="The Multi-Agent AI Atlas official field guide cover"></div>
-<div><p class="eyebrow">THE OFFICIAL ATLAS FIELD GUIDE</p><h1>The Multi-Agent AI Atlas</h1><p class="book-deck">Engineering Observable, Governed, Human-Accountable Agent Systems</p><p class="book-summary">This website edition is designed for business owners, engineers, educators, and decision makers. It explains how the 170 systems work, what the public demonstrations prove, how people can pause, redirect, or stop an AI team, and where organization-specific implementation must remain private professional work.</p><p><strong>Mahsa Keikha, PhD</strong></p>
-<div class="book-details"><div><strong>95</strong><span>Pages</span></div><div><strong>25</strong><span>Chapters</span></div><div><strong>11</strong><span>Appendices</span></div><div><strong>170</strong><span>Systems</span></div></div>
-<div class="hero-actions"><a class="button primary" href="books/The_Multi_Agent_AI_Atlas.pdf">Read or download the PDF</a><a class="button secondary" href="business-journey.html">Watch any of the 170 systems</a><a class="button secondary" href="https://github.com/MahsaKeikha/agentic_ai_library">Inspect the repositories</a></div></div>
+<section class="field-feature">
+  <div class="field-shell field-hero">
+    <a class="field-cover-link" href="books/The_Multi_Agent_AI_Atlas.pdf"><img class="field-cover" src="books/The_Multi_Agent_AI_Atlas_Cover.png" alt="Cover of The Multi-Agent AI Atlas by Mahsa Keikha" fetchpriority="high" decoding="async"></a>
+    <div>
+      <p class="field-kicker">Official Atlas field guide</p>
+      <h1>The Multi-Agent AI Atlas</h1>
+      <p class="field-subtitle">Engineering observable, governed, human-accountable agent systems</p>
+      <p class="field-byline">Mahsa Keikha, PhD, P.Eng</p>
+      <ul class="field-facts" aria-label="Guide contents"><li><strong>95</strong> pages</li><li><strong>25</strong> chapters</li><li><strong>11</strong> appendices</li></ul>
+      <div class="field-actions">
+        <a class="field-primary" href="#guide-contents">Browse chapters</a>
+        <a href="books/The_Multi_Agent_AI_Atlas.pdf">Read or download PDF ↗</a>
+        <a href="business-journey.html">Open the Visual Explorer ↗</a>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="section soft-bg"><div class="container"><p class="eyebrow">INSIDE THE FIELD GUIDE</p><h2>From an engineering principle to a working public platform.</h2><div class="inside-grid">
-<article><h3>Architecture and orchestration</h3><p>Agent contracts, shared state, evidence ledgers, handoffs, memory boundaries, protected actions, and explicit human authority.</p></article>
-<article><h3>Code and evaluation</h3><p>Deterministic reference implementations, test structure, CI, CodeQL, failure injection, red teaming, and release evidence.</p></article>
-<article><h3>Visual Explorer and Demo Lab</h3><p>Choose any of the 170 systems, follow its specialist agents in plain language, inspect evidence, and use pause, change, restart, stop, and human decision controls.</p></article>
-<article><h3>Enterprise decision readiness</h3><p>How leaders can recognize evidence gaps, authority risks, and the point where organization-specific professional review becomes necessary.</p></article>
-</div></div></section>
-<section class="section container"><p class="eyebrow">WHY IT EXISTS</p><h2>The final answer is not enough.</h2><p class="book-note">A trustworthy agent system should let us inspect the evidence, the handoffs, the permissions, the failures, and the exact point where a person still has authority.</p></section>
-<section class="section"><div class="container"><p class="eyebrow">FOR ORGANIZATIONS</p><h2>Move from public reference to accountable implementation.</h2><div class="inside-grid"><article><h3>Architecture and readiness review</h3><p>Identify the system boundaries, evidence gaps, protected actions, and authority questions that require attention before deployment.</p></article><article><h3>Private team training</h3><p>Build shared engineering judgment around orchestration, evaluation, observability, risk, and meaningful human control.</p></article><article><h3>Governed prototype direction</h3><p>Translate one consequential workflow into a bounded architecture and evidence plan shaped around your organization.</p></article><article><h3>Executive decision support</h3><p>Give leadership a defensible view of priorities, blockers, ownership, and the next responsible investment decision.</p></article></div><div class="hero-actions"><a class="button primary" href="index.html#inquiry">Discuss your organization</a></div></div></section>
-<section class="section read-section"><div class="container"><p class="eyebrow light">OPEN FIELD GUIDE</p><h2>Read the evidence. Bring us the real system.</h2><p>The public field guide helps teams understand what the Atlas demonstrates and what it does not. Private work begins with the organization's actual workflow, evidence, systems, controls, risks, and accountable decision owners.</p><div class="hero-actions"><a class="button inverted" href="books/The_Multi_Agent_AI_Atlas.pdf">Open the field guide</a><a class="button ghost" href="index.html#inquiry">Request a private conversation</a></div></div></section>
+<section id="guide-contents" class="field-shell field-contents" aria-labelledby="field-contents-title">
+  <div class="field-section-head">
+    <div><p class="field-kicker">Contents</p><h2 id="field-contents-title">Find your way through the guide</h2></div>
+    <div class="field-search" hidden>
+      <label for="field-search">Search chapters and appendices</label>
+      <input type="search" id="field-search" placeholder="Try digital twin or evidence">
+    </div>
+  </div>
+  <p id="field-search-status" role="status" hidden></p>
+  <div class="field-volumes">
+    <details class="field-volume" open>
+      <summary>Architecture and orchestration <span>9 entries</span></summary>
+      <ul>        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=9"><span>Chapter 1</span><strong>The Engineering Problem Behind Agentic AI</strong><small>p. 9 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=10"><span>Chapter 2</span><strong>Why Multi-Agent Systems</strong><small>p. 10 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=12"><span>Chapter 3</span><strong>The F01-F170 Taxonomy</strong><small>p. 12 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=14"><span>Chapter 4</span><strong>The Canonical Reference Architecture</strong><small>p. 14 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=16"><span>Chapter 5</span><strong>Agent Contracts and Responsibility Boundaries</strong><small>p. 16 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=17"><span>Chapter 6</span><strong>Orchestration, State, and Handoffs</strong><small>p. 17 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=19"><span>Chapter 7</span><strong>Evidence, Provenance, and Memory</strong><small>p. 19 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=20"><span>Chapter 8</span><strong>Tools, Permissions, and Protected Actions</strong><small>p. 20 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=21"><span>Chapter 9</span><strong>Human Authority as a System Property</strong><small>p. 21 ↗</small></a></li></ul>
+    </details>
+    <details class="field-volume">
+      <summary>Evaluation and reference engineering <span>6 entries</span></summary>
+      <ul>        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=22"><span>Chapter 10</span><strong>Evaluation and Red Teaming</strong><small>p. 22 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=23"><span>Chapter 11</span><strong>The Agentic AI Gold Standard</strong><small>p. 23 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=24"><span>Chapter 12</span><strong>Repository Engineering at Scale</strong><small>p. 24 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=26"><span>Chapter 13</span><strong>Deterministic Offline Reference Implementations</strong><small>p. 26 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=28"><span>Chapter 14</span><strong>Testing, CI, CodeQL, and Release Governance</strong><small>p. 28 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=30"><span>Chapter 15</span><strong>F117 Digital Twin Engineer Case Study</strong><small>p. 30 ↗</small></a></li></ul>
+    </details>
+    <details class="field-volume">
+      <summary>Demonstrations and adoption <span>10 entries</span></summary>
+      <ul>        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=37"><span>Chapter 16</span><strong>The Ten Flagship Portfolio</strong><small>p. 37 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=39"><span>Chapter 17</span><strong>Visual Explorer for All 170 Systems</strong><small>p. 39 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=41"><span>Chapter 18</span><strong>Human Control and System-Specific Demonstration</strong><small>p. 41 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=44"><span>Chapter 19</span><strong>Professional Navigation, Mobile Access, and UX</strong><small>p. 44 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=45"><span>Chapter 20</span><strong>Publishing the Public Atlas Experience</strong><small>p. 45 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=47"><span>Chapter 21</span><strong>Business Readiness and Evidence</strong><small>p. 47 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=49"><span>Chapter 22</span><strong>Training and Organizational Capability</strong><small>p. 49 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=51"><span>Chapter 23</span><strong>Professional Adoption and Services</strong><small>p. 51 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=53"><span>Chapter 24</span><strong>From Public Reference to Private Implementation</strong><small>p. 53 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=55"><span>Chapter 25</span><strong>Research, Education, and Future Work</strong><small>p. 55 ↗</small></a></li></ul>
+    </details>
+    <details class="field-volume">
+      <summary>Appendices and engineering labs <span>11 entries</span></summary>
+      <ul>        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=57"><span>Appendix A</span><strong>Complete F01-F170 Catalog</strong><small>p. 57 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=64"><span>Appendix B</span><strong>Gold Standard Engineering Checklist</strong><small>p. 64 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=66"><span>Appendix C</span><strong>Multi-Agent System Design Canvas</strong><small>p. 66 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=67"><span>Appendix D</span><strong>Annotated Code Reading Guide</strong><small>p. 67 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=68"><span>Appendix E</span><strong>Website Experience Map</strong><small>p. 68 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=69"><span>Appendix F</span><strong>Public Use and Professional Boundary</strong><small>p. 69 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=70"><span>Appendix G</span><strong>Glossary</strong><small>p. 70 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=71"><span>Appendix H</span><strong>A Note to Builders</strong><small>p. 71 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=72"><span>Appendix I</span><strong>Ten Flagship Engineering Blueprints</strong><small>p. 72 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=83"><span>Appendix J</span><strong>Cross-Domain Governance Pattern Atlas</strong><small>p. 83 ↗</small></a></li>
+        <li><a href="books/The_Multi_Agent_AI_Atlas.pdf#page=85"><span>Appendix K</span><strong>Applied Engineering Labs</strong><small>p. 85 ↗</small></a></li></ul>
+    </details>
+  </div>
+</section>
+<section class="field-shell field-links" aria-labelledby="field-links-title">
+  <figure><img src="frontiers/trust-evidence-network.webp" alt="" loading="lazy" decoding="async"></figure>
+  <div>
+    <p class="field-kicker">Companion resources</p>
+    <h2 id="field-links-title">Open the working examples</h2>
+    <p>Follow a simulation, inspect the source, or discuss how the reference architecture applies to your workflow.</p>
+    <div class="field-actions">
+      <a href="demo-lab.html">Open Demo Lab ↗</a>
+      <a href="https://github.com/MahsaKeikha/agentic_ai_library">Inspect the code ↗</a>
+      <a href="index.html#inquiry">Enterprise inquiry</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="footer container"><div><strong>The Multi-Agent AI Atlas</strong><p>Created and maintained by Mahsa Keikha.</p></div><div><a href="index.html">Home</a> · <a href="atlas.html">170 Systems</a> · <a href="demo-lab.html">Demo Lab</a> · <a href="training.html">Training</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub</a></div></footer>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>\n</body></html>
