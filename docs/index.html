@@ -61,6 +61,8 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <link rel="stylesheet" href="frontiers/gold-standard.css?v=1">
 <script src="frontiers/gold-standard.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/readiness.css">
+<link rel="stylesheet" href="frontiers/engagement.css">
+<script defer src="frontiers/engagement.js"></script>
 </head>
 <body class="atlas-front">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -430,37 +432,41 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 </details>
 </div>
 </section>
-<section id="services" class="section dark-section">
+<section id="services" class="section dark-section" aria-labelledby="engagement-title">
 <div class="container">
-<p class="eyebrow light">ENTERPRISE WORK</p>
-<h2>For teams moving from agent demos to accountable systems.</h2>
-<div class="service-grid">
-<article>
-<h3>Readiness Assessment</h3>
-<p>Independent architecture and governance review.</p>
-</article>
-<article>
-<h3>Gold Standard Gap Review</h3>
-<p>Focused remediation planning toward production maturity.</p>
-</article>
-<article>
-<h3>Architecture Sprint</h3>
-<p>Design orchestration, tools, memory, evaluation, observability, and authority.</p>
-</article>
-<article>
-<h3>Evaluation & Governance</h3>
-<p>Build tests, traceability, authorization, and release infrastructure.</p>
-</article>
-<article>
-<h3>Executive Workshops</h3>
-<p>Align leadership, engineering, security, risk, legal, and product.</p>
-</article>
-<article>
-<h3>Advisory</h3>
-<p>Ongoing support for organizations scaling agentic AI.</p>
+<p class="eyebrow">ENTERPRISE ENGINEERING</p>
+<h2 id="engagement-title">From agent prototype to accountable operation</h2>
+<p>Choose the engineering challenge you’re facing. Explore the work, the deliverables, and what your team can verify.</p>
+<div class="engagement" id="engagement" hidden>
+<nav aria-label="Engineering engagements" id="engagement-services"></nav>
+<article class="engagement-panel" aria-labelledby="engagement-name">
+<div class="engagement-visual" id="engagement-visual">
+<img id="engagement-image" src="frontiers/flagship-observatory.webp" alt="" loading="lazy" width="1280" height="720">
+<div class="engagement-overlay">
+<p class="eyebrow">SELECTED ENGAGEMENT</p>
+<h3 id="engagement-name" tabindex="-1"></h3>
+<p id="engagement-fit"></p>
+</div>
+</div>
+<div class="engagement-body">
+<div class="engagement-stages" role="group" aria-label="Engagement workflow">
+<button type="button" aria-pressed="true">Scope</button>
+<button type="button" aria-pressed="false">Deliver</button>
+<button type="button" aria-pressed="false">Verify</button>
+</div>
+<div class="engagement-readout" aria-live="polite">
+<h4 id="engagement-step"></h4>
+<p id="engagement-detail"></p>
+</div>
+<div class="engagement-actions">
+<a class="button primary" id="engagement-inquiry" href="#inquiry">Start a project inquiry</a>
+<a class="button secondary" id="engagement-proof" href="#scorecard"></a>
+</div>
+</div>
 </article>
 </div>
-<div class="hero-actions"><a class="button inverted" href="services.html">Compare enterprise services</a><a class="button ghost" href="#inquiry">Discuss your system</a></div>
+<noscript><p>Explore readiness assessments, Gold Standard gap reviews, architecture sprints, evaluation and governance, executive workshops, and advisory.</p></noscript>
+<p><a href="services.html">Compare all enterprise services →</a></p>
 </div>
 </section>
 <section class="section training-offer">
@@ -525,6 +531,11 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <strong>Privacy:</strong> Do not submit passwords, API keys, protected health information, customer records, classified information, trade secrets, or confidential source code.</p>
 </div>
 <form id="lead-form" class="lead-form" novalidate>
+<input type="hidden" name="engagement" value="">
+<div id="engagement-selection" class="engagement-selection" hidden>
+<strong id="engagement-selection-name"></strong>
+<button type="button" class="button secondary" id="engagement-clear">Clear selection</button>
+</div>
 <div class="form-grid">
 <label>Full name<input name="name" autocomplete="name" required maxlength="100">
 </label>
