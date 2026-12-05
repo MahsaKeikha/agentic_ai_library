@@ -1,0 +1,60 @@
+.handbook-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  align-items: end;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+.handbook-page .handbook-volume:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(125px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.handbook-page .mission-stack-view .handbook-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 240 / 344;
+  overflow: hidden;
+}
+.handbook-page .mission-stack-view .handbook-cover img {
+  position: absolute;
+  width: 430.833%;
+  max-width: none;
+  height: auto;
+  top: var(--cover-top);
+  left: var(--cover-offset);
+}
+.handbook-cover-1 { --cover-offset: -37.5%; --cover-top: -30.52%; }
+.handbook-cover-2 { --cover-offset: -161.67%; --cover-top: -31.98%; }
+.handbook-cover-3 { --cover-offset: -289.17%; --cover-top: -31.1%; }
+.handbook-page .handbook-volume h2 { font-size: clamp(1.2rem, 2.5vw, 2rem); }
+.handbook-page .handbook-volume .field-facts { margin-block: 8px 12px; }
+.handbook-series-links { margin-top: 12px; }
+@media (max-width: 680px) {
+  .handbook-head { grid-template-columns: minmax(0,1fr); }
+  .handbook-page .handbook-volume:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  .handbook-page .mission-stack-view .handbook-cover { width: 128px; }
+  .handbook-page .mission-stack-selector { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.handbook-page .mission-stack-selector button {
+  font: 600 .83rem/1.25 system-ui, sans-serif;
+}
+.handbook-page .handbook-volume .mission-stack-readout { padding: 0; min-width: 0; }
+.handbook-page .handbook-volume .mission-stack-readout > p:not(.field-kicker) { font-size: .88rem; }
+.handbook-page .handbook-series-links a { min-height: 38px; }
+@media (max-width: 680px) {
+  .handbook-page .handbook-volume:not([hidden]) { grid-template-columns: minmax(78px, 105px) minmax(0,1fr); gap: 8px; }
+  .handbook-page .mission-stack-view .handbook-cover { width: 100%; }
+  .handbook-page .mission-stack-selector button { display: block; padding: 6px; font-size: .76rem; }
+  .handbook-page .mission-stack-selector button span { display: block; }
+}
+@media (max-width: 680px) {
+  .handbook-page .handbook-volume h2 { font-size: 1.15rem; }
+  .handbook-page .handbook-volume .field-facts { gap: 3px 7px; font-size: .72rem; }
+  .handbook-page .handbook-series-links a { min-height: 34px; font-size: .73rem; }
+}
+.handbook-page .handbook-hero { padding-block: clamp(18px, 2.5vw, 34px); }
+.handbook-page .handbook-hero h1 { font-size: clamp(1.75rem, 3vw, 2.65rem) !important; }
+.handbook-page .handbook-head > p { font-size: .9rem; }

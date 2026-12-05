@@ -7,93 +7,71 @@
 <meta name="description" content="Explore Mahsa Keikha's three-volume AI Engineering Handbook Series, from AI foundations and agentic AI to production and multi-agent architecture.">
 <link rel="canonical" href="https://multiagentaiatlas.com/ai-engineering-handbooks.html">
 <link rel="stylesheet" href="styles.css?v=20261204-v11">
-<style>
-:root{
-  --page:#061522;
-  --panel:#081a29;
-  --panel-deep:#06131f;
-  --text:#f4f7fb;
-  --muted:#a9b8c7;
-  --line:rgba(149,180,207,.16);
-  --gold:#d49b38;
-  --teal:#55c9c2;
-}
-main{min-height:calc(100vh - 72px);padding:30px 0 70px;background:radial-gradient(circle at 50% 0,rgba(21,67,102,.20),transparent 34%),var(--page);color:var(--text)}
-.handbook-shell{width:min(1120px,calc(100% - 32px));margin:0 auto}
-.hero-panel{overflow:hidden;border:1px solid var(--line);border-radius:26px 26px 0 0;background:#061522;box-shadow:0 28px 80px rgba(0,0,0,.30)}
-.hero-crop{position:relative;width:100%;aspect-ratio:1034/430;overflow:hidden;background:#061522}
-.hero-crop img{position:absolute;inset:0 auto auto 0;width:100%;height:auto;display:block}
-.details-panel{border:1px solid var(--line);border-top:0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,rgba(8,26,41,.98),rgba(5,17,28,.99));padding:32px 34px 34px;box-shadow:0 30px 80px rgba(0,0,0,.24)}
-.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.book-card{display:flex;min-height:255px;flex-direction:column;padding:24px 22px 22px;border:1px solid rgba(155,183,207,.14);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.012));text-align:left}
-.book-card:hover{border-color:rgba(155,183,207,.24);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
-.volume-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.volume-dot{width:7px;height:7px;border-radius:50%;background:#8da7bd;box-shadow:0 0 0 4px rgba(141,167,189,.08)}
-.book-card:nth-child(2) .volume-dot{background:var(--teal);box-shadow:0 0 0 4px rgba(85,201,194,.08)}
-.book-card:nth-child(3) .volume-dot{background:var(--gold);box-shadow:0 0 0 4px rgba(212,155,56,.08)}
-.volume-label{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#93a7b8}
-.book-card h2{margin:0 0 7px;font-family:inherit;font-size:19px;line-height:1.25;font-weight:700;color:#f6f8fb}
-.book-subtitle{margin:0 0 13px;font-size:14px;line-height:1.4;font-weight:600;color:#c8d5df}
-.book-description{margin:0 0 22px;color:var(--muted);font-size:13.5px;line-height:1.58}
-.card-action{margin-top:auto}
-.book-button,.soon-button{width:100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:9px;font-size:13.5px;font-weight:700;letter-spacing:.01em;text-decoration:none}
-.book-button{border:1px solid rgba(197,216,232,.30);background:rgba(255,255,255,.035);color:#f6f8fb;transition:transform .16s ease,border-color .16s ease,background .16s ease}
-.book-button:hover{transform:translateY(-1px);border-color:rgba(197,216,232,.48);background:rgba(255,255,255,.06)}
-.book-button:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:3px}
-.book-button .arrow{font-size:15px;opacity:.8}
-.soon-button{border:1px solid rgba(212,155,56,.42);background:rgba(212,155,56,.06);color:#e7b85e;cursor:default}
-.series-store{margin:24px auto 0;max-width:520px}
-.series-store .book-button{border-color:rgba(85,201,194,.42);background:rgba(85,201,194,.07);color:#f6f8fb}
-.series-store .book-button:hover{border-color:rgba(85,201,194,.66);background:rgba(85,201,194,.11)}
-.series-note{margin:18px auto 0;max-width:780px;text-align:center;color:#8fa3b5;font-size:12.5px;line-height:1.55}
-.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-.footer.container{width:100%;max-width:none;margin:0;background:#05111c;color:#c7d5e3;padding-left:max(28px,calc((100% - 1180px)/2 + 28px));padding-right:max(28px,calc((100% - 1180px)/2 + 28px));border-top:1px solid rgba(149,180,207,.16)}
-.footer a{color:#d7e4f0}
-@media(max-width:900px){.hero-crop{aspect-ratio:1034/455}.details-panel{padding:26px 22px 28px}.book-grid{gap:14px}.book-card{padding:21px 18px 20px}.book-card h2{font-size:17px}.book-description{font-size:13px}}
-@media(max-width:760px){main{padding:16px 0 42px}.handbook-shell{width:min(100% - 18px,620px)}.hero-panel{border-radius:20px 20px 0 0}.hero-crop{aspect-ratio:1034/470}.details-panel{border-radius:0 0 20px 20px;padding:22px 16px 24px}.book-grid{grid-template-columns:1fr;gap:14px}.book-card{min-height:0}.series-store{max-width:none}.series-note{text-align:left;margin-top:18px}.footer.container{padding-left:20px;padding-right:20px}}
-</style>
+<link rel="stylesheet" href="frontiers/field-guide.css">
+<link rel="stylesheet" href="frontiers/mission-stack.css?v=authority">
+<link rel="stylesheet" href="frontiers/handbook-browser.css">
+<script src="frontiers/mission-stack.js?v=authority" defer></script>
 </head>
-<body>
+<body class="field-page handbook-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
 <div class="nav-links"><a href="business-journey.html">See AI at Work</a><details class="nav-dropdown"><summary>Explore <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="demo-lab.html">Demo Lab</a><a href="atlas-challenge.html">Atlas Challenge</a></div></details><details class="nav-dropdown"><summary>Trust <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="verification.html">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html">Evidence</a></div></details><details class="nav-dropdown group-active"><summary>Learn <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="atlas-book.html">Field Guide</a><a class="active" aria-current="page" href="ai-engineering-handbooks.html">AI Engineering Handbooks</a><a href="training.html">Training</a></div></details><details class="nav-dropdown nav-services"><summary>Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a></div></details><a class="nav-cta" href="founding-partners.html">Partner Program</a></div>
 <details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel"><a href="business-journey.html">See AI at Work</a><span class="mobile-menu-label">Explore</span><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="demo-lab.html">Demo Lab</a><a href="atlas-challenge.html">Atlas Challenge</a><span class="mobile-menu-label">Trust</span><a href="verification.html">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html">Evidence</a><span class="mobile-menu-label">Learn</span><a href="atlas-book.html">Field Guide</a><a class="active" aria-current="page" href="ai-engineering-handbooks.html">AI Engineering Handbooks</a><a href="training.html">Training</a><span class="mobile-menu-label">Services</span><a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a><a class="mobile-partner" href="founding-partners.html">Partner Program</a></div></details>
 </nav></header>
 <main>
-<h1 class="visually-hidden">AI Engineering Handbook Series</h1>
-<section class="handbook-shell" aria-label="AI Engineering Handbook Series">
-<div class="hero-panel">
-<div class="hero-crop">
-<img src="books/handbook-series-showcase.webp?v=20260826.31" width="1034" height="618" fetchpriority="high" loading="eager" decoding="async" alt="AI Engineering Handbook Series by Mahsa Keikha, PhD, showing three 3D book volumes">
-</div>
-</div>
-<div class="details-panel">
-<div class="book-grid">
-<article class="book-card">
-<div class="volume-row"><span class="volume-dot" aria-hidden="true"></span><span class="volume-label">Volume 1</span></div>
-<h2>AI Engineering Handbook</h2>
-<p class="book-subtitle">Foundations and Core AI Components</p>
-<p class="book-description">A practical foundation in AI engineering, covering core components, system concepts, architecture, and the engineering thinking behind modern AI systems.</p>
-<div class="card-action"><a class="book-button" href="https://a.co/d/0awLaJI1" target="_blank" rel="noopener">Buy Book 1 on Amazon <span class="arrow" aria-hidden="true">↗</span></a></div>
-</article>
-<article class="book-card">
-<div class="volume-row"><span class="volume-dot" aria-hidden="true"></span><span class="volume-label">Volume 2</span></div>
-<h2>AI Engineering Handbook</h2>
-<p class="book-subtitle">Agentic AI and Engineering Practice</p>
-<p class="book-description">A hands-on guide to building, orchestrating, evaluating, and operating agentic AI systems with engineering rigor and responsible design practices.</p>
-<div class="card-action"><a class="book-button" href="https://www.amazon.com/dp/B0HHQY9YJX" target="_blank" rel="noopener">Buy Book 2 on Amazon <span class="arrow" aria-hidden="true">↗</span></a></div>
-</article>
-<article class="book-card">
-<div class="volume-row"><span class="volume-dot" aria-hidden="true"></span><span class="volume-label">Volume 3</span></div>
-<h2>AI Engineering Handbook</h2>
-<p class="book-subtitle">Production AI and Multi-Agent Architecture</p>
-<p class="book-description">Production AI systems, specialized agents, multi-agent architecture, observability, governance, and advanced technical modernization.</p>
-<div class="card-action"><a class="book-button" href="https://a.co/d/0cOvZDEf" target="_blank" rel="noopener">Buy Book 3 on Amazon <span class="arrow" aria-hidden="true">↗</span></a></div>
-</article>
-</div>
-<div class="series-store"><a class="book-button" href="https://www.amazon.com/dp/B0HHQY9YJX?lv=shuf&amp;channelId=480&amp;plpRedirect=mhFallback" target="_blank" rel="noopener">View All 3 Kindle Books on Amazon <span class="arrow" aria-hidden="true">↗</span></a></div>
-<p class="series-note">The three volumes are designed as one continuous engineering path, from foundations to agentic systems and production-scale multi-agent architecture. The complete three-book series is also available together in Kindle format.</p>
-</div>
+<section class="field-feature handbook-hero" aria-labelledby="handbook-title">
+  <div class="field-shell">
+    <header class="handbook-head">
+      <div><p class="field-kicker">Three-volume series · Mahsa Keikha, PhD</p><h1 id="handbook-title">AI Engineering Handbooks</h1></div>
+      <p>Build from AI fundamentals to agentic workflows and production-scale multi-agent systems.</p>
+    </header>
+    <div class="mission-stack">
+      <div class="mission-stack-console">
+        <div class="mission-stack-selector" role="group" aria-label="Select a handbook volume" hidden>
+          <button type="button" aria-controls="handbook-volume-1" aria-pressed="false"><span>01</span> Foundations</button>
+          <button type="button" aria-controls="handbook-volume-2" aria-pressed="false"><span>02</span> Agentic systems</button>
+          <button type="button" aria-controls="handbook-volume-3" aria-pressed="false"><span>03</span> Production AI</button>
+        </div>
+        <div class="mission-stack-views" aria-live="polite">
+      <article id="handbook-volume-1" class="mission-stack-view handbook-volume" aria-labelledby="handbook-title-1">
+        <div class="handbook-cover handbook-cover-1"><img src="books/handbook-series-showcase.webp?v=20260826.31" alt="AI Engineering Handbook, Volume 1 cover" width="1034" height="618" decoding="async"></div>
+        <div class="mission-stack-readout">
+          <p class="field-kicker">Volume 1</p>
+          <h2 id="handbook-title-1">Foundations and Core AI Components</h2>
+          <p>Learn how core AI components fit together and how to reason about system architecture.</p>
+          <ul class="field-facts"><li>Fundamentals</li><li>Core AI components</li><li>System architecture</li></ul>
+          <div class="field-actions"><a class="field-primary" href="https://a.co/d/0awLaJI1" target="_blank" rel="noopener">Buy Volume 1 on Amazon</a></div>
+        </div>
+      </article>
+      <article id="handbook-volume-2" class="mission-stack-view handbook-volume" aria-labelledby="handbook-title-2">
+        <div class="handbook-cover handbook-cover-2"><img src="books/handbook-series-showcase.webp?v=20260826.31" alt="AI Engineering Handbook, Volume 2 cover" width="1034" height="618" decoding="async"></div>
+        <div class="mission-stack-readout">
+          <p class="field-kicker">Volume 2</p>
+          <h2 id="handbook-title-2">Agentic AI and Engineering Practice</h2>
+          <p>Build, orchestrate, evaluate, and operate agentic workflows.</p>
+          <ul class="field-facts"><li>Agentic AI</li><li>Orchestration</li><li>Evaluation and operations</li></ul>
+          <div class="field-actions"><a class="field-primary" href="https://www.amazon.com/dp/B0HHQY9YJX" target="_blank" rel="noopener">Buy Volume 2 on Amazon</a></div>
+        </div>
+      </article>
+      <article id="handbook-volume-3" class="mission-stack-view handbook-volume" aria-labelledby="handbook-title-3">
+        <div class="handbook-cover handbook-cover-3"><img src="books/handbook-series-showcase.webp?v=20260826.31" alt="AI Engineering Handbook, Volume 3 cover" width="1034" height="618" decoding="async"></div>
+        <div class="mission-stack-readout">
+          <p class="field-kicker">Volume 3</p>
+          <h2 id="handbook-title-3">Production AI and Multi-Agent Architecture</h2>
+          <p>Design production systems that coordinate specialists, expose system behavior, and enforce governance.</p>
+          <ul class="field-facts"><li>Production AI</li><li>Specialized agents</li><li>Multi-agent architecture</li></ul>
+          <div class="field-actions"><a class="field-primary" href="https://a.co/d/0cOvZDEf" target="_blank" rel="noopener">Buy Volume 3 on Amazon</a></div>
+        </div>
+      </article>
+        </div>
+      </div>
+    </div>
+    <div class="field-actions handbook-series-links">
+      <a href="https://www.amazon.com/dp/B0HHQY9YJX?lv=shuf&amp;channelId=480&amp;plpRedirect=mhFallback" target="_blank" rel="noopener">View the Kindle series</a>
+      <a href="atlas-book.html#guide-contents">Browse the Atlas Field Guide</a>
+      <a href="training.html#training-formats">Explore training</a>
+    </div>
+  </div>
 </section>
 </main>
 <footer class="footer container"><div><strong>Multi-Agent AI Atlas</strong><p>Created and maintained by Mahsa Keikha, PhD.</p></div><div><a href="atlas.html">Architecture Atlas</a> · <a href="training.html">Training</a> · <a href="about.html">About</a></div></footer>

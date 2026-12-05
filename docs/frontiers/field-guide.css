@@ -159,3 +159,26 @@
   .field-volume li a { grid-template-columns: minmax(0, 1fr) auto; }
   .field-volume li a span { grid-column: 1 / -1; }
 }
+
+.field-reading-paths {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  margin: 0 0 13px;
+}
+.field-reading-paths a {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  background: #102739;
+  border: 1px solid #355165;
+  border-radius: 5px;
+  color: #edf8ff;
+  text-decoration: none;
+}
+.field-reading-paths a:hover { border-color: #8ce8f2; background: #163b4d; }
+.field-reading-paths span { color: #efc77c; font-size: .72rem; }
+.field-reading-paths small { color: #abd3e4; font-size: .73rem; }
+@media (max-width: 620px) {
+  .field-reading-paths { grid-template-columns: minmax(0,1fr); }
+}
