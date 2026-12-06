@@ -121,6 +121,12 @@
     lead.elements.name.focus();
   });
   lead.addEventListener('reset', () => setInquiry(''));
+  const requested = new URLSearchParams(location.search).get('service');
+  const servicePageOptions = [
+    'Executive Briefing', 'Readiness Assessment', 'Architecture Sprint',
+    'Team Training', 'Governed Prototype Direction', 'Advisory'
+  ];
+  if (servicePageOptions.includes(requested)) setInquiry(requested);
   showService(0);
   root.hidden = false;
 })();

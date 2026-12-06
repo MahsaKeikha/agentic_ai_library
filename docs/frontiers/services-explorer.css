@@ -1,0 +1,61 @@
+.services-page { background: #071522; color: #e9f6ff; color-scheme: dark; }
+.services-shell { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.services-opening {
+  padding-block: clamp(22px,4vw,48px);
+  background: repeating-linear-gradient(90deg,transparent 0 55px,#86e2fa0d 55px 56px),
+    radial-gradient(ellipse at 76% 18%,#1b4359,transparent 66%),#081927;
+  border-bottom: 1px solid #3b5e73;
+}
+.services-opening-grid,.services-process-grid,.services-review {
+  display: grid;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+  align-items: center;
+  gap: clamp(12px,3vw,34px);
+}
+.services-page main :is(h1,h2,h3) { color: #edf8ff; font: 680 clamp(1.3rem,2.8vw,2.2rem)/1.12 system-ui,sans-serif !important; letter-spacing: -.035em; margin: 0 0 8px; }
+.services-page main h1 { font-size: clamp(2rem,4.3vw,3.8rem) !important; max-width: 13ch; }
+.services-page main p { margin: 0 0 10px; color: #c1dae7; line-height: 1.5; }
+.services-page main .services-kicker { color: #8ce8f2; font: 650 .75rem/1.35 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px; }
+.services-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.services-button { min-height: 38px; display: inline-flex; align-items: center; padding: 5px 9px; color: #bbecf6; border: 1px solid #537c91; border-radius: 4px; font: 650 .82rem/1.35 system-ui,sans-serif; text-decoration: none; }
+.services-button:hover { background: #1b4155; }
+.services-primary { background: #8ce8f2; border-color: #8ce8f2; color: #071522; }
+.services-primary:hover { background: #b5f6ff; }
+.services-explorer .mission-stack-console:has(.mission-stack-selector:not([hidden])) { grid-template-columns: minmax(125px,.33fr) minmax(0,1fr); }
+.services-page .mission-stack-selector { padding: 5px; gap: 4px; }
+.services-page .mission-stack-selector button { min-height: 40px; font-size: .8rem; }
+.services-explorer .mission-stack-view img { height: clamp(125px,15vw,190px); }
+.services-page .mission-stack h2 { font-size: clamp(1.12rem,2.2vw,1.55rem) !important; }
+.services-explorer .mission-stack-view p,.services-stage-console .mission-stack-view p { font-size: .87rem; }
+.services-explorer ul {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px 10px;
+  padding-inline-start: 16px;
+  margin: 5px 0 10px;
+  color: #bad2e2;
+  font-size: .8rem;
+}
+.services-region { padding-block: clamp(19px,3vw,35px); border-bottom: 1px solid #2d4b60; scroll-margin-top: 100px; }
+.services-section-head { margin-bottom: 10px; }
+.services-process-grid { align-items: stretch; }
+.services-process-grid figure { margin: 0; overflow: hidden; border: 1px solid #365a71; border-radius: 6px; min-height: 140px; position: relative; }
+.services-process-grid img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.services-stage-console .mission-stack-selector { grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid #365a71; border-radius: 6px 6px 0 0; }
+.services-stage-console .mission-stack-selector button { justify-content: center; padding-inline: 4px; }
+.services-stage-console .mission-stack-view { padding: 10px; border: 1px solid #365a71; border-radius: 0 0 6px 6px; }
+.services-stage-console .mission-stack-view h3 { font-size: 1.1rem !important; }
+.services-stage-console .mission-stack-view strong { color: #8ce8f2; margin-right: 5px; }
+.services-review { align-items: start; }
+.services-disclosures details { padding: 8px 10px; margin-bottom: 4px; border: 1px solid #365a71; border-radius: 5px; background: #0d2435; }
+.services-disclosures summary { cursor: pointer; font-weight: 650; }
+.services-page .services-disclosures p { font-size: .86rem; margin: 6px 0 0; }
+.services-contact { padding-block: 22px; background: #0d2435; }
+.services-page .footer :is(p,a) { color: #bdeaf3; }
+.services-page :focus-visible { outline: 2px solid #a0ecf4; outline-offset: 2px; }
+.services-page [hidden] { display: none; }
+@media (max-width: 720px) {
+  .services-opening-grid,.services-process-grid,.services-review { grid-template-columns: minmax(0,1fr); }
+  .services-explorer .mission-stack-console:has(.mission-stack-selector:not([hidden])) { grid-template-columns: minmax(0,1fr); }
+  .services-explorer .mission-stack-selector { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
