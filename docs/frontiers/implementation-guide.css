@@ -1,0 +1,127 @@
+.implementation-hero {
+  padding-block: clamp(22px, 4vw, 47px);
+  border-bottom: 1px solid #315468;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 55px, #67e8f90c 55px 56px),
+    radial-gradient(ellipse at 75% 18%, #183b50, transparent 68%), #081825;
+}
+.implementation-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+.implementation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(15px, 4vw, 48px);
+  align-items: center;
+}
+.implementation-kicker {
+  margin: 0 0 6px;
+  color: #8ce8f2;
+  font: 650 .75rem/1.35 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.guide-mission .implementation-hero h1 {
+  color: #edf8ff;
+  font: 680 clamp(2rem, 4.2vw, 3.6rem)/1.08 system-ui, sans-serif !important;
+  letter-spacing: -.05em;
+  margin: 0 0 10px;
+  max-width: 13ch;
+}
+.implementation-hero p:not(.implementation-kicker) {
+  color: #c4d9e6;
+  font-size: .98rem;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  max-width: 49ch;
+}
+.implementation-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.implementation-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 11px;
+  color: #bdeaf6;
+  border: 1px solid #527a8f;
+  border-radius: 5px;
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.implementation-actions a:hover { background: #17394c; }
+.implementation-actions .implementation-primary { background: #8ce8f2; color: #071522; border-color: #8ce8f2; }
+.implementation-actions .implementation-primary:hover { background: #b3f5ff; }
+.implementation-scene { margin: 0; overflow: hidden; border: 1px solid #45687c; border-radius: 8px; }
+.implementation-scene img { display: block; width: 100%; height: clamp(145px, 22vw, 290px); object-fit: cover; }
+.implementation-paths { background: #0c1f2d; border-bottom: 1px solid #315468; padding-block: 12px; }
+.implementation-paths .implementation-shell { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.implementation-paths .implementation-shell > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-content: start;
+  padding: 8px 10px;
+  border-inline-start: 2px solid #497d94;
+  background: #10283a;
+}
+.implementation-paths .implementation-kicker { width: 100%; margin: 0; }
+.implementation-paths a { color: #d0eff8; font-size: .85rem; text-underline-offset: 3px; }
+.implementation-paths a:hover { color: #92edff; }
+.implementation-actions a:focus-visible,
+.implementation-paths a:focus-visible { outline: 2px solid #95ecf6; outline-offset: 3px; }
+#guide-contents { scroll-margin-top: 96px; }
+@media (max-width: 670px) {
+  .implementation-grid { grid-template-columns: minmax(0,1fr); }
+  .implementation-paths .implementation-shell { grid-template-columns: minmax(0,1fr); }
+}
+
+.guide-mission .guide-shell { padding-top: clamp(16px, 3vw, 32px); }
+.guide-mission .guide-section {
+  scroll-margin-top: 112px;
+  padding-bottom: clamp(18px, 3vw, 30px);
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+.guide-mission .guide-section h2 {
+  font-size: clamp(1.3rem, 2.65vw, 2rem) !important;
+  margin-block: 5px 10px;
+}
+.guide-mission .atlas-exhibit {
+  margin-block: 12px 17px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.guide-mission .atlas-exhibit .ex-head { padding: 8px 12px; gap: 6px; flex-direction: row; align-items: center; }
+.guide-mission .atlas-exhibit .ex-head strong { font-size: .95rem; }
+.guide-mission .atlas-exhibit .ex-mode { font-size: .65rem; padding: 3px 5px; white-space: normal; }
+.guide-mission .atlas-exhibit .ex-stage {
+  display: grid;
+  grid-template-columns: minmax(110px, .38fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+}
+.implementation-chapter-art {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 17vw, 210px);
+  object-fit: cover;
+  border: 1px solid #315468;
+  border-radius: 5px;
+}
+.guide-mission .atlas-exhibit .ex-stage svg { max-height: 226px; min-height: 0; }
+.guide-mission .atlas-exhibit :is(.ex-tabs,.ex-readout,.ex-controls) { padding: 8px 10px; }
+.guide-mission .guide-toc { padding: 12px; }
+.guide-mission .guide-toc a { padding: 6px 8px; }
+.guide-mission #glossary .ex-disclosure { padding: 6px 9px; margin: 0; }
+.guide-mission .guide-cta {
+  background: linear-gradient(90deg,#071522f7,#0b2235c9), url("client-mission-operations.webp") center / cover;
+  padding-block: clamp(20px, 4vw, 38px);
+}
+@media (max-width: 950px) {
+  .implementation-toc-links { max-height: 170px; overflow: auto; }
+}
+@media (max-width: 670px) {
+  .guide-mission .atlas-exhibit .ex-stage { grid-template-columns: minmax(0, 1fr); }
+  .implementation-chapter-art { height: 95px; }
+}
