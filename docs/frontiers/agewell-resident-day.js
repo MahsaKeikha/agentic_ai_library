@@ -130,9 +130,14 @@
   }));
 
   const inquiry = get('agewell-inquiry-form');
-  get('resident-pilot-link').addEventListener('click', () => {
+  function selectPilot() {
     inquiry.elements.engagement.value = 'Design a pilot';
     inquiry.elements.engagement.dispatchEvent(new Event('change'));
+  }
+
+  get('hero-pilot-link').addEventListener('click', selectPilot);
+  get('resident-pilot-link').addEventListener('click', () => {
+    selectPilot();
     if (state.hours.length) {
       const totals = readout(state.hours.length - 1);
       inquiry.dispatchEvent(new CustomEvent('agewell:attach-shift', {
