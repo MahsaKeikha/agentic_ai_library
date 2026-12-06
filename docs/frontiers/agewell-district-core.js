@@ -12,6 +12,19 @@
   });
 
   const scenarios = Object.freeze({
+    mixed: {
+      name: 'Independent and assisted living shift',
+      demand: [
+        [['independent', 'comfort'], ['assisted', 'meal']],
+        [['independent', 'outing'], ['assisted', 'check-in']],
+        [['assisted', 'visit'], ['independent', 'meal']],
+        [['independent', 'reminder'], ['assisted', 'review']],
+        [['independent', 'outing'], ['assisted', 'comfort']],
+        [['independent', 'check-in'], ['assisted', 'visit'], ['independent', 'meal']],
+        [['independent', 'review'], ['assisted', 'outing']],
+        [['assisted', 'meal'], ['independent', 'comfort']]
+      ]
+    },
     ordinary: {
       name: 'A day in the district',
       demand: [['comfort', 'outing'], ['check-in', 'outing'], ['visit'], ['comfort', 'review'], ['outing'], ['outing', 'check-in'], ['visit'], ['comfort']]
@@ -27,6 +40,8 @@
   });
 
   const services = {
+    meal: {name: 'Meal delivery request', zone: 'home', goal: true},
+    reminder: {name: 'Opt-in activity reminder', zone: 'home'},
     comfort: {name: 'Room comfort request', zone: 'home', goal: true},
     'check-in': {name: 'Optional check-in', zone: 'home'},
     outing: {name: 'Resident-chosen outing', zone: 'mobility', goal: true},
@@ -48,7 +63,14 @@
     };
     const requests = [
       ...state.pending,
-      ...scenarios[state.scenario].demand[hour].map((type, i) => ({id: hour + '-' + i, type, arrival: hour}))
+      ...scenarios[state.scenario].demand[hour].map((entry, i) => {
+        const request = {id: hour + '-' + i, arrival: hour};
+        if (Array.isArray(entry)) {
+          const [resident, type] = entry;
+          return {...request, resident, type};
+        }
+        return {...request, type: entry};
+      })
     ];
     const pending = [];
     const events = [];
@@ -56,6 +78,7 @@
     let reviews = Number(policy.reviewer);
     let shuttle = Number(policy.shuttle);
     let sensors = 0;
+    let meals = 1;
 
     function record(request, status, reason, route) {
       events.push({...request, service: services[request.type].name, zone: services[request.type].zone, status, reason, route: route || null});
@@ -70,8 +93,20 @@
     });
 
     for (const request of requests) {
-      if (request.type === 'check-in') {
-        if (!policy.consent) {
+      const consent = policy.consent && policy.residentConsent?.[request.resident] !== false;
+      if (request.type === 'meal') {
+        if (meals > 0) {
+          meals--;
+          record(request, 'Completed', 'Scheduled one delivery slot for a resident-requested meal. No dietary or clinical decision was made.');
+        } else {
+          record(request, 'Queued', 'Waiting for the next meal delivery slot.');
+        }
+      } else if (request.type === 'reminder') {
+        record(request, consent ? 'Completed' : 'Declined', consent
+          ? 'Scheduled a resident-approved activity reminder using the requested time.'
+          : 'Optional reminders are disabled for this resident.');
+      } else if (request.type === 'check-in') {
+        if (!consent) {
           record(request, 'Declined', 'Optional check-in was withdrawn. No optional signal was used.');
         } else if (escorts > 0) {
           escorts--;
@@ -80,7 +115,7 @@
           record(request, 'Queued', 'Waiting for an available human support slot.');
         }
       } else if (request.type === 'comfort') {
-        if (policy.consent && policy.data === 'minimal') {
+        if (consent && policy.data === 'minimal') {
           sensors++;
           record(request, 'Completed', 'Used one room-level reading for the requested reversible preset.');
         } else if (escorts > 0) {
@@ -98,10 +133,10 @@
         }
       } else if (!policy.lift && shuttle === 0) {
         record(request, 'Queued', 'No verified step-free option is available this hour.');
-      } else if (request.type === 'visit' && escorts === 0) {
+      } else if ((request.type === 'visit' || request.resident === 'assisted') && escorts === 0) {
         record(request, 'Queued', 'Accessible transport is available, but the requested escort is unavailable.');
       } else {
-        if (request.type === 'visit') escorts--;
+        if (request.type === 'visit' || request.resident === 'assisted') escorts--;
         const route = policy.lift ? 'Step-free lift connection' : 'Accessible shuttle';
         if (!policy.lift) shuttle--;
         record(request, 'Completed', 'Allocated a verified step-free connection.', route);

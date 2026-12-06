@@ -24,16 +24,18 @@
 <link rel="stylesheet" href="frontiers/worlds.css?v=2">
 <link rel="stylesheet" href="frontiers/agewell-controls.css?v=1">
 <script src="lead-config.js" defer></script>
-<script src="frontiers/agewell-controls.js?v=3" defer></script>
+<script src="frontiers/agewell-controls.js?v=resident-shift" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-engineering.css?v=1">
 <script src="frontiers/agewell-engineering.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-district.css?v=1">
-<script src="frontiers/agewell-district-core.js?v=1" defer></script>
-<script src="frontiers/agewell-district.js?v=2" defer></script>
+<script src="frontiers/agewell-district-core.js?v=resident-shift" defer></script>
+<script src="frontiers/agewell-district.js?v=resident-shift" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-operations.css?v=1">
 <script src="frontiers/agewell-operations.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-inspectors.css?v=1">
 <script src="frontiers/agewell-inspectors.js?v=1" defer></script>
+<link rel="stylesheet" href="frontiers/agewell-resident-day.css">
+<script src="frontiers/agewell-resident-day.js" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -50,10 +52,10 @@
   <div class="container frontier-hero-content">
     <div>
       <p class="frontier-label">AGEWELL CITY / THE FUTURE OF LONGER LIVES</p>
-      <h1 id="frontier-title">Imagine a city built for a century of living.</h1>
-      <p class="frontier-lede">Walk through adaptive homes, accessible transit, care networks, and civic spaces built to help people stay independent at every age.</p>
+      <h1 id="frontier-title">Run a day in AgeWell City.</h1>
+      <p class="frontier-lede">Follow two synthetic residents through a shared district. Coordinate home comfort, meals, accessible trips, and staff support as conditions change.</p>
       <div class="frontier-actions">
-        <a class="frontier-primary" href="#agewell-lab">Operate the assisted living lab <span aria-hidden="true">↓</span></a>
+        <a class="frontier-primary" href="#resident-day">Run the resident shift <span aria-hidden="true">↓</span></a>
         <a href="#agewell-inquiry">Discuss a pilot or role <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -61,6 +63,7 @@
   </div>
 </section>
 <nav id="agewell-chapters" class="frontier-world-nav" aria-label="Explore this world"><div class="container">
+  <a href="#resident-day">Resident shift</a>
   <a href="#agewell-lab">Control lab</a>
   <a href="#future-horizons">Future horizons</a>
   <a href="#agewell-origin">Connected Care</a>
@@ -71,6 +74,61 @@
   <a href="#aw-real">Pilot</a>
   <a href="#agewell-inquiry">Inquiry</a>
 </div></nav>
+
+<section class="resident-day container" id="resident-day" aria-labelledby="resident-day-title">
+  <div class="resident-day-heading">
+    <div><p class="frontier-label">AgeWell City operations</p><h2 id="resident-day-title">One district. Two ways to live.</h2></div>
+    <p>Run an eight-hour synthetic shift. Change consent, staffing, or transport and see which services continue, wait, or need a person.</p>
+  </div>
+  <div class="resident-day-toolbar" hidden>
+    <button id="resident-play" type="button">Run the shift</button>
+    <button id="resident-step" type="button">Advance one hour</button>
+    <button id="resident-reset" type="button">Reset</button>
+    <p id="resident-clock" role="status">08:00 · Ready</p>
+  </div>
+  <div class="resident-day-grid">
+    <div>
+      <figure class="resident-day-map">
+        <img src="frontiers/agewell-district-twin.webp" alt="AgeWell district with residences, a care campus, green spaces, and accessible transit" width="1440" height="810" loading="lazy">
+        <div class="resident-map-controls" role="group" aria-label="Filter shift by service area" hidden>
+          <button type="button" data-resident-zone="home" aria-pressed="false">Homes &amp; deliveries <strong>0</strong></button>
+          <button type="button" data-resident-zone="mobility" aria-pressed="false">Accessible mobility <strong>0</strong></button>
+          <button type="button" data-resident-zone="care" aria-pressed="false">Qualified review <strong>0</strong></button>
+        </div>
+      </figure>
+      <div class="resident-hour-list" id="resident-hours" role="group" aria-label="Replay a simulated hour" hidden></div>
+    </div>
+    <form id="resident-policy" aria-label="Shift controls" hidden>
+      <fieldset><legend>Resident choices</legend>
+        <label><input type="checkbox" name="independent" checked> Independent resident permits optional services</label>
+        <label><input type="checkbox" name="assisted" checked> Assisted resident permits optional services</label>
+      </fieldset>
+      <fieldset><legend>District capacity</legend>
+        <label>Staff support slots per hour <output id="resident-staff-output">2</output><input name="staff" type="range" min="0" max="4" value="2"></label>
+        <label><input type="checkbox" name="lift" checked> Step-free lift available</label>
+        <label><input type="checkbox" name="shuttle" checked> Accessible shuttle available</label>
+        <label><input type="checkbox" name="reviewer" checked> Qualified reviewer available</label>
+      </fieldset>
+      <p>Optional services include room sensing, reminders, and check-ins. Changes apply from the next simulated hour.</p>
+    </form>
+  </div>
+  <div class="resident-results" hidden>
+    <dl class="resident-metrics" aria-label="Shift totals through the selected hour">
+      <div><dt>Services completed</dt><dd id="resident-completed">0</dd></div>
+      <div><dt>Waiting at hour end</dt><dd id="resident-waiting">0</dd></div>
+      <div><dt>Handed to human review</dt><dd id="resident-review">0</dd></div>
+      <div><dt>Room readings used</dt><dd id="resident-sensors">0</dd></div>
+    </dl>
+    <div class="resident-log-head"><h3>Decisions this hour</h3><label>Resident <select id="resident-filter"><option value="">Both residents</option><option value="independent">Independent living</option><option value="assisted">Assisted living</option></select></label></div>
+    <div id="resident-decisions"><p>Run the shift or advance one hour to inspect decisions.</p></div>
+    <div class="resident-pilot">
+      <div><h3>Bring an AgeWell workflow to your organization</h3><p>Use this synthetic shift to start a conversation about a scoped pilot, or discuss an engineering role.</p></div>
+      <a id="resident-pilot-link" href="#agewell-inquiry">Discuss a pilot</a>
+      <a id="resident-hire-link" href="#agewell-inquiry">Discuss an engineering role</a>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to run the resident shift. <a href="#aw-real">Explore the pilot design</a>.</p></noscript>
+</section>
 
 <section id="agewell-lab" class="agewell-engineering container" aria-labelledby="agewell-lab-title">
   <header>
@@ -389,7 +447,7 @@
         <fieldset><legend>Configure the operating conditions</legend>
           <label>Staff support slots per simulated hour <output id="aw-env-staff">2</output><input type="range" name="staff" min="0" max="4" value="2"></label>
           <label><input type="checkbox" name="shuttle" checked> Accessible shuttle backup</label>
-          <label><input type="checkbox" name="consent" checked> Resident permits optional sensing and check-ins</label>
+          <label><input type="checkbox" name="consent" checked> Resident permits optional services</label>
         </fieldset>
       </form>
       <div class="aw-ops-card">
