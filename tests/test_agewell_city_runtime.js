@@ -58,3 +58,16 @@ const oldest = district.step(districtHeat, {staff: 1, data: 'manual', priority: 
 const goalFirst = district.step(districtHeat, {staff: 1, data: 'manual', priority: 'independence'});
 strict.ok(goalFirst.hours[1].goals > oldest.hours[1].goals, 'queue policy changes allocation under scarcity');
 console.log('AGEWELL district policy and capacity tests passed.');
+
+const homeTrip = {resident: 'assisted', type: 'outing'};
+const waitingTrip = district.step(district.create('mixed'), {staff: 0}, homeTrip);
+strict.equal(waitingTrip.pending.find(event => event.source === 'home').type, 'outing');
+const recoveredTrip = district.step(waitingTrip, {staff: 2, lift: false, shuttle: true});
+const tripEvent = recoveredTrip.hours[1].events.find(event => event.source === 'home');
+strict.equal(tripEvent.status, 'Completed');
+strict.equal(tripEvent.route, 'Accessible shuttle');
+strict.match(tripEvent.reason, /staff escort/);
+const privateHome = district.step(district.create('mixed'), {residentConsent: {independent: false}},
+  {resident: 'independent', type: 'comfort'});
+strict.equal(privateHome.hours[0].sensors, 0);
+strict.match(privateHome.hours[0].events.find(event => event.source === 'home').reason, /manual support/);

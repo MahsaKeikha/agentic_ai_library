@@ -3,6 +3,13 @@
   const root = document.getElementById('resident-day');
   const get = id => document.getElementById(id);
   const form = get('resident-policy');
+  const homeForm = get('resident-home-request');
+  const agents = {
+    comfort: 'Home controls agent',
+    meal: 'District meal dispatch agent',
+    outing: 'Accessible mobility agent',
+    'check-in': 'Staff coordination agent'
+  };
   const play = get('resident-play');
   const step = get('resident-step');
   const filter = get('resident-filter');
@@ -56,6 +63,32 @@
     };
   }
 
+  function renderHome(hour) {
+    const trace = get('resident-home-trace');
+    const status = get('resident-home-status');
+    const event = hour?.events.filter(item => item.source === 'home').at(-1);
+    trace.replaceChildren();
+    if (!event) {
+      status.textContent = hour
+        ? 'This hour contains scheduled district activity. Choose a home action to dispatch a request.'
+        : 'Each request advances one hour and shares capacity with scheduled district services.';
+      return;
+    }
+    status.textContent = `${event.status} · ${event.service} · ${residentNames[event.resident]}`;
+    const stages = [
+      ['Resident request', event.service],
+      ['District coordinator', `Apply resident permissions and route to ${agents[event.type].toLowerCase()}.`],
+      [agents[event.type], event.reason + (event.route ? ` Route: ${event.route}.` : '')]
+    ];
+    for (const [title, description] of stages) {
+      const item = document.createElement('li');
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      item.append(heading, description);
+      trace.append(item);
+    }
+  }
+
   function render() {
     const hour = state.hours[activeHour];
     const complete = state.hours.length === model.HOURS;
@@ -66,6 +99,8 @@
     play.textContent = timer ? 'Pause shift' : state.hours.length ? 'Resume shift' : 'Run the shift';
     play.disabled = complete;
     step.disabled = complete || Boolean(timer);
+    homeForm.querySelectorAll('button').forEach(button => { button.disabled = complete; });
+    renderHome(hour);
     hourButtons.forEach((button, index) => {
       button.disabled = !state.hours[index];
       button.setAttribute('aria-pressed', String(index === activeHour));
@@ -98,8 +133,8 @@
     });
   }
 
-  function advance() {
-    state = model.step(state, policy());
+  function advance(homeRequest) {
+    state = model.step(state, policy(), homeRequest);
     activeHour = state.hours.length - 1;
     if (state.hours.length === model.HOURS) pause();
     render();
@@ -110,7 +145,21 @@
     else timer = setInterval(advance, 650);
     render();
   });
-  step.addEventListener('click', advance);
+  step.addEventListener('click', () => advance());
+  homeForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!event.submitter || state.hours.length === model.HOURS) return;
+    pause();
+    activeZone = '';
+    filter.value = '';
+    advance({resident: homeForm.elements.resident.value, type: event.submitter.value});
+  });
+  function renderProfile() {
+    get('resident-home-profile').textContent = homeForm.elements.resident.value === 'assisted'
+      ? 'Trips need a step-free route and an available staff escort.'
+      : 'The resident chooses their own trips and can request staff support.';
+  }
+  homeForm.elements.resident.addEventListener('change', renderProfile);
   get('resident-reset').addEventListener('click', () => {
     pause();
     state = model.create('mixed');
@@ -118,6 +167,8 @@
     activeZone = '';
     filter.value = '';
     form.reset();
+    homeForm.reset();
+    renderProfile();
     get('resident-staff-output').textContent = form.elements.staff.value;
     render();
   });
