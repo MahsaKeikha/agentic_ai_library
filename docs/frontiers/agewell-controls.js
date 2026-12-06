@@ -218,6 +218,11 @@
     context.textContent = 'No simulation result attached.';
   }
   clearContext.addEventListener('click', clearSelectedExercise);
+  form.addEventListener('agewell:attach-shift', event => {
+    selectedExercise = event.detail;
+    clearContext.disabled = false;
+    context.textContent = 'Attached synthetic shift: ' + selectedExercise;
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !form.reportValidity()) return;

@@ -14,7 +14,7 @@
   const zones = {home: 'Adaptive homes', mobility: 'Accessible mobility', care: 'Human review'};
   lab.innerHTML = `
     <div class="district-toolbar">
-      <label>District scenario <select id="district-scenario">${Object.entries(model.scenarios).map(([key, scenario]) =>
+      <label>District scenario <select id="district-scenario">${Object.entries(model.scenarios).filter(([key]) => key !== 'mixed').map(([key, scenario]) =>
         `<option value="${key}">${scenario.name}</option>`).join('')}</select></label>
       <div class="district-actions">
         <button type="button" id="district-play">Run day</button>
