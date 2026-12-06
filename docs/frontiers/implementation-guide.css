@@ -125,3 +125,53 @@
   .guide-mission .atlas-exhibit .ex-stage { grid-template-columns: minmax(0, 1fr); }
   .implementation-chapter-art { height: 95px; }
 }
+
+.implementation-case {
+  background: #0c2334;
+  border: 1px solid #45687c;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.implementation-case .implementation-scene { border: 0; border-radius: 0; }
+.implementation-case .implementation-scene img { height: clamp(95px, 12vw, 160px); }
+.implementation-case-options {
+  border: 0;
+  margin: 8px 10px 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.implementation-case-options legend { color: #c5deea; font-size: .76rem; margin-bottom: 4px; }
+.implementation-case-options label { display: inline-flex; align-items: center; gap: 5px; background: #132e40; border: 1px solid #477087; border-radius: 4px; padding: 5px; font-size: .8rem; cursor: pointer; }
+.implementation-case-options label:has(input:checked) { border-color: #8ce8f2; background: #204858; }
+.implementation-case-options input { accent-color: #8ce8f2; margin: 0; }
+.implementation-case-result {
+  margin: 8px 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 7px;
+  background: #112d3e;
+  border-inline-start: 3px solid #8ce8f2;
+}
+.implementation-case-result[data-state=escalate] { border-color: #efbb79; }
+.implementation-case-result[data-state=approved] { border-color: #73e1ae; }
+.implementation-case-result output { flex: 1 1 200px; font-size: .86rem; }
+.implementation-case-result button {
+  min-height: 34px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid #7cbacb;
+  background: #183a4f;
+  color: #edfbff;
+  cursor: pointer;
+}
+.implementation-case-result button:disabled { opacity: .55; cursor: default; }
+.implementation-case-link { display: inline-block; margin: 0 10px 8px; color: #bdeaf6; font-size: .8rem; }
+.implementation-case [hidden] { display: none; }
+.implementation-reference { border: 1px solid #35566c; background: #0d2435; border-radius: 6px; padding: 7px 10px; }
+.implementation-reference > summary { cursor: pointer; color: #bdeaf6; font-weight: 650; }
+.implementation-reference[open] > summary { margin-bottom: 8px; }
