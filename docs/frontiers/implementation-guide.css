@@ -175,3 +175,45 @@
 .implementation-reference { border: 1px solid #35566c; background: #0d2435; border-radius: 6px; padding: 7px 10px; }
 .implementation-reference > summary { cursor: pointer; color: #bdeaf6; font-weight: 650; }
 .implementation-reference[open] > summary { margin-bottom: 8px; }
+
+.guide-toc-group { margin-bottom: 8px; }
+.guide-toc-group > span {
+  display: block;
+  color: #8ce8f2;
+  font: 650 .68rem/1.35 system-ui,sans-serif;
+  letter-spacing: .04em;
+  margin: 5px 0 2px 8px;
+}
+.guide-toc-group[hidden],.refund-architecture [hidden] { display: none; }
+.refund-architecture { margin-block: 10px 14px; }
+.refund-architecture > p { max-width: 65ch; }
+.refund-case-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  background: #102b3b;
+  border-inline-start: 3px solid #8ce8f2;
+  padding: 7px 9px;
+  margin-bottom: 9px;
+  font-size: .84rem;
+}
+.refund-case-status strong { color: #8ce8f2; }
+.refund-case-status a,.refund-next a { color: #bdeef6; text-underline-offset: 3px; }
+.refund-step-list { display: grid; gap: 4px; }
+.refund-step-list details {
+  background: #0e2233;
+  border: 1px solid #35566c;
+  border-radius: 5px;
+}
+.refund-step-list details[open] { border-color: #5f9eaf; }
+.refund-step-list summary { cursor: pointer; padding: 8px 10px; font-weight: 650; }
+.refund-step-list summary span { color: #8ce8f2; font: 650 .72rem ui-monospace,monospace; margin-inline: 5px 8px; }
+.refund-step-copy { padding: 0 11px 9px; }
+.guide-mission .refund-step-copy p { margin: 0 0 5px; font-size: .86rem; }
+.refund-step-copy dl { display: flex; flex-wrap: wrap; gap: 2px 7px; margin-block: 4px; font-size: .82rem; }
+.refund-step-copy dt { color: #8ce8f2; }
+.refund-step-copy dd { margin: 0; }
+.guide-mission .refund-step-copy .refund-step-state { color: #efbe7f; margin: 0; }
+.guide-mission .refund-step-copy .refund-step-state[data-passed=true] { color: #93e7ba; }
+.refund-next { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 9px; font-size: .83rem; }
