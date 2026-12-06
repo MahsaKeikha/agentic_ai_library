@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="frontiers/worlds.css?v=2">
 <link rel="stylesheet" href="frontiers/agewell-controls.css?v=1">
 <script src="lead-config.js" defer></script>
-<script src="frontiers/agewell-controls.js?v=resident-shift" defer></script>
+<script src="frontiers/agewell-controls.js?v=project-engagement" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-engineering.css?v=1">
 <script src="frontiers/agewell-engineering.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-district.css?v=1">
@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="frontiers/agewell-inspectors.css?v=1">
 <script src="frontiers/agewell-inspectors.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-resident-day.css">
-<script src="frontiers/agewell-resident-day.js" defer></script>
+<script src="frontiers/agewell-resident-day.js?v=project-engagement" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -56,7 +56,7 @@
       <p class="frontier-lede">Follow two synthetic residents through a shared district. Coordinate home comfort, meals, accessible trips, and staff support as conditions change.</p>
       <div class="frontier-actions">
         <a class="frontier-primary" href="#resident-day">Run the resident shift <span aria-hidden="true">↓</span></a>
-        <a href="#agewell-inquiry">Discuss a pilot or role <span aria-hidden="true">↗</span></a>
+        <a href="#agewell-inquiry">Discuss a project <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <small class="frontier-art-label">Illustrative future district</small>
@@ -122,9 +122,9 @@
     <div class="resident-log-head"><h3>Decisions this hour</h3><label>Resident <select id="resident-filter"><option value="">Both residents</option><option value="independent">Independent living</option><option value="assisted">Assisted living</option></select></label></div>
     <div id="resident-decisions"><p>Run the shift or advance one hour to inspect decisions.</p></div>
     <div class="resident-pilot">
-      <div><h3>Bring an AgeWell workflow to your organization</h3><p>Use this synthetic shift to start a conversation about a scoped pilot, or discuss an engineering role.</p></div>
+      <div><h3>Bring an AgeWell workflow to your organization</h3><p>Work with Mahsa Keikha to design a focused pilot or contract with Multi-Agent AI Atlas to build a solution for your organization.</p></div>
       <a id="resident-pilot-link" href="#agewell-inquiry">Discuss a pilot</a>
-      <a id="resident-hire-link" href="#agewell-inquiry">Discuss an engineering role</a>
+      <a id="resident-project-link" href="#agewell-inquiry">Contract a project</a>
     </div>
   </div>
   <noscript><p>Enable JavaScript to run the resident shift. <a href="#aw-real">Explore the pilot design</a>.</p></noscript>
@@ -477,8 +477,8 @@
 <section id="agewell-inquiry" class="agewell-engineering container" aria-labelledby="agewell-inquiry-title">
   <header>
     <p class="frontier-label">Work with Mahsa Keikha</p>
-    <h2 id="agewell-inquiry-title">Bring a workflow, research question, or role.</h2>
-    <p>Share the outcome you want to achieve in assisted living, accessibility, or agentic AI engineering.</p>
+    <h2 id="agewell-inquiry-title">Tell us what you want to build.</h2>
+    <p>Share the outcome you want to achieve. Mahsa Keikha, founder of Multi-Agent AI Atlas, leads project design and delivery for client organizations.</p>
     <p><a href="book.html">Book a discovery call ↗</a></p>
   </header>
   <form id="agewell-inquiry-form" class="agewell-inquiry-form">
@@ -490,7 +490,7 @@
         <select name="engagement" required>
           <option value="">Select an engagement</option>
           <option>Design a pilot</option>
-          <option>Hire for a role</option>
+          <option>Contract a project</option>
           <option>Research collaboration</option>
           <option>Speaking or advisory</option>
         </select>

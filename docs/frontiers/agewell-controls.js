@@ -204,7 +204,7 @@
   const briefLabel = document.getElementById('agewell-brief-label');
   const prompts = {
     'Design a pilot': 'Which workflow should the pilot start with?',
-    'Hire for a role': 'What role and outcomes are you hiring for?',
+    'Contract a project': 'What would you like us to design or build, and what outcome should the project deliver?',
     'Research collaboration': 'What research question would we explore together?',
     'Speaking or advisory': 'What audience, decision, or project needs support?'
   };

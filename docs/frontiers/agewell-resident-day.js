@@ -140,8 +140,8 @@
       }));
     }
   });
-  get('resident-hire-link').addEventListener('click', () => {
-    inquiry.elements.engagement.value = 'Hire for a role';
+  get('resident-project-link').addEventListener('click', () => {
+    inquiry.elements.engagement.value = 'Contract a project';
     inquiry.elements.engagement.dispatchEvent(new Event('change'));
   });
   root.querySelectorAll('[hidden]').forEach(element => { element.hidden = false; });
