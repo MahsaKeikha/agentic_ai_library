@@ -54,7 +54,7 @@
     return {scenario, hours: [], pending: []};
   }
 
-  function step(state, input = defaults) {
+  function step(state, input = defaults, homeRequest) {
     const hour = state.hours.length;
     if (hour >= HOURS) return state;
     const policy = {
@@ -72,6 +72,13 @@
         return {...request, type: entry};
       })
     ];
+    if (state.scenario === 'mixed' && homeRequest) {
+      const {resident, type} = homeRequest;
+      if (!['independent', 'assisted'].includes(resident) || !['comfort', 'meal', 'outing', 'check-in'].includes(type)) {
+        throw new RangeError('Unknown home request');
+      }
+      requests.push({id: hour + '-home', type, resident, arrival: hour, source: 'home'});
+    }
     const pending = [];
     const events = [];
     let escorts = policy.staff;
@@ -136,10 +143,13 @@
       } else if ((request.type === 'visit' || request.resident === 'assisted') && escorts === 0) {
         record(request, 'Queued', 'Accessible transport is available, but the requested escort is unavailable.');
       } else {
-        if (request.type === 'visit' || request.resident === 'assisted') escorts--;
+        const needsEscort = request.type === 'visit' || request.resident === 'assisted';
+        if (needsEscort) escorts--;
         const route = policy.lift ? 'Step-free lift connection' : 'Accessible shuttle';
         if (!policy.lift) shuttle--;
-        record(request, 'Completed', 'Allocated a verified step-free connection.', route);
+        record(request, 'Completed', needsEscort
+          ? 'Reserved a staff escort and a verified step-free connection.'
+          : 'Allocated a verified step-free connection.', route);
       }
     }
 

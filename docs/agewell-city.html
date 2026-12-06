@@ -28,14 +28,14 @@
 <link rel="stylesheet" href="frontiers/agewell-engineering.css?v=1">
 <script src="frontiers/agewell-engineering.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-district.css?v=1">
-<script src="frontiers/agewell-district-core.js?v=resident-shift" defer></script>
+<script src="frontiers/agewell-district-core.js?v=connected-home" defer></script>
 <script src="frontiers/agewell-district.js?v=resident-shift" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-operations.css?v=1">
 <script src="frontiers/agewell-operations.js?v=1" defer></script>
 <link rel="stylesheet" href="frontiers/agewell-inspectors.css?v=1">
 <script src="frontiers/agewell-inspectors.js?v=1" defer></script>
-<link rel="stylesheet" href="frontiers/agewell-resident-day.css">
-<script src="frontiers/agewell-resident-day.js?v=pilot-hero" defer></script>
+<link rel="stylesheet" href="frontiers/agewell-resident-day.css?v=connected-home">
+<script src="frontiers/agewell-resident-day.js?v=connected-home" defer></script>
 </head>
 <body class="agewell-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -53,9 +53,9 @@
     <div>
       <p class="frontier-label">AGEWELL CITY / THE FUTURE OF LONGER LIVES</p>
       <h1 id="frontier-title">Run a day in AgeWell City.</h1>
-      <p class="frontier-lede">Follow two synthetic residents through a shared district. Coordinate home comfort, meals, accessible trips, and staff support as conditions change.</p>
+      <p class="frontier-lede">Step inside a senior’s home and send a request. Follow it through the agents that coordinate housing, meal deliveries, accessible transport, and staff support.</p>
       <div class="frontier-actions">
-        <a class="frontier-primary" href="#resident-day">Run the resident shift <span aria-hidden="true">↓</span></a>
+        <a class="frontier-primary" href="#resident-day">Operate the connected district <span aria-hidden="true">↓</span></a>
         <a id="hero-pilot-link" href="#agewell-inquiry">Discuss pilot <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -63,7 +63,8 @@
   </div>
 </section>
 <nav id="agewell-chapters" class="frontier-world-nav" aria-label="Explore this world"><div class="container">
-  <a href="#resident-day">Resident shift</a>
+  <a href="#resident-day">District operations</a>
+  <a href="#resident-home">Connected home</a>
   <a href="#agewell-lab">Control lab</a>
   <a href="#future-horizons">Future horizons</a>
   <a href="#agewell-origin">Connected Care</a>
@@ -80,6 +81,34 @@
     <div><p class="frontier-label">AgeWell City operations</p><h2 id="resident-day-title">One district. Two ways to live.</h2></div>
     <p>Run an eight-hour synthetic shift. Change consent, staffing, or transport and see which services continue, wait, or need a person.</p>
   </div>
+  <section class="resident-home" id="resident-home" aria-labelledby="resident-home-title">
+    <div class="resident-home-interior">
+      <img src="frontiers/adaptive-apartment.webp" alt="Interior of an accessible senior apartment" width="879" height="435">
+      <div class="resident-home-heading">
+        <p class="frontier-label">Connected senior home</p>
+        <h3 id="resident-home-title">Operate the home from inside.</h3>
+      </div>
+    </div>
+    <div class="resident-home-console">
+      <form id="resident-home-request" hidden>
+        <label>Resident setting
+          <select name="resident">
+            <option value="independent">Independent living</option>
+            <option value="assisted">Assisted living</option>
+          </select>
+        </label>
+        <p id="resident-home-profile">The resident chooses their own trips and can request staff support.</p>
+        <div class="resident-home-actions" role="group" aria-label="Send a home request and advance one simulated hour">
+          <button type="submit" name="service" value="comfort">Adjust room comfort</button>
+          <button type="submit" name="service" value="meal">Request a meal</button>
+          <button type="submit" name="service" value="outing">Plan a trip</button>
+          <button type="submit" name="service" value="check-in">Request a staff check-in</button>
+        </div>
+      </form>
+      <p id="resident-home-status" role="status">Each request advances the district one hour and consumes the same capacity as scheduled services.</p>
+      <ol class="resident-home-trace" id="resident-home-trace" aria-label="Home to district decision trace"></ol>
+    </div>
+  </section>
   <div class="resident-day-toolbar" hidden>
     <button id="resident-play" type="button">Run the shift</button>
     <button id="resident-step" type="button">Advance one hour</button>
