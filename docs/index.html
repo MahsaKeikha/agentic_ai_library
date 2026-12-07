@@ -62,6 +62,18 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 <link rel="stylesheet" href="frontiers/engagement.css">
 <script defer src="frontiers/engagement.js?v=services"></script>
 <link rel="stylesheet" href="frontiers/field-guide.css">
+<style id="atlas-home-footer-styles">
+body.atlas-front .atlas-home-footer{background:#091822;color:#c3d6e5;position:relative;padding:0 clamp(20px,4vw,64px);margin:0;font:inherit;border:0}
+body.atlas-front .atlas-home-footer-inner{max-width:1440px;margin:0 auto;padding:28px 0 32px;border-top:1px solid #294656;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr);align-items:start;gap:24px 40px}
+body.atlas-front .atlas-home-footer-brand strong{display:block;color:#e6f5ff;font-size:15px;font-weight:650;letter-spacing:.02em}
+body.atlas-front .atlas-home-footer-brand p{color:#a9c2d3;font-size:13px;line-height:1.6;margin:5px 0 0}
+body.atlas-front .atlas-home-footer-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 20px;align-items:center}
+body.atlas-front .atlas-home-footer-nav a{display:inline-flex;align-items:center;min-height:32px;color:#c3e1f2;background:none;border:0;text-decoration:none;font-size:13px;line-height:1.5;opacity:1;transition:color .18s ease}
+body.atlas-front .atlas-home-footer-nav a:hover{color:#67e8f9;text-decoration:underline;text-underline-offset:4px}
+body.atlas-front .atlas-home-footer-nav a:focus-visible{outline:2px solid #67e8f9;outline-offset:4px;border-radius:2px}
+@media(max-width:760px){body.atlas-front .atlas-home-footer-inner{grid-template-columns:1fr;gap:14px;padding:24px 0}body.atlas-front .atlas-home-footer-nav{justify-content:flex-start;gap:6px 16px}}
+@media(prefers-reduced-motion:reduce){body.atlas-front .atlas-home-footer-nav a{transition:none}}
+</style>
 </head>
 <body class="atlas-front">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -618,20 +630,25 @@ body.atlas-front{background:#07121c;color:#e5eef5}body.atlas-front main{backgrou
 </div>
 </section>
 </main>
-<footer class="footer container">
-<div>
-<strong>Agentic AI Gold Standard</strong>
-<p>Created and maintained by Mahsa Keikha.</p>
-</div>
-<div>
-<a href="services.html">Services</a> · <a href="atlas.html">Architecture Atlas</a> · <a href="evidence.html">Evidence</a> · <a href="about.html">Founder</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a> · <a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub Library</a>
+<footer class="atlas-home-footer" aria-label="Site footer">
+<div class="atlas-home-footer-inner">
+<div class="atlas-home-footer-brand"><strong>Agentic AI Gold Standard</strong><p>Created and maintained by Mahsa Keikha.</p></div>
+<nav aria-label="Footer navigation" class="atlas-home-footer-nav"><a href="services.html">Services</a>
+<a href="atlas.html">Architecture Atlas</a>
+<a href="evidence.html">Evidence</a>
+<a href="about.html">Founder</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+<a href="accessibility.html">Accessibility</a>
+<a href="https://github.com/MahsaKeikha/agentic_ai_library">GitHub Library</a></nav>
 </div>
 </footer>
 <script src="lead-config.js">
 </script>
 <script src="app.js?v=readiness-console">
 </script>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>\n<script src="smart-city-agentic-ai-core.js?v=20261204-energy1"></script><script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1823f8dc0c046e8888f7e27c0e8efc5"}'></script><!-- End Cloudflare Web Analytics --><script src="navigation.js?v=20261204-v11" defer></script>
+<script src="smart-city-agentic-ai-core.js?v=20261204-energy1"></script><script>
 (function(){
 const get=id=>document.getElementById(id),core=window.SmartCityAgenticCore;let state=null;const scenario=get('af-scenario'),load=get('af-load'),solar=get('af-solar');
 function labels(){get('af-load-out').textContent=load.value+'%';get('af-solar-out').textContent=solar.value+'%';}
