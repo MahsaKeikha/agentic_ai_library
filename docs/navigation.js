@@ -1,6 +1,7 @@
 (()=>{
 const handbookHref="ai-engineering-handbooks.html";
 const missionHref="client-missions.html";
+const physicalHref="physical-ai.html";
 const spaceHref="atlas-space.html";
 const cityHref="smart-city-agentic-ai.html";
 const agewellHref="agewell-city.html";
@@ -23,6 +24,8 @@ addBefore(explorePanel,spaceHref,"ATLAS: SPACE","demo-lab.html");
 markActive(explorePanel,cityHref,exploreDropdown);
 markActive(explorePanel,agewellHref,exploreDropdown);
 markActive(explorePanel,spaceHref,exploreDropdown);
+addBefore(explorePanel,physicalHref,"Physical AI Frontier","demo-lab.html");
+markActive(explorePanel,physicalHref,exploreDropdown);
 
 const servicesDropdown=findMenu("services"),servicesPanel=servicesDropdown?.querySelector(".nav-dropdown-panel");
 addBefore(servicesPanel,missionHref,"Client Mission Controls","book.html");
@@ -34,8 +37,9 @@ addMobile("learn",handbookHref,"AI Engineering Handbooks","training.html");
 addMobile("explore",cityHref,"Smart City Agentic AI",spaceHref);
 addMobile("explore",agewellHref,"AGEWELL CITY",spaceHref);
 addMobile("explore",spaceHref,"ATLAS: SPACE","demo-lab.html");
+addMobile("explore",physicalHref,"Physical AI Frontier","demo-lab.html");
 addMobile("services",missionHref,"Client Mission Controls","book.html");
-[handbookHref,missionHref,spaceHref,cityHref,agewellHref].forEach(href=>{if(currentPage===href){const link=mobilePanel?.querySelector(`a[href="${href}"]`);link?.classList.add("active");link?.setAttribute("aria-current","page");}});
+[handbookHref,missionHref,spaceHref,cityHref,agewellHref,physicalHref].forEach(href=>{if(currentPage===href){const link=mobilePanel?.querySelector(`a[href="${href}"]`);link?.classList.add("active");link?.setAttribute("aria-current","page");}});
 
 if([agewellHref,"flagships.html"].includes(currentPage)){
   if(!document.querySelector('link[href^="agewell-signature.css"]')){const css=document.createElement("link");css.rel="stylesheet";css.href="agewell-signature.css?v=20260829.1";document.head.appendChild(css);}
@@ -82,6 +86,7 @@ const destinations=[
 ['Demo Lab','Interactive agent simulations and runtime evidence','demo-lab.html','simulation execute decision room'],
 ['Smart City','City explorer, SolarCity and district deployment twin','smart-city-agentic-ai.html','energy battery grid data center urban robotics'],
 ['AGEWELL CITY','Care and aging infrastructure','agewell-city.html','healthcare aging dementia'],
+['Physical AI Frontier','Embodied robotics, calibration and causal self-modeling','physical-ai.html','physical ai robotics frontier actuator metrology topology'],
 ['ATLAS: SPACE','Space systems and mission scenarios','atlas-space.html','space aerospace'],
 ['Flagship systems','Ten selected architectures','flagships.html','robotics digital twin factory'],
 ['Verification','Readiness and authority assessment','verification.html','safety evaluation'],

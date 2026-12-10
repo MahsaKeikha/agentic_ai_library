@@ -1,0 +1,47 @@
+.physical-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 54px);
+  padding-block: clamp(22px, 5vw, 60px);
+}
+.physical-hero p:not(.portfolio-label) { max-width: 46ch; color: var(--portfolio-muted); }
+.physical-hero .physical-lede { font-size: clamp(19px, 2vw, 25px); line-height: 1.35; }
+.physical-hero figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 10px;
+  background: var(--portfolio-panel);
+  box-shadow: 0 18px 44px #030a12;
+}
+.physical-hero figure img { display: block; width: 100%; height: auto; }
+.physical-hero figcaption { padding: 8px 12px; font-size: 12px; color: var(--portfolio-muted); }
+.physical-instrument, .physical-paths { display: grid; gap: 12px; }
+.physical-instrument { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.physical-controls, .physical-results, .physical-paths article {
+  min-width: 0;
+  padding: clamp(12px, 2.5vw, 23px);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 9px;
+  background: var(--portfolio-panel);
+}
+.physical-controls label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; }
+.physical-controls output, .physical-split output, .physical-error output {
+  font-variant-numeric: tabular-nums;
+  color: var(--portfolio-accent);
+}
+.physical-controls input { display: block; width: 100%; min-height: 34px; margin: 4px 0 12px; accent-color: var(--portfolio-accent); }
+.physical-meter { height: 12px; overflow: hidden; border-radius: 4px; background: #a9a7e9; }
+.physical-meter span { display: block; width: 28.57%; height: 100%; background: var(--portfolio-accent); }
+.physical-split { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; margin-top: 7px; font-size: 13px; }
+.physical-split span:last-child output { color: #c8c6ff; }
+.physical-error { margin: 15px 0 5px; display: grid; }
+.physical-error output { font-size: clamp(29px, 4vw, 46px); font-weight: 650; line-height: 1.15; }
+.physical-error span, .physical-note, #physical-floor, .physical-paths p { color: var(--portfolio-muted); }
+.physical-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+.physical-footer { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.physical-footer a { color: var(--portfolio-accent); }
+@media (max-width: 760px) {
+  .physical-hero, .physical-instrument, .physical-paths { grid-template-columns: minmax(0, 1fr); }
+}

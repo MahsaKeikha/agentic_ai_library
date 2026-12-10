@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physical AI Frontier | Multi-Agent AI Atlas</title>
+  <meta name="description" content="Explore Mahsa Keikha’s embodied robotics research, run a synthetic calibration experiment, and read the formal Physical AI frontier.">
+  <meta property="og:title" content="Physical AI Frontier | Multi-Agent AI Atlas">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://multiagentaiatlas.com/physical-ai.html">
+  <meta property="og:image" content="https://multiagentaiatlas.com/frontiers/physical-ai-metrology.webp">
+  <link rel="canonical" href="https://multiagentaiatlas.com/physical-ai.html">
+  <link rel="stylesheet" href="styles.css?v=20261204-v11">
+  <link rel="stylesheet" href="flagships.css?v=20261204-portfolio1">
+  <link rel="stylesheet" href="growth.css">
+  <link rel="stylesheet" href="frontiers/physical-ai.css">
+  <script src="navigation.js?v=physical-ai" defer></script>
+  <script src="frontiers/physical-ai.js" defer></script>
+</head>
+<body class="flagship-page physical-page">
+<header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
+<a class="brand" href="index.html"><span class="brand-mark">A</span><span>Multi-Agent AI Atlas</span></a>
+<div class="nav-links">
+<a href="business-journey.html">See AI at Work</a>
+<details class="nav-dropdown"><summary>Explore <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel">
+<a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="smart-city-agentic-ai.html">Smart City AI</a><a class="active" aria-current="page" href="physical-ai.html">Physical AI Frontier</a><a href="demo-lab.html">Demo Lab</a><a href="atlas-challenge.html">Atlas Challenge</a>
+</div></details>
+<details class="nav-dropdown"><summary>Trust <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel">
+<a href="verification.html">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html">Evidence</a>
+</div></details>
+<details class="nav-dropdown"><summary>Learn <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel">
+<a href="atlas-book.html">Field Guide</a><a href="training.html">Training</a>
+</div></details>
+<details class="nav-dropdown nav-services"><summary>Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel">
+<a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a>
+</div></details>
+<a class="nav-cta" href="founding-partners.html">Partner Program</a>
+</div>
+<details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel">
+<a href="business-journey.html">See AI at Work</a>
+<span class="mobile-menu-label">Explore</span><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a href="smart-city-agentic-ai.html">Smart City AI</a><a class="active" aria-current="page" href="physical-ai.html">Physical AI Frontier</a><a href="demo-lab.html">Demo Lab</a><a href="atlas-challenge.html">Atlas Challenge</a>
+<span class="mobile-menu-label">Trust</span><a href="verification.html">Verification</a><a href="verification-registry.html">Registry</a><a href="evidence.html">Evidence</a>
+<span class="mobile-menu-label">Learn</span><a href="atlas-book.html">Field Guide</a><a href="training.html">Training</a>
+<span class="mobile-menu-label">Services</span><a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a>
+<a class="mobile-partner" href="founding-partners.html">Partner Program</a>
+</div></details>
+</nav></header>
+<main id="main">
+  <section class="container physical-hero" aria-labelledby="physical-title">
+    <div>
+      <p class="portfolio-label">Atlas research frontier · Embodied intelligence</p>
+      <h1 id="physical-title">Physical AI</h1>
+      <p class="physical-lede">When a robot misses, what actually changed?</p>
+      <p>Mahsa Keikha’s research explores how a robot can distinguish intended motion from changes in its actuator, surroundings, or sensors.</p>
+      <div class="portfolio-actions">
+        <a class="portfolio-primary" href="#calibration">Try the calibration experiment</a>
+        <a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal frontier ↗</a>
+      </div>
+    </div>
+    <figure>
+      <img src="frontiers/physical-ai-metrology.webp" width="1200" height="800" fetchpriority="high" alt="A precision robotic gripper hovers above a ceramic sphere between two fixed optical instruments">
+      <figcaption>Independent optical metrology · AI-generated research concept</figcaption>
+    </figure>
+  </section>
+
+  <section id="calibration" class="container portfolio-explorer" aria-labelledby="calibration-title">
+    <div class="portfolio-heading">
+      <div><p class="portfolio-label">Synthetic experiment · 28 readings</p><h2 id="calibration-title">How many readings should go to the reference?</h2></div>
+      <p>More motion probes sharpen the movement estimate. More reference measurements sharpen the offset estimate. A systematic reference mismatch leaves an error floor.</p>
+    </div>
+    <div class="physical-instrument">
+      <div class="physical-controls">
+        <label for="physical-cycles">Four-reading motion probe cycles <output id="physical-cycles-value" for="physical-cycles">2</output></label>
+        <input id="physical-cycles" type="range" min="1" max="6" value="2">
+        <label for="physical-mismatch">Reference mismatch <output id="physical-mismatch-value" for="physical-mismatch">0.00</output></label>
+        <input id="physical-mismatch" type="range" min="0" max=".30" step=".01" value="0">
+        <button id="physical-reset" type="button" disabled>Reset experiment</button>
+      </div>
+      <div class="physical-results">
+        <div class="physical-meter" aria-hidden="true"><span id="physical-motion-fill"></span></div>
+        <div class="physical-split">
+          <span><output id="physical-motion">8</output> motion readings</span>
+          <span><output id="physical-reference">20</output> reference readings</span>
+        </div>
+        <p class="physical-error"><output id="physical-rmse">0.0684</output><span>Expected intention error · model-unit RMSE</span></p>
+        <p id="physical-floor">With a matched reference, error comes from reading noise.</p>
+      </div>
+    </div>
+    <p class="physical-note">This model assumes independent reading noise and a fixed reference mismatch. It does not measure hardware or clinical performance.</p>
+    <div class="portfolio-actions">
+      <a class="portfolio-primary" href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#reference-calibration">Open the full calibration lab ↗</a>
+      <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_reference_calibration.md">Derivation and reproducibility ↗</a>
+    </div>
+  </section>
+
+  <section class="portfolio-method" aria-labelledby="physical-paths">
+    <div class="container">
+      <h2 id="physical-paths">Explore the research program</h2>
+      <div class="physical-paths">
+        <article><h3>Causal self-modeling</h3><p>See how the program distinguishes a change in the robot from a change in its environment.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification">Try the body versus world experiment ↗</a></article>
+        <article><h3>TopoConscious AI</h3><p>Explore higher-order connectivity, balanced interventions, and the limits of intent attribution.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency">Explore interventional agency ↗</a></article>
+        <article><h3>Formal Physical AI</h3><p>Inspect the propositions, scope, and evidence behind embodied dynamics and independent assurance.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal research frontier ↗</a></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="container physical-footer"><a href="index.html">Multi-Agent AI Atlas</a><a href="evidence.html">Atlas evidence standards</a><a href="accessibility.html">Accessibility</a></footer>
+</body>
+</html>

@@ -17,7 +17,7 @@
 }
 .af-world-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
   padding: 5px;
   border: 1px solid #315267;
@@ -95,4 +95,8 @@ body.atlas-front main .af-world-copy p:not(.af-world-layer) {
 @media (max-width: 850px) {
   .afh-grid.afh-frontiers { grid-template-columns: 1fr; }
   .af-worlds { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 480px) {
+  .af-world-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

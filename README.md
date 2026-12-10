@@ -14,6 +14,7 @@ This library brings together **170 standalone multi-agent systems** spanning exe
 |---|---|
 | [Architecture Atlas](https://multiagentaiatlas.com/atlas.html) | The complete F01-F170 catalog across 15 domains |
 | [10 Flagships](https://multiagentaiatlas.com/flagships.html) | A focused portfolio selected for demonstration and enterprise relevance |
+| [Physical AI Frontier](https://multiagentaiatlas.com/physical-ai.html) | Embodied robotics, independent calibration, and formal research |
 | [Interactive Demo Lab](https://multiagentaiatlas.com/demo-lab.html) | Ten synthetic simulations with visible handoffs, evidence, and human approval gates |
 | [Flagship Evidence](https://multiagentaiatlas.com/flagship-evidence.html) | Public evidence, limitations, maturity boundaries, and inspection routes for the 10 flagships |
 | [Atlas Challenge](https://multiagentaiatlas.com/atlas-challenge.html) | Shareable scenarios that ask readers to find the failure before agents act |
