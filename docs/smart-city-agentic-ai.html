@@ -333,7 +333,9 @@ body.smart-city-page #city-content pre{font-family:ui-monospace,SFMono-Regular,C
 #city-map #state-events button{text-align:left}
 #city-map #state-payload{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#04111a;color:#d3e7f1;border:1px solid #31546b;padding:10px;margin:10px 0}
 #city-map .state-controls a{color:#8de8f5;font-size:12px}
-</style></head>
+</style><link rel="stylesheet" href="smart-city-data-center.css">
+<script src="smart-city-data-center.js" defer></script>
+</head>
 <body class="smart-city-page city-project city-flagship-experience">
 <a class="city-skip" href="#city-content">Skip to content</a>
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -342,7 +344,7 @@ body.smart-city-page #city-content pre{font-family:ui-monospace,SFMono-Regular,C
 <details class="mobile-menu"><summary aria-label="Open website navigation"><span>MENU</span><i aria-hidden="true"></i></summary><div class="mobile-menu-panel"><a href="business-journey.html">See AI at Work</a><span class="mobile-menu-label">Explore</span><a href="atlas.html">170 Systems</a><a href="flagships.html">10 Flagships</a><a class="active" aria-current="page" href="smart-city-agentic-ai.html">Smart City Agentic AI</a><a href="atlas-space.html">ATLAS: SPACE</a><a href="client-missions.html">Client Mission Controls</a><a href="demo-lab.html">Demo Lab</a><span class="mobile-menu-label">Services</span><a href="services.html">Services Overview</a><a href="book.html">Book a Discovery Call</a></div></details>
 </nav></header>
 <nav class="container city-project-nav" aria-label="Smart City pages"><a href="smart-city-agentic-ai.html" aria-current="page"><img src="smart-city-art/city.webp" alt="" width="830" height="464" decoding="async" loading="lazy"><span>Mission control</span></a><a href="smart-city-infrastructure.html"><img src="smart-city-art/utilities.webp" alt="" width="830" height="465" decoding="async" loading="lazy"><span>Urban IoT</span></a><a href="smart-city-architecture.html"><img src="smart-city-art/mobility.webp" alt="" width="830" height="464" decoding="async" loading="lazy"><span>City architecture</span></a><a href="smart-city-governance.html"><img src="smart-city-art/operations.webp" alt="" width="830" height="465" decoding="async" loading="lazy"><span>Governance</span></a></nav>
-<main id="city-content"><nav class="mission-nav" aria-label="Mission control navigation"><a href="#city-atlas-lab">City explorer</a><a href="#city-map">01 Operations</a><a href="#city-energy-lab">Energy &amp; compute lab</a><a href="#city-architecture">02 Agent architecture</a><a href="#city-runtime">03 Runtime &amp; evidence</a><a href="#city-charter">04 Governance</a><a href="#district-01">District 01 pilot</a><a href="smart-city-evidence.html">Research results ↗</a><span>INTERFACE V7 · SYNTHETIC</span></nav>
+<main id="city-content"><nav class="mission-nav" aria-label="Mission control navigation"><a href="#city-atlas-lab">City explorer</a><a href="#city-map">01 Operations</a><a href="#city-energy-lab">Energy &amp; compute lab</a><a href="#city-data-center">Data center control</a><a href="#city-architecture">02 Agent architecture</a><a href="#city-runtime">03 Runtime &amp; evidence</a><a href="#city-charter">04 Governance</a><a href="#district-01">District 01 pilot</a><a href="smart-city-evidence.html">Research results ↗</a><span>INTERFACE V7 · SYNTHETIC</span></nav>
 <section class="metropolis-hero" aria-labelledby="metropolis-title">
   <img class="metropolis-panorama" src="smart-city-art/flagship/panorama.webp" alt="" fetchpriority="high" decoding="async">
   <div class="container metropolis-hero-content">
@@ -409,6 +411,82 @@ body.smart-city-page #city-content pre{font-family:ui-monospace,SFMono-Regular,C
 
 <section id="city-energy-lab" class="energy-lab"><div class="container"><header><p class="eyebrow light">ENERGY SYSTEMS / CONFIGURABLE DIGITAL TWIN</p><h2>SolarCity · Smart grid · AI data centers</h2><p>Configure synthetic operating conditions and run the same city coordination engine. Optional energy assets are modeled separately from baseline city demand.</p></header><div class="energy-visual"><img src="smart-city-art/flagship/energy.webp" alt="Concept illustration of renewable urban energy infrastructure" loading="lazy"><div><span class="panel-kicker">ONE-HOUR DISPATCH MODEL</span><h3>Solar generation → power electronics → battery storage → intelligent grid → critical services and data centers</h3><p>Controller respects a 20% battery reserve, inverter power limits and a configurable deferrable demand envelope. Grid target: 85% of an assumed 1,000 MW capacity. Synthetic model; no real equipment connected.</p></div></div><div class="experiment-grid"><section><h3>City operating conditions</h3><label class="experiment-toggle"><input type="checkbox" id="exp-telemetry-enabled"> Override scenario defaults</label><fieldset id="exp-telemetry-fields" disabled><label class="experiment-field">Temperature<output for="exp-temp_c" id="out-exp-temp_c">49 °C</output><input id="exp-temp_c" data-telemetry="temp_c" data-unit="°C" type="range" min="0" max="65" step="1" value="49"></label><label class="experiment-field">Baseline grid load<output for="exp-grid_load_pct" id="out-exp-grid_load_pct">93 %</output><input id="exp-grid_load_pct" data-telemetry="grid_load_pct" data-unit="%" type="range" min="0" max="120" step="1" value="93"></label><label class="experiment-field">Baseline renewable share<output for="exp-renewable_pct" id="out-exp-renewable_pct">42 %</output><input id="exp-renewable_pct" data-telemetry="renewable_pct" data-unit="%" type="range" min="0" max="100" step="1" value="42"></label><label class="experiment-field">Water demand<output for="exp-water_demand_pct" id="out-exp-water_demand_pct">88 %</output><input id="exp-water_demand_pct" data-telemetry="water_demand_pct" data-unit="%" type="range" min="0" max="120" step="1" value="88"></label><label class="experiment-field">Traffic index<output for="exp-traffic_index" id="out-exp-traffic_index">78 </output><input id="exp-traffic_index" data-telemetry="traffic_index" data-unit="" type="range" min="0" max="100" step="1" value="78"></label><label class="experiment-field">Metro capacity<output for="exp-metro_capacity_pct" id="out-exp-metro_capacity_pct">68 %</output><input id="exp-metro_capacity_pct" data-telemetry="metro_capacity_pct" data-unit="%" type="range" min="0" max="100" step="1" value="68"></label><label class="experiment-field">Emergency ETA<output for="exp-emergency_eta_min" id="out-exp-emergency_eta_min">13.2 min</output><input id="exp-emergency_eta_min" data-telemetry="emergency_eta_min" data-unit="min" type="range" min="1" max="60" step="0.1" value="13.2"></label><label>Air quality<select data-telemetry="air_quality"><option>GOOD</option><option selected>MODERATE</option><option>UNHEALTHY</option><option>HAZARDOUS</option></select></label><label>Twin synchronization<select data-telemetry="twin_sync"><option>CURRENT</option><option>DELAYED</option><option>STALE</option><option>OFFLINE</option></select></label></fieldset></section><section><h3>Distributed energy &amp; compute</h3><label class="experiment-toggle"><input type="checkbox" id="exp-energy-enabled" checked> Enable energy experiment</label><fieldset id="exp-energy-fields"><label class="experiment-field">Solar PV capacity<output for="exp-solar_capacity_mw" id="out-exp-solar_capacity_mw">240 MW</output><input id="exp-solar_capacity_mw" data-energy="solar_capacity_mw" data-unit="MW" type="range" min="0" max="1000" step="10" value="240"></label><label class="experiment-field">Available irradiance<output for="exp-irradiance_pct" id="out-exp-irradiance_pct">75 %</output><input id="exp-irradiance_pct" data-energy="irradiance_pct" data-unit="%" type="range" min="0" max="100" step="1" value="75"></label><label class="experiment-field">Battery storage<output for="exp-battery_capacity_mwh" id="out-exp-battery_capacity_mwh">400 MWh</output><input id="exp-battery_capacity_mwh" data-energy="battery_capacity_mwh" data-unit="MWh" type="range" min="0" max="2000" step="10" value="400"></label><label class="experiment-field">Battery state of charge<output for="exp-battery_soc_pct" id="out-exp-battery_soc_pct">65 %</output><input id="exp-battery_soc_pct" data-energy="battery_soc_pct" data-unit="%" type="range" min="0" max="100" step="1" value="65"></label><label class="experiment-field">Battery inverter limit<output for="exp-battery_limit_mw" id="out-exp-battery_limit_mw">100 MW</output><input id="exp-battery_limit_mw" data-energy="battery_limit_mw" data-unit="MW" type="range" min="0" max="500" step="5" value="100"></label><label class="experiment-field">Data center IT demand<output for="exp-data_center_it_mw" id="out-exp-data_center_it_mw">120 MW</output><input id="exp-data_center_it_mw" data-energy="data_center_it_mw" data-unit="MW" type="range" min="0" max="500" step="5" value="120"></label><label class="experiment-field">Data center PUE<output for="exp-pue" id="out-exp-pue">1.25 </output><input id="exp-pue" data-energy="pue" data-unit="" type="range" min="1" max="2.5" step="0.05" value="1.25"></label><label class="experiment-field">Deferrable facility demand<output for="exp-flex_pct" id="out-exp-flex_pct">20 %</output><input id="exp-flex_pct" data-energy="flex_pct" data-unit="%" type="range" min="0" max="50" step="1" value="20"></label></fieldset></section></div><div class="experiment-actions"><button type="button" id="exp-run">▶ Run configured city</button><button type="button" id="exp-reset">Restore scenario defaults</button><a href="#city-runtime">Inspect full evidence ↗</a><span id="exp-status" role="status">Ready to run.</span></div><div class="energy-result-grid" id="exp-results" aria-live="polite"><article><span>Solar generation</span><strong data-result="solar_output_mw" data-unit="MW">—</strong></article><article><span>Data center facility demand</span><strong data-result="data_center_total_mw" data-unit="MW">—</strong></article><article><span>Grid import before dispatch</span><strong data-result="grid_import_before_mw" data-unit="MW">—</strong></article><article><span>Grid import after dispatch</span><strong data-result="grid_import_after_mw" data-unit="MW">—</strong></article><article><span>Battery discharge</span><strong data-result="battery_discharge_mw" data-unit="MW">—</strong></article><article><span>Battery reserve after dispatch</span><strong data-result="battery_soc_after_pct" data-unit="%">—</strong></article><article><span>Deferred facility demand</span><strong data-result="workload_shift_mw" data-unit="MW">—</strong></article><article><span>Controller verdict</span><strong data-result="dispatch_status" data-unit="">—</strong></article></div><p class="experiment-note">Results represent a simplified single-interval power balance, not an AC power-flow, thermal, battery degradation or hardware validation study. The legacy city model may apply further synthetic load adjustments after this dispatch.</p></div></section><section class="city-agents-section" id="city-architecture"><div class="container"><div class="city-section-head"><div><p class="eyebrow light">02 / AGENTIC CITY ARCHITECTURE</p><h2>Select the agents. Inspect exactly what each one can do.</h2></div><p>The system is intentionally specialized. No single agent is allowed to quietly inherit every tool, every data source and every civic decision.</p></div><div class="agent-workbench"><p class="agent-workbench-instruction">Choose any agent to inspect its configuration. Run a scenario to see its recorded activity.</p><div class="city-agent-grid"><button class="city-agent selected" data-system="F36" type="button" aria-pressed="true"><b>F36</b><strong>City Control Plane</strong><small>planning, routing, state and arbitration</small><span>SELECTED</span></button><button class="city-agent" data-system="TWIN" type="button" aria-pressed="false"><b>F117</b><strong>Urban Digital Twin</strong><small>shared model, uncertainty and synchronization</small><span>INSPECT</span></button><button class="city-agent" data-system="ENERGY" type="button" aria-pressed="false"><b>OPS</b><strong>Energy Agent</strong><small>grid, flexible demand and critical loads</small><span>INSPECT</span></button><button class="city-agent" data-system="MOBILITY" type="button" aria-pressed="false"><b>OPS</b><strong>Mobility Agent</strong><small>roads, transit and signal timing</small><span>INSPECT</span></button><button class="city-agent" data-system="WATER" type="button" aria-pressed="false"><b>OPS</b><strong>Water Agent</strong><small>reservoir, pumping and flood coordination</small><span>INSPECT</span></button><button class="city-agent" data-system="EMERGENCY" type="button" aria-pressed="false"><b>OPS</b><strong>Emergency Coordination</strong><small>access planning without legal authority</small><span>INSPECT</span></button><button class="city-agent" data-system="INFRA" type="button" aria-pressed="false"><b>OPS</b><strong>Infrastructure Agent</strong><small>asset condition and inspection routing</small><span>INSPECT</span></button><button class="city-agent" data-system="CIVIC" type="button" aria-pressed="false"><b>OPS</b><strong>Citizen Services</strong><small>digital services and public information</small><span>INSPECT</span></button><button class="city-agent" data-system="ASSURANCE" type="button" aria-pressed="false"><b>F09 + F37</b><strong>Safety, Privacy + Evaluation</strong><small>hard blockers and independent challenge</small><span>INSPECT</span></button></div><div class="city-inspector" id="agent-detail-panel" aria-label="Selected agent details"><div class="city-inspector-head"><div><span>SELECTED SYSTEM</span><b id="ci-code">F36</b><strong id="ci-name" aria-live="polite">City Control Plane</strong></div><div class="city-inspector-state" id="ci-status">CONTROL PLANE</div></div><div class="city-inspector-body"><section><span>ROLE</span><h3 id="ci-role"></h3><p id="ci-summary"></p><a id="ci-repo" href="https://github.com/MahsaKeikha/agentic_ai_library" target="_blank" rel="noopener">Inspect Atlas source ↗</a></section><section><span>INPUTS</span><ul id="ci-inputs"></ul><span>OUTPUTS</span><ul id="ci-outputs"></ul></section><section><span>TOOLS</span><ul id="ci-tools"></ul><span>AUTHORITY BOUNDARY</span><p id="ci-boundary"></p><div class="agent-evidence-actions"><button type="button" id="agent-run">Run selected city scenario</button><button type="button" id="agent-events">Inspect agent events</button><a href="#city-runtime">Full runtime ↘</a></div><p id="agent-event-status" role="status">Run a scenario to inspect recorded events for this agent.</p><div id="agent-event-list"></div></section></div></div></div></div></section>
 
+
+<section id="city-data-center" class="city-dc" aria-labelledby="dc-title">
+  <div class="container">
+    <div class="city-dc-hero">
+      <div>
+        <p class="eyebrow light">Smart City / Energy and compute</p>
+        <h2 id="dc-title">Data Center Control Room</h2>
+        <p>When a heat wave strains the city grid, can a data center keep critical compute online? Run the control loop and see what each agent recommends, what policy blocks, and what an operator must approve.</p>
+        <a href="#dc-workbench" class="city-dc-action">Run a scenario</a>
+      </div>
+      <figure>
+        <img src="smart-city-art/flagship/compute-campus.webp" alt="A cutaway of an urban data center campus with server halls and rooftop cooling equipment" width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>Urban compute campus · AI-generated concept illustration</figcaption>
+      </figure>
+    </div>
+
+    <div class="city-dc-architecture">
+      <div>
+        <h3>Inspect the agent architecture</h3>
+        <div class="city-dc-agents" aria-label="Architecture stages">
+          <button type="button" data-dc-agent="thermal" aria-pressed="true" aria-controls="dc-agent-description">Sense · Thermal</button>
+          <button type="button" data-dc-agent="grid" aria-pressed="false" aria-controls="dc-agent-description">Constrain · Grid</button>
+          <button type="button" data-dc-agent="workload" aria-pressed="false" aria-controls="dc-agent-description">Plan · Workload</button>
+          <button type="button" data-dc-agent="assurance" aria-pressed="false" aria-controls="dc-agent-description">Authorize · Assurance</button>
+        </div>
+        <p id="dc-agent-description" aria-live="polite">The Thermal Agent estimates facility overhead from outdoor temperature and flags stale readings before a plan can advance.</p>
+      </div>
+      <figure>
+        <img src="smart-city-art/flagship/compute-cooling.webp" alt="Liquid cooling manifolds and stainless tubing alongside high-density server racks" width="960" height="640" loading="lazy" decoding="async">
+        <figcaption>Liquid-cooled racks · AI-generated concept illustration</figcaption>
+      </figure>
+    </div>
+
+    <div id="dc-workbench" class="city-dc-workbench">
+      <header>
+        <h3>Balance compute against a city power cap</h3>
+        <p>Synthetic dispatch exercise. Critical IT stays fixed at 6 MW. Agents may recommend deferring flexible work. Any deferral requires operator approval.</p>
+      </header>
+      <div class="city-dc-grid">
+        <div class="city-dc-controls">
+          <label for="dc-scenario">Operating scenario</label>
+          <select id="dc-scenario">
+            <option value="normal">Normal operations</option>
+            <option value="heat" selected>Heat wave</option>
+            <option value="grid">Severe grid constraint</option>
+            <option value="stale">Stale cooling telemetry</option>
+          </select>
+          <label for="dc-temperature">Outdoor temperature <output id="dc-temperature-value" for="dc-temperature">42 °C</output></label>
+          <input id="dc-temperature" type="range" min="20" max="50" value="42">
+          <label for="dc-cap">City power cap <output id="dc-cap-value" for="dc-cap">13 MW</output></label>
+          <input id="dc-cap" type="range" min="7" max="21" value="13">
+          <label for="dc-flex">Flexible IT demand <output id="dc-flex-value" for="dc-flex">7 MW</output></label>
+          <input id="dc-flex" type="range" min="0" max="10" value="7">
+          <div class="city-dc-actions">
+            <button type="button" id="dc-run" class="city-dc-action">Evaluate plan</button>
+            <button type="button" id="dc-approve" disabled>Approve in simulation</button>
+            <button type="button" id="dc-reset">Reset</button>
+          </div>
+        </div>
+        <div class="city-dc-dashboard">
+          <p id="dc-status" role="status">Evaluate the selected scenario to see the decision trace.</p>
+          <div class="city-dc-metrics">
+            <div><span>Requested facility power</span><output id="dc-requested">—</output></div>
+            <div><span>Protected facility floor</span><output id="dc-floor">—</output></div>
+            <div><span>Candidate facility power</span><output id="dc-proposed">—</output></div>
+            <div><span>Flexible IT deferred</span><output id="dc-deferred">—</output></div>
+          </div>
+          <h4>Agent decision trace</h4>
+          <ol id="dc-trace"></ol>
+          <details><summary>Model and limits</summary><p>Facility demand equals IT power multiplied by a synthetic power usage effectiveness factor. The factor starts at 1.16 and rises by 0.01 per degree above 24 °C. Stale telemetry or a cap below the protected floor blocks approval. The simulator has no connection to equipment or live telemetry.</p></details>
+        </div>
+      </div>
+      <p><a href="#city-energy-lab">Compare with the citywide energy and compute twin</a> <span aria-hidden="true">·</span> <a href="smart-city-architecture.html">Explore the full Smart City architecture</a></p>
+    </div>
+  </div>
+</section>
 
 <section class="metropolis-editorial metropolis-editorial-reverse container">
   <figure>
