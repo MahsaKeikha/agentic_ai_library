@@ -8,14 +8,14 @@
   <meta property="og:title" content="Physical AI Frontier | Multi-Agent AI Atlas">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://multiagentaiatlas.com/physical-ai.html">
-  <meta property="og:image" content="https://multiagentaiatlas.com/frontiers/physical-ai-metrology.webp">
+  <meta property="og:image" content="https://multiagentaiatlas.com/frontiers/physical-observatory.webp">
   <link rel="canonical" href="https://multiagentaiatlas.com/physical-ai.html">
   <link rel="stylesheet" href="styles.css?v=20261204-v11">
   <link rel="stylesheet" href="flagships.css?v=20261204-portfolio1">
   <link rel="stylesheet" href="growth.css">
-  <link rel="stylesheet" href="frontiers/physical-ai.css">
+  <link rel="stylesheet" href="frontiers/physical-ai.css?v=illustrated">
   <script src="navigation.js?v=physical-ai" defer></script>
-  <script src="frontiers/physical-ai.js" defer></script>
+  <script src="frontiers/physical-ai.js?v=illustrated" defer></script>
 </head>
 <body class="flagship-page physical-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
@@ -48,58 +48,116 @@
 <main id="main">
   <section class="container physical-hero" aria-labelledby="physical-title">
     <div>
-      <p class="portfolio-label">Atlas research frontier · Embodied intelligence</p>
+      <p class="portfolio-label">Multi-Agent AI Atlas · Research frontier</p>
       <h1 id="physical-title">Physical AI</h1>
-      <p class="physical-lede">When a robot misses, what actually changed?</p>
-      <p>Mahsa Keikha’s research explores how a robot can distinguish intended motion from changes in its actuator, surroundings, or sensors.</p>
+      <p class="physical-lede">A robot misses its target. What changed?</p>
+      <p>Mahsa Keikha’s research follows an embodied agent from intended motion to physical action. Explore how it can separate actuator drift from a change in the world, test its sensors, and recognize when the evidence is insufficient.</p>
       <div class="portfolio-actions">
-        <a class="portfolio-primary" href="#calibration">Try the calibration experiment</a>
-        <a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal frontier ↗</a>
+        <a class="portfolio-primary" href="#calibration">Run the calibration lab</a>
+        <a href="#physical-paths">Explore the research</a>
       </div>
     </div>
     <figure>
-      <img src="frontiers/physical-ai-metrology.webp" width="1200" height="800" fetchpriority="high" alt="A precision robotic gripper hovers above a ceramic sphere between two fixed optical instruments">
-      <figcaption>Independent optical metrology · AI-generated research concept</figcaption>
+      <img src="frontiers/physical-observatory.webp" width="1350" height="900" fetchpriority="high" alt="Precision industrial robots operate inside glass-walled optical test cells overlooking a night skyline">
+      <figcaption>Embodied intelligence observatory · AI-generated concept</figcaption>
     </figure>
   </section>
 
-  <section id="calibration" class="container portfolio-explorer" aria-labelledby="calibration-title">
-    <div class="portfolio-heading">
-      <div><p class="portfolio-label">Synthetic experiment · 28 readings</p><h2 id="calibration-title">How many readings should go to the reference?</h2></div>
-      <p>More motion probes sharpen the movement estimate. More reference measurements sharpen the offset estimate. A systematic reference mismatch leaves an error floor.</p>
-    </div>
-    <div class="physical-instrument">
-      <div class="physical-controls">
-        <label for="physical-cycles">Four-reading motion probe cycles <output id="physical-cycles-value" for="physical-cycles">2</output></label>
-        <input id="physical-cycles" type="range" min="1" max="6" value="2">
-        <label for="physical-mismatch">Reference mismatch <output id="physical-mismatch-value" for="physical-mismatch">0.00</output></label>
-        <input id="physical-mismatch" type="range" min="0" max=".30" step=".01" value="0">
-        <button id="physical-reset" type="button" disabled>Reset experiment</button>
-      </div>
-      <div class="physical-results">
-        <div class="physical-meter" aria-hidden="true"><span id="physical-motion-fill"></span></div>
-        <div class="physical-split">
-          <span><output id="physical-motion">8</output> motion readings</span>
-          <span><output id="physical-reference">20</output> reference readings</span>
+  <section id="calibration" class="physical-band" aria-labelledby="calibration-title">
+    <div class="container portfolio-explorer">
+      <div class="physical-feature">
+        <div>
+          <p class="portfolio-label">Synthetic experiment · 28 readings</p>
+          <h2 id="calibration-title">How much can you trust the reference?</h2>
+          <p>Divide a fixed budget between motion and reference readings. Introduce a systematic mismatch and see how it changes the error across every feasible allocation.</p>
+          <div class="portfolio-actions physical-presets" aria-label="Calibration scenarios">
+            <button type="button" data-physical-preset="matched" aria-pressed="true">Matched reference</button>
+            <button type="button" data-physical-preset="mismatch" aria-pressed="false">Mismatched reference</button>
+            <button type="button" data-physical-preset="motion" aria-pressed="false">Motion-heavy allocation</button>
+          </div>
         </div>
-        <p class="physical-error"><output id="physical-rmse">0.0684</output><span>Expected intention error · model-unit RMSE</span></p>
-        <p id="physical-floor">With a matched reference, error comes from reading noise.</p>
+        <figure>
+          <img src="frontiers/physical-ai-metrology.webp" width="1200" height="800" loading="lazy" decoding="async" alt="An optical tracking rig converges on a precision calibration sphere">
+          <figcaption>Independent reference metrology · AI-generated concept</figcaption>
+        </figure>
       </div>
-    </div>
-    <p class="physical-note">This model assumes independent reading noise and a fixed reference mismatch. It does not measure hardware or clinical performance.</p>
-    <div class="portfolio-actions">
-      <a class="portfolio-primary" href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#reference-calibration">Open the full calibration lab ↗</a>
-      <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_reference_calibration.md">Derivation and reproducibility ↗</a>
+      <div class="physical-instrument">
+        <div class="physical-controls">
+          <label for="physical-cycles">Four-reading motion probe cycles <output id="physical-cycles-value" for="physical-cycles">2</output></label>
+          <input id="physical-cycles" type="range" min="1" max="6" value="2">
+          <label for="physical-mismatch">Reference mismatch <output id="physical-mismatch-value" for="physical-mismatch">0.00</output></label>
+          <input id="physical-mismatch" type="range" min="0" max=".30" step=".01" value="0">
+          <button id="physical-reset" type="button">Reset experiment</button>
+          <div class="physical-meter" aria-hidden="true"><span id="physical-motion-fill"></span></div>
+          <div class="physical-split">
+            <span><output id="physical-motion">8</output> motion readings</span>
+            <span><output id="physical-reference">20</output> reference readings</span>
+          </div>
+          <p class="physical-error"><output id="physical-rmse">0.0684</output><span>Expected intention error · model-unit RMSE</span></p>
+          <p id="physical-floor">With a matched reference, error comes from reading noise.</p>
+        </div>
+        <figure class="physical-plot-panel">
+          <svg id="physical-plot" viewBox="0 0 540 282" role="img" aria-label="Expected error by motion allocation"></svg>
+          <figcaption>Cyan · matched reference. Violet · selected mismatch. White dot · your allocation.</figcaption>
+        </figure>
+      </div>
+      <p class="physical-note">The model assumes independent reading noise and fixed reference mismatch. The predicted error reflects those assumptions.</p>
+      <div class="portfolio-actions">
+        <a class="portfolio-primary" href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#reference-calibration">Open the full calibration lab ↗</a>
+        <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_reference_calibration.md">Derivation and reproducibility ↗</a>
+      </div>
     </div>
   </section>
 
-  <section class="portfolio-method" aria-labelledby="physical-paths">
-    <div class="container">
-      <h2 id="physical-paths">Explore the research program</h2>
-      <div class="physical-paths">
-        <article><h3>Causal self-modeling</h3><p>See how the program distinguishes a change in the robot from a change in its environment.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification">Try the body versus world experiment ↗</a></article>
-        <article><h3>TopoConscious AI</h3><p>Explore higher-order connectivity, balanced interventions, and the limits of intent attribution.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency">Explore interventional agency ↗</a></article>
-        <article><h3>Formal Physical AI</h3><p>Inspect the propositions, scope, and evidence behind embodied dynamics and independent assurance.</p><a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal research frontier ↗</a></article>
+  <section class="container portfolio-explorer" id="physical-paths" aria-labelledby="physical-paths-title">
+    <p class="portfolio-label">Research exhibits</p>
+    <h2 id="physical-paths-title">From movement to evidence</h2>
+    <div class="physical-paths">
+      <article>
+        <figure><img src="frontiers/physical-actuator.webp" width="900" height="600" loading="lazy" decoding="async" alt="Close view of an instrumented industrial robotic joint on a metrology stand"><figcaption>Actuator and contact experiment · AI-generated concept</figcaption></figure>
+        <div><h3>Causal self-modeling</h3><p>A motion residual can come from a changed actuator or external resistance. Interventions help separate the two.</p>
+          <details><summary>What could identify the cause?</summary><p>Vary the commanded input and external load independently. Compare the motion response in held-out conditions.</p></details>
+          <a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification">Try the body versus world experiment ↗</a>
+        </div>
+      </article>
+      <article>
+        <figure><img src="frontiers/physical-topology.webp" width="900" height="600" loading="lazy" decoding="async" alt="A cyan and violet triangulated manifold inside a photonics instrument"><figcaption>Topological signal structure · AI-generated concept</figcaption></figure>
+        <div><h3>TopoConscious AI</h3><p>Explore how higher-order structure might help an embodied system separate intended motion from disturbances.</p>
+          <details><summary>What would test the hypothesis?</summary><p>Compare topology features with matched signal and graph baselines under held-out actuator and environment changes.</p></details>
+          <a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency">Explore interventional agency ↗</a>
+        </div>
+      </article>
+      <article>
+        <figure><img src="frontiers/physical-assurance.webp" width="900" height="600" loading="lazy" decoding="async" alt="A robotic workcell behind transparent guarding and optical interlocks"><figcaption>Independent assurance cell · AI-generated concept</figcaption></figure>
+        <div><h3>Independent assurance</h3><p>When the evidence no longer supports an action, a separate monitor needs the authority to stop it.</p>
+          <details><summary>What can the monitor check?</summary><p>Check freshness and consistency of evidence and whether the proposed action fits the declared constraints. Hardware validation remains a separate step.</p></details>
+          <a href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal research frontier ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="physical-band" aria-labelledby="physical-record">
+    <div class="container physical-feature physical-closing">
+      <figure><img src="frontiers/physical-field-lab.webp" width="1050" height="700" loading="lazy" decoding="async" alt="A research facility with adjacent neural acquisition, computing, and robotics validation rooms"><figcaption>Proposed robotics validation facility · AI-generated concept</figcaption></figure>
+      <div>
+        <p class="portfolio-label">Research record</p>
+        <h2 id="physical-record">Inspect what’s proven and what’s proposed</h2>
+        <p>In the scalar model, a reading combines intention, actuator bias, environmental disturbance, and sensor offset. Change what the robot measures to see which quantities can be separated.</p>
+        <div class="physical-identify">
+          <label for="physical-observation-design">Measurement design</label>
+          <select id="physical-observation-design">
+            <option value="passive">Passive motion readings</option>
+            <option value="balanced">Balanced motion probes</option>
+            <option value="reference">Balanced probes plus independent reference</option>
+          </select>
+          <p id="physical-observation-result" role="status">Rank 1 of 4. Only the combined reading is identifiable.</p>
+        </div>
+        <p class="physical-note">These are identifiability results for the declared model. Robotics and clinical performance require separate evidence.</p>
+        <div class="portfolio-actions">
+          <a class="portfolio-primary" href="https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv-frontier.html">Read the formal frontier ↗</a>
+          <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge">Browse the research repository ↗</a>
+        </div>
       </div>
     </div>
   </section>
