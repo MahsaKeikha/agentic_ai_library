@@ -1,5 +1,7 @@
 # Agentic AI Library
 
+**Atlas energy research** · [Energy Harvesting and Energy-Balance Audit](docs/ENERGY_HARVESTING_RESEARCH.md) · [Interactive workbench](https://multiagentaiatlas.com/energy-harvesting.html)
+
 ## 170 Multi-Agent AI Reference Architectures Across 15 Domains
 
 **A practical engineering atlas for building, studying, evaluating, and governing agentic AI systems.**

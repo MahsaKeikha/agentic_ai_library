@@ -1,0 +1,39 @@
+.energy-page { background:#06121e;color:#e9f7ff;color-scheme:dark }
+.energy-page a {color:#9bf6e7}
+.energy-page :focus-visible {outline:2px solid #f7df96;outline-offset:4px}
+.energy-wrap {width:min(1200px,calc(100% - 2rem));margin-inline:auto}
+.energy-hero {
+  padding:clamp(3rem,8vw,7rem) 0;
+  background:linear-gradient(90deg,#06121e 5%,#06121eee 38%,#06121e46 100%),
+    url("../smart-city-art/flagship/energy.webp") center / cover;
+  border-bottom:1px solid #356171;
+}
+.energy-hero h1 {font-size:clamp(2.7rem,7vw,6.8rem);line-height:.99;letter-spacing:-.065em;margin:.4rem 0 1rem;color:#f1fbff}
+.energy-hero p:not(.eyebrow) {max-width:42ch;color:#d2eef6;font-size:clamp(1rem,2vw,1.25rem)}
+.energy-section {padding-block:clamp(2rem,4vw,3.5rem);scroll-margin-top:6rem}
+.energy-section h2 {font-size:clamp(1.7rem,4vw,3rem);letter-spacing:-.035em;margin:0 0 1rem;color:#f1fbff}
+.energy-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.energy-hero .energy-actions,.energy-section>.energy-actions {margin-block:1rem}
+.energy-actions a,.energy-actions button {font:inherit;font-weight:700;padding:.6rem .85rem;border-radius:.5rem;border:1px solid #4b7f8c;min-height:44px;background:#0b2333;color:#e6fbff;text-decoration:none}
+.energy-actions button {cursor:pointer}
+.energy-actions .energy-primary,.energy-actions button[aria-pressed="true"] {background:#9bf6e7;color:#072127;border-color:#9bf6e7}
+.energy-lab {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:.85rem}
+.energy-panel {min-width:0;padding:clamp(.85rem,2.5vw,1.5rem);border:1px solid #34596a;border-radius:.8rem;background:linear-gradient(140deg,#102839,#091b2b 75%)}
+.energy-panel label {display:flex;justify-content:space-between;gap:.5rem;margin-top:.75rem;font-weight:650}
+.energy-panel output {color:#9bf6e7;font-variant-numeric:tabular-nums}
+.energy-panel input {width:100%;min-height:32px;accent-color:#83e8d1}
+.energy-metrics,#energy-ledger {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.energy-metrics div,#energy-ledger div {padding:.55rem;border:1px solid #385a70;border-radius:.45rem;background:#0b2030}
+.energy-metrics span,#energy-ledger dt {display:block;color:#bcd5df;font-size:.83rem}
+.energy-metrics strong,#energy-ledger dd {display:block;color:#a9f7e5;margin:0;font-size:clamp(1rem,2.5vw,1.5rem);font-variant-numeric:tabular-nums}
+#energy-chart {display:block;width:100%;height:clamp(8rem,19vw,14rem);background:#071523;border-radius:.45rem}
+.energy-panel h3 {margin:1rem 0 .55rem}
+.energy-panel details,.energy-review {margin-block:.7rem}
+.energy-panel summary {cursor:pointer;color:#9bf6e7;font-weight:650}
+.energy-footer {padding-block:1.25rem;border-top:1px solid #34596a;background:#091d2b}
+.energy-footer .energy-wrap {display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:800px) {
+  .energy-lab {grid-template-columns:1fr}
+  .energy-hero {background-image:linear-gradient(90deg,#06121ef0,#06121e85),url("../smart-city-art/flagship/energy.webp")}
+}
+@media(max-width:450px) {#energy-ledger {grid-template-columns:repeat(2,minmax(0,1fr))}}
