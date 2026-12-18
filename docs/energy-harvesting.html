@@ -7,21 +7,37 @@
 <meta name="description" content="Design and audit a solar-powered system in the interactive Atlas Energy Harvesting Lab.">
 <link rel="canonical" href="https://multiagentaiatlas.com/energy-harvesting.html">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="frontiers/energy-harvesting.css">
+<link rel="stylesheet" href="frontiers/energy-harvesting.css?v=frontier">
 <script src="navigation.js" defer></script>
-<script src="frontiers/energy-harvesting.mjs" type="module"></script>
+<script src="frontiers/energy-harvesting.mjs?v=frontier" type="module"></script>
 </head>
 <body class="energy-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span>Multi-Agent AI Atlas</a>
-<div class="nav-links"><a href="physical-ai.html">Physical AI</a><a href="smart-city-agentic-ai.html">Smart City</a><a href="#workbench">Energy Lab</a><a href="#study">Research</a></div>
+<div class="nav-links"><a href="physical-ai.html">Physical AI</a><a href="smart-city-agentic-ai.html">Smart City</a><a href="#architecture">Architecture</a><a href="#workbench">Energy Lab</a><a href="#sizing">Sizing</a><a href="#study">Research</a></div>
 </nav></header>
 <main>
 <section class="energy-hero">
 <div class="energy-wrap"><p class="eyebrow">Atlas research · Energy systems</p>
 <h1>Harvest the energy.<br>Prove the balance.</h1>
-<p>Design a solar-powered system, run it through seven days, and trace every watt-hour from input to load, storage, or loss.</p>
+<p>Design an autonomous solar and wind microgrid. Stress it with cloud cover or a 48-hour solar outage, then trace every watt-hour through the system.</p>
 <div class="energy-actions"><a class="energy-primary" href="#workbench">Run the workbench</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/ENERGY_HARVESTING_RESEARCH.md">Read the GitHub study ↗</a></div></div>
+</section>
+<section class="energy-wrap energy-section" id="architecture">
+<p class="eyebrow">System architecture</p>
+<h2>Follow the energy through the microgrid.</h2>
+<div class="energy-architecture">
+<div class="energy-panel">
+<div class="energy-path" role="group" aria-label="Inspect an architecture stage">
+<button type="button" data-stage="harvest" aria-pressed="true"><strong>Harvest</strong><small>Solar + wind</small></button>
+<button type="button" data-stage="dispatch" aria-pressed="false"><strong>Dispatch</strong><small>Electric bus</small></button>
+<button type="button" data-stage="storage" aria-pressed="false"><strong>Store</strong><small>Battery reserve</small></button>
+<button type="button" data-stage="verify" aria-pressed="false"><strong>Verify</strong><small>Energy ledger</small></button>
+</div>
+<div class="energy-stage-detail" role="status"><h3 id="energy-stage-title">Harvest from external sources</h3><p id="energy-stage-copy"></p><strong id="energy-stage-reading"></strong></div>
+</div>
+<figure class="energy-architecture-art"><img src="frontiers/energy-frontier.webp" alt="Concept artwork of solar arrays, battery enclosures, and a wind turbine at a microgrid campus." loading="lazy" decoding="async"></figure>
+</div>
 </section>
 <section class="energy-wrap energy-section" id="workbench">
 <h2>Can your design keep the load running?</h2>
@@ -34,15 +50,29 @@
 <label for="loadWatts">Continuous load <output for="loadWatts">3 W</output></label><input id="loadWatts" type="range" min="1" max="12" value="3">
 <label for="capacityWh">Storage capacity <output for="capacityWh">65 Wh</output></label><input id="capacityWh" type="range" min="0" max="120" value="65">
 <label for="initialWh">Starting reserve <output for="initialWh">24 Wh</output></label><input id="initialWh" type="range" min="0" max="65" value="24">
+<label for="weather">Solar profile</label>
+<select id="weather"><option value="clear">Clear week</option><option value="overcast">Variable cloud cover</option><option value="outage">48-hour solar outage</option></select>
+<label for="windWatts">Peak wind input <output for="windWatts">0 W</output></label><input id="windWatts" type="range" min="0" max="12" value="0">
 </form>
 <div class="energy-panel">
 <div class="energy-metrics"><div><span>Load served</span><strong id="energy-coverage">100%</strong></div><div><span>Unserved demand</span><strong id="energy-unserved">0 Wh</strong></div><div><span>Ending reserve</span><strong id="energy-stored">43.88 Wh</strong></div></div>
-<h3>Stored energy over seven days</h3>
+<h3 id="energy-chart-title">Stored energy over seven days</h3>
+<div class="energy-actions energy-chart-tabs" role="group" aria-label="Timeline view">
+<button type="button" data-series="stored" aria-pressed="true">Battery reserve</button>
+<button type="button" data-series="flow" aria-pressed="false">Supply and demand</button>
+</div>
+<p id="energy-chart-key">Mint · Battery reserve</p>
 <canvas id="energy-chart" aria-hidden="true"></canvas>
 <label for="energy-hour">Inspect an hour <output for="energy-hour">Hour 1 / 168</output></label>
 <input id="energy-hour" type="range" min="1" max="168" value="1">
 <p id="energy-hour-detail"></p>
 </div></div>
+</section>
+<section class="energy-wrap energy-section energy-sizing" id="sizing">
+<p class="eyebrow">Design trade-offs</p>
+<h2>Find the smallest viable designs.</h2>
+<p>Search the current weather, wind, and load assumptions. Each candidate starts near 50% charged, serves all demand, and ends with at least its starting reserve. Select a design to run it in the lab.</p>
+<div class="energy-panel" id="energy-candidates" aria-label="Feasible system sizes"></div>
 </section>
 <section class="energy-wrap energy-section" id="study">
 <h2>Review the run from three perspectives</h2>
@@ -53,7 +83,7 @@
 <p id="energy-perspective" role="status"></p>
 <dl id="energy-ledger"></dl>
 </div>
-<details class="energy-panel"><summary>Model assumptions</summary><p>Each run uses a repeating 12-hour solar profile and a constant load. Storage has 90% efficiency in each direction and loses 0.1% of reserve per hour. Solar power enters the model as electricity.</p><p>The seven-day results are synthetic. Field validation would need a metered source, load, and independently calibrated storage estimate.</p></details>
+<details class="energy-panel"><summary>Model assumptions</summary><p>Each run uses a 12-hour daylight window, a selected daily solar profile, a synthetic wind profile, and a constant load. Storage has 90% efficiency in each direction and loses 0.1% of reserve per hour. Solar power enters the model as electricity.</p><p>The seven-day results are synthetic. Field validation would need a metered source, load, and independently calibrated storage estimate.</p></details>
 <div class="energy-actions"><a class="energy-primary" href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/ENERGY_HARVESTING_RESEARCH.md">Study, data and reproduction steps ↗</a><a href="smart-city-agentic-ai.html#city-energy-lab">Explore the Smart City energy workbench ↗</a></div>
 </section>
 </main>

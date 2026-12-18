@@ -37,3 +37,11 @@ Run `node tests/test_energy_harvesting.mjs` from the repository root to verify c
 
 - [Browser and Node model](frontiers/energy-harvesting-model.mjs)
 - [Verification cases](../tests/test_energy_harvesting.mjs)
+
+## Hybrid architecture and weather stress tests
+
+The workbench now exposes the source, electric bus, battery, and energy ledger at any selected hour. Optional wind input follows a deterministic profile with a 36-hour period and a minimum output of 20% of the specified peak. This is an illustrative electrical source profile, without a site-specific wind resource or turbine model. The solar outage sets solar input to zero for days three and four. The variable-cloud profile uses daily multipliers of 0.55, 0.45, 0.60, 0.38, 0.50, 0.40, and 0.70.
+
+At the original 18 W solar, 3 W load, and 65 Wh battery configuration, the 48-hour solar outage leaves **123.44 Wh unserved**. Adding the modeled 5 W peak wind input supplies **495.60 Wh** over the week and serves all demand. That comparison depends on the assumed wind availability during the solar outage.
+
+The sizing search evaluates solar peaks from 0 to 30 W and storage from 0 to 120 Wh in increments of 5. Each candidate starts near half capacity, must serve the full load, and must finish with at least its starting reserve. The displayed choices are the non-dominated candidates within the grid for the selected load, weather and wind input. For the variable-cloud case at a 3 W load and zero wind, two candidates pass: **25 W / 55 Wh** and **30 W / 45 Wh**. These results characterize the modeled week. A field design needs measured profiles, equipment limits, and independent validation.
