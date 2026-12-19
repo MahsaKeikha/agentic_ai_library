@@ -7,21 +7,22 @@
 <meta name="description" content="Design and audit a solar-powered system in the interactive Atlas Energy Harvesting Lab.">
 <link rel="canonical" href="https://multiagentaiatlas.com/energy-harvesting.html">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="frontiers/energy-harvesting.css?v=frontier">
+<link rel="stylesheet" href="frontiers/energy-harvesting.css?v=resonance">
 <script src="navigation.js" defer></script>
 <script src="frontiers/energy-harvesting.mjs?v=frontier" type="module"></script>
+<script src="frontiers/resonant-transfer.mjs?v=1" type="module"></script>
 </head>
 <body class="energy-page">
 <header class="nav-shell"><nav class="nav container" aria-label="Primary navigation">
 <a class="brand" href="index.html"><span class="brand-mark">A</span>Multi-Agent AI Atlas</a>
-<div class="nav-links"><a href="physical-ai.html">Physical AI</a><a href="smart-city-agentic-ai.html">Smart City</a><a href="#architecture">Architecture</a><a href="#workbench">Energy Lab</a><a href="#sizing">Sizing</a><a href="#study">Research</a></div>
+<div class="nav-links"><a href="physical-ai.html">Physical AI</a><a href="smart-city-agentic-ai.html">Smart City</a><a href="#architecture">Architecture</a><a href="#workbench">Energy Lab</a><a href="#sizing">Sizing</a><a href="#resonant-power">Wireless Power</a><a href="#study">Research</a></div>
 </nav></header>
 <main>
 <section class="energy-hero">
 <div class="energy-wrap"><p class="eyebrow">Atlas research · Energy systems</p>
 <h1>Harvest the energy.<br>Prove the balance.</h1>
 <p>Design an autonomous solar and wind microgrid. Stress it with cloud cover or a 48-hour solar outage, then trace every watt-hour through the system.</p>
-<div class="energy-actions"><a class="energy-primary" href="#workbench">Run the workbench</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/ENERGY_HARVESTING_RESEARCH.md">Read the GitHub study ↗</a></div></div>
+<div class="energy-actions"><a class="energy-primary" href="#workbench">Run the workbench</a><a href="#resonant-power">Explore Tesla-inspired transfer</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/ENERGY_HARVESTING_RESEARCH.md">Read the GitHub study ↗</a></div></div>
 </section>
 <section class="energy-wrap energy-section" id="architecture">
 <p class="eyebrow">System architecture</p>
@@ -73,6 +74,55 @@
 <h2>Find the smallest viable designs.</h2>
 <p>Search the current weather, wind, and load assumptions. Each candidate starts near 50% charged, serves all demand, and ends with at least its starting reserve. Select a design to run it in the lab.</p>
 <div class="energy-panel" id="energy-candidates" aria-label="Feasible system sizes"></div>
+</section>
+<section class="energy-wrap energy-section" id="resonant-power">
+  <div class="energy-architecture">
+    <div>
+      <p class="eyebrow">Tesla-inspired research · Wireless power</p>
+      <h2>Send power across an air gap.</h2>
+      <p>Tesla imagined distributing power without wires. This workbench explores a version of that idea using two coupled resonant coils. A source supplies 100 W of real electrical power, and the receiver delivers a share to the load.</p>
+      <div class="energy-actions"><a class="energy-primary" href="#resonance-controls">Tune the link</a><a href="https://github.com/MahsaKeikha/agentic_ai_library/blob/main/docs/ENERGY_RESONANT_TRANSFER_RESEARCH.md">Read the research ↗</a></div>
+    </div>
+    <figure class="energy-architecture-art"><img src="frontiers/energy-resonance.webp" alt="Concept artwork of two copper coils in separate transparent housings on a laboratory bench." loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="energy-lab resonance-lab" id="resonance-controls">
+    <div class="energy-panel">
+      <div class="energy-actions" role="group" aria-label="Wireless transfer scenarios">
+        <button type="button" data-resonance="aligned" aria-pressed="true">Aligned</button>
+        <button type="button" data-resonance="offset" aria-pressed="false">Weak coupling</button>
+        <button type="button" data-resonance="detuned" aria-pressed="false">Receiver detuned</button>
+      </div>
+      <label for="resonance-coupling">Coil coupling <output for="resonance-coupling">0.18</output></label>
+      <input id="resonance-coupling" type="range" min="0" max=".30" step=".01" value=".18">
+      <label for="resonance-frequency">Drive frequency / reference <output for="resonance-frequency">1.000</output></label>
+      <input id="resonance-frequency" type="range" min=".85" max="1.15" step=".005" value="1">
+      <label for="resonance-tuning">Receiver resonance / reference <output for="resonance-tuning">1.00</output></label>
+      <input id="resonance-tuning" type="range" min=".90" max="1.10" step=".01" value="1">
+      <div class="energy-actions resonance-tune"><button id="resonance-autotune" type="button">Apply best tested frequency</button></div>
+      <p id="resonance-optimum" role="status"></p>
+    </div>
+    <div class="energy-panel">
+      <div class="energy-metrics">
+        <div><span>Source input</span><strong>100 W</strong></div>
+        <div><span>Load delivered</span><strong id="resonance-delivered">82.52 W</strong></div>
+        <div><span>Coil losses</span><strong id="resonance-loss">17.48 W</strong></div>
+      </div>
+      <h3>Delivered power across the frequency sweep</h3>
+      <canvas id="resonance-chart" aria-hidden="true"></canvas>
+      <p class="resonance-key">Horizontal · Drive frequency ratio (0.85–1.15)<br>Vertical · Delivered power (0–100 W) · Gold marker shows current setting</p>
+      <p id="resonance-loss-detail"></p>
+    </div>
+  </div>
+  <details class="energy-panel resonance-sources">
+    <summary>From Tesla’s patent to modern wireless charging</summary>
+    <p>Tesla’s 1900 patent described a system for transmitting electrical energy. This lab uses a modern two-coil circuit model to explore coupling, receiver detuning, and frequency selection.</p>
+    <p>Contemporary work studies misalignment in wireless charging and thermal behavior in high-power polyphase systems. The simulated values here use the declared Atlas circuit assumptions.</p>
+    <ul>
+      <li><a href="https://patents.google.com/patent/US645576A/en">Tesla’s electrical energy transmission patent (1900)</a></li>
+      <li><a href="https://doi.org/10.3390/wevj17020081">Magnetic flux and coil misalignment in vehicle wireless charging (2026)</a></li>
+      <li><a href="https://doi.org/10.1109/apec48139.2024.10509525">Thermal analysis of a 100 kW polyphase system (2024)</a></li>
+    </ul>
+  </details>
 </section>
 <section class="energy-wrap energy-section" id="study">
 <h2>Review the run from three perspectives</h2>

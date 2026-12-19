@@ -48,7 +48,7 @@ jobs:
           node --check tools/atlas-space-server.js
 
       - name: Verify the Energy Harvesting Lab model
-        run: node tests/test_energy_harvesting.mjs
+        run: node tests/test_energy_harvesting.mjs && node tests/test_resonant_transfer.mjs
 
       - name: Run ATLAS SPACE deterministic runtime tests
         run: node tests/test_atlas_space_runtime.js

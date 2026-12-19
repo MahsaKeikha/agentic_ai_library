@@ -55,3 +55,10 @@
 .energy-sizing > p:not(.eyebrow) {max-width:72ch;color:#c6e1eb}
 @media(max-width:800px) {.energy-architecture {grid-template-columns:1fr}}
 @media(max-width:540px) {.energy-path {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#resonant-power {border-top:1px solid #34596a}
+.resonance-lab {margin-top:1rem;scroll-margin-top:7rem}
+.resonance-tune,.resonance-sources {margin-top:1rem}
+#resonance-optimum,.resonance-key {color:#c6e1eb;font-size:.9rem}
+#resonance-chart {display:block;width:100%;height:clamp(9rem,18vw,14rem);border-radius:.5rem;background:#071523}
+.resonance-sources li {margin-block:.35rem}
