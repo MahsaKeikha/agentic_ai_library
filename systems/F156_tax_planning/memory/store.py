@@ -1,1 +1,2 @@
-class Store(dict): pass
+class Store(dict):
+    pass
